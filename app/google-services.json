@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564851597646",
+    "project_id": "dal-tutor-115c9",
+    "storage_bucket": "dal-tutor-115c9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564851597646:android:874a19902f428210ac7e1f",
+        "android_client_info": {
+          "package_name": "com.example.daltutor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBW6yh3AsJtdBhUf8TU23poaM72HwFAlC4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
