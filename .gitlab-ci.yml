@@ -28,7 +28,7 @@ variables:
 
 # Packages installation before running script
 before_script:
-  - apt-get --quiet update --yes
+  - apt-get --quiet update --yes --fix-missing
   - apt-get --quiet install --yes wget unzip
 
   # Setup path as android_home for moving/exporting the downloaded sdk into it
@@ -63,7 +63,7 @@ lintDebug:
   stage: build
   script:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
-  tags: [dalfcs_docker_autoscale_new]
+  tags: [dalfcs_docker_kvm]
   artifacts:
     paths:
       - app/lint/reports/lint-results-debug.html
@@ -76,7 +76,7 @@ assembleDebug:
   stage: build
   script:
     - ./gradlew assembleDebug
-  tags: [dalfcs_docker_autoscale_new]
+  tags: [dalfcs_docker_kvm]
   artifacts:
     paths:
       - app/build/outputs/
@@ -88,4 +88,4 @@ debugTests:
   stage: test
   script:
     - ./gradlew -Pci --console=plain :app:testDebug
-  tags: [dalfcs_docker_autoscale_new]
+  tags: [dalfcs_docker_kvm]
