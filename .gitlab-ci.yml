@@ -63,6 +63,7 @@ lintDebug:
   stage: build
   script:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
+  tags: [dalfcs_docker_autoscale_new]
   artifacts:
     paths:
       - app/lint/reports/lint-results-debug.html
@@ -75,6 +76,7 @@ assembleDebug:
   stage: build
   script:
     - ./gradlew assembleDebug
+  tags: [dalfcs_docker_autoscale_new]
   artifacts:
     paths:
       - app/build/outputs/
@@ -86,3 +88,4 @@ debugTests:
   stage: test
   script:
     - ./gradlew -Pci --console=plain :app:testDebug
+  tags: [dalfcs_docker_autoscale_new]
