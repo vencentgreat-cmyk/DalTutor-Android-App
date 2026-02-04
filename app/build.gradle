@@ -1,13 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
-    id 'com.google.gms.google-services'
+    // TODO: Temporarily disabled for TDD phase - will be enabled during implementation
+    // id 'com.google.gms.google-services'
 }
 
 android {
     namespace 'com.example.daltutor'
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.example.daltutor"
@@ -36,18 +35,23 @@ dependencies {
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
-    implementation libs.firebase.auth
+
+    // Firebase dependencies - Temporarily disabled for TDD phase
+    // These will be re-enabled when implementation begins (assigned to Jacob Noye)
+    // Following TDD principles: Test first, then implement
+    // implementation platform(libs.firebase.bom)
+    // implementation libs.firebase.auth
+
     implementation libs.credentials
     implementation libs.credentials.play.services.auth
     implementation libs.googleid
+
+    // Testing dependencies
     testImplementation libs.junit
-    androidTestImplementation libs.ext.junit
-    androidTestImplementation libs.espresso.core
-    implementation platform(libs.firebase.bom)
     testImplementation "org.mockito:mockito-core:5.11.0"
 
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
     androidTestImplementation "org.mockito:mockito-android:5.11.0"
     androidTestImplementation "org.mockito:mockito-core:5.11.0"
-
-
 }
