@@ -12,6 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
         <activity
+            android:name=".ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
