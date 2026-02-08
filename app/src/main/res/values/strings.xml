@@ -8,4 +8,7 @@
     <string name="UNKNOWN_ERROR">Unknown error</string>
     <string name="forgot_password">Forgot Password</string>
     <string name="submit">Submit</string>
+    <string name="invalid_email_format">Email format is invalid</string>
+    <string name="email_not_registered">The email provided has no account associated with it</string>
+    <string name="password_reset_sent">An email with password reset instructions has been sent to the provided address</string>
 </resources>
