@@ -3,6 +3,7 @@ package com.example.daltutor.ui;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -17,6 +18,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText emailField;
     private Button submitButton;
+    private TextView statusText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +33,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         emailField = findViewById(R.id.emailField);
         submitButton = findViewById(R.id.submitButton);
+        statusText = findViewById(R.id.statusLabel);
 
         submitButton.setOnClickListener(view -> submitEmail());
     }
