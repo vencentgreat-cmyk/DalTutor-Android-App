@@ -49,6 +49,6 @@ public class ForgotPasswordRoboTest {
         Button submitButton = shadow.findViewById(R.id.submitButton);
         submitButton.performClick();
         TextView statusLabel = shadow.findViewById(R.id.statusLabel);
-        assert statusLabel.getText().equals(context.getString(R.string.invalid_email_format));
+        assert statusLabel.getText().equals(context.getString(R.string.INVALID_EMAIL_FORMAT));
     }
 }
