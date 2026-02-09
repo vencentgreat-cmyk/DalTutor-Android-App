@@ -18,4 +18,14 @@ public class CredentialJUnitTest {
     public void checkIfEmailIsInvalid() {
         assertFalse(CredentialValidator.isValidEmail("not@real@email.edu/.ca"));
     }
+
+    @Test
+    public void checkIfPasswordIsValid() {
+        assertTrue(CredentialValidator.isValidPassword("Sup3rSecureP@ssword"));
+    }
+
+    @Test
+    public void checkIfPasswordIsInvalid() {
+        assertFalse(CredentialValidator.isValidPassword("password"));
+    }
 }
