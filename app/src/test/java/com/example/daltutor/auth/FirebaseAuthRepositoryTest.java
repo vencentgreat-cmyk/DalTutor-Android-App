@@ -24,7 +24,7 @@ import static org.mockito.Mockito.*;
 
 import java.util.Map;
 
-@RunWith(RobolectricTestRunner.class)
+@RunWith(org.robolectric.RobolectricTestRunner.class)
 public class FirebaseAuthRepositoryTest {
     @Mock
     private FirebaseAuth mockAuth;
