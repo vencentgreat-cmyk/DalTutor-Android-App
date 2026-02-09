@@ -1,0 +1,301 @@
+Index: app/src/androidTest/java/com/example/daltutor/auth/FirebaseAuthServiceTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.daltutor.auth;\r\nimport static org.junit.Assert.*;\r\nimport androidx.test.ext.junit.runners.AndroidJUnit4;\r\nimport org.junit.Before;\r\nimport org.junit.Test;\r\nimport org.junit.runner.RunWith;\r\n\r\n/**\r\n * FirebaseAuthServiceTest (TDD specification tests)\r\n *\r\n * Current iteration state:\r\n *  - FirebaseAuthService.login(...) is intentionally NOT implemented yet.\r\n *  - Therefore, each test currently expects UnsupportedOperationException.\r\n *\r\n * Implementation hand-off notes:\r\n *  - Once login(...) is implemented, REMOVE the expected-exception annotation\r\n *    and replace it with real assertions described in each test.\r\n *\r\n * Important:\r\n * AC3 and AC4 require observable behaviors (error message, session check,\r\n * and \"skip Firebase sign-in\"). To assert these in code, the implementation\r\n * must expose testable seams (e.g., injected FirebaseAuth or wrapper).\r\n *\r\n * REQUIRED FOR IMPLEMENTATION TEAM:\r\n * Add a constructor to FirebaseAuthService that accepts FirebaseAuth:\r\n *   public FirebaseAuthService(FirebaseAuth firebaseAuth)\r\n * This enables dependency injection for testing AC4.\r\n */\r\n@RunWith(AndroidJUnit4.class)\r\npublic class FirebaseAuthServiceTest {\r\n\r\n    private AuthService service;\r\n\r\n    // These are the expected messages specified by acceptance criteria / UI behavior.\r\n    private static final String AUTH_FAILED = \"Authentication Failed\";\r\n    private static final String EMPTY_INPUT_WARNING = \"Empty input fields\";\r\n\r\n    @Before\r\n    public void setup() {\r\n        service = new FirebaseAuthService();\r\n    }\r\n\r\n    /**\r\n     * AC1: The system successfully authenticates valid credentials against Firebase Auth.\r\n     *\r\n     * After implementation, this test MUST verify:\r\n     * 1) callback.onSuccess() is invoked exactly once.\r\n     * 2) callback.onFailure(...) is NOT invoked.\r\n     * 3) FirebaseAuth.signInWithEmailAndPassword(validEmail, validPassword) is invoked.\r\n     */\r\n    @Test(expected = UnsupportedOperationException.class)\r\n    public void ac1_validCredentials_authenticatesSuccessfully() {\r\n        final boolean[] successCalled = {false};\r\n        final boolean[] failureCalled = {false};\r\n\r\n        service.login(\"valid@example.com\", \"validPass\", new AuthService.AuthCallback() {\r\n            @Override\r\n            public void onSuccess() {\r\n                successCalled[0] = true;\r\n            }\r\n\r\n            @Override\r\n            public void onFailure(String errorMessage) {\r\n                failureCalled[0] = true;\r\n            }\r\n        });\r\n\r\n        // After implementation, uncomment:\r\n        // assertTrue(\"onSuccess should be called\", successCalled[0]);\r\n        // assertFalse(\"onFailure should not be called\", failureCalled[0]);\r\n    }\r\n\r\n    /**\r\n     * AC2: The system displays an \"Authentication Failed\" error for invalid email or password.\r\n     *\r\n     * After implementation, this test MUST verify:\r\n     * 1) callback.onFailure(\"Authentication Failed\") is invoked exactly once.\r\n     * 2) callback.onSuccess() is NOT invoked.\r\n     * 3) FirebaseAuth.signInWithEmailAndPassword(wrongEmail, wrongPassword) is invoked.\r\n     */\r\n    @Test(expected = UnsupportedOperationException.class)\r\n    public void ac2_invalidEmailOrPassword_showsAuthenticationFailed() {\r\n        final boolean[] successCalled = {false};\r\n        final boolean[] failureCalled = {false};\r\n        final String[] capturedErrorMessage = {null};\r\n\r\n        service.login(\"wrong@example.com\", \"wrongPass\", new AuthService.AuthCallback() {\r\n            @Override\r\n            public void onSuccess() {\r\n                successCalled[0] = true;\r\n                fail(\"Invalid credentials should not trigger success callback\");\r\n            }\r\n\r\n            @Override\r\n            public void onFailure(String errorMessage) {\r\n                failureCalled[0] = true;\r\n                capturedErrorMessage[0] = errorMessage;\r\n                // After implementation, uncomment:\r\n                // assertEquals(AUTH_FAILED, errorMessage);\r\n            }\r\n        });\r\n\r\n        // After implementation, uncomment:\r\n        // assertFalse(\"onSuccess should not be called\", successCalled[0]);\r\n        // assertTrue(\"onFailure should be called\", failureCalled[0]);\r\n        // assertEquals(\"Error message should be 'Authentication Failed'\", AUTH_FAILED, capturedErrorMessage[0]);\r\n    }\r\n\r\n    /**\r\n     * AC3: The system handles empty input fields with a warning message.\r\n     *\r\n     * After implementation, this test MUST verify:\r\n     * 1) callback.onFailure(\"Empty input fields\") is invoked exactly once.\r\n     * 2) callback.onSuccess() is NOT invoked.\r\n     * 3) FirebaseAuth.signInWithEmailAndPassword(...) is NEVER called (skip authentication).\r\n     *\r\n     * NOTE: Verification of point 3 requires either:\r\n     *   - Mockito to spy on FirebaseAuth interactions, OR\r\n     *   - Dependency injection to provide a mock FirebaseAuth instance\r\n     */\r\n    @Test(expected = UnsupportedOperationException.class)\r\n    public void ac3_emptyInputFields_warnsAndSkipsFirebaseAuth() {\r\n        final boolean[] successCalled = {false};\r\n        final boolean[] failureCalled = {false};\r\n        final String[] capturedErrorMessage = {null};\r\n\r\n        service.login(\"\", \"\", new AuthService.AuthCallback() {\r\n            @Override\r\n            public void onSuccess() {\r\n                successCalled[0] = true;\r\n                fail(\"Empty input fields should not trigger success callback\");\r\n            }\r\n\r\n            @Override\r\n            public void onFailure(String errorMessage) {\r\n                failureCalled[0] = true;\r\n                capturedErrorMessage[0] = errorMessage;\r\n                // After implementation, uncomment:\r\n                // assertEquals(EMPTY_INPUT_WARNING, errorMessage);\r\n            }\r\n        });\r\n\r\n        // After implementation, uncomment:\r\n        // assertFalse(\"onSuccess should not be called for empty inputs\", successCalled[0]);\r\n        // assertTrue(\"onFailure should be called for empty inputs\", failureCalled[0]);\r\n        // assertEquals(\"Error message should match expected warning\", EMPTY_INPUT_WARNING, capturedErrorMessage[0]);\r\n\r\n        // To verify FirebaseAuth.signInWithEmailAndPassword was NOT called:\r\n        // Option 1: Use Mockito with injected FirebaseAuth\r\n        //   verify(mockFirebaseAuth, never()).signInWithEmailAndPassword(anyString(), anyString());\r\n        // Option 2: Add a call counter in a testable wrapper around FirebaseAuth\r\n    }\r\n\r\n    /**\r\n     * AC4: Login session persists if the user closes and reopens the app.\r\n     *\r\n     * IMPLEMENTATION REQUIREMENT:\r\n     * - FirebaseAuthService MUST check FirebaseAuth.getCurrentUser() before attempting sign-in\r\n     * - If getCurrentUser() returns a non-null user, invoke onSuccess() immediately\r\n     * - Do NOT call signInWithEmailAndPassword() when a session already exists\r\n     *\r\n     * TESTING REQUIREMENT:\r\n     * - This test REQUIRES dependency injection to be properly testable\r\n     * - Recommended: Add constructor to FirebaseAuthService that accepts FirebaseAuth instance\r\n     *   Example: public FirebaseAuthService(FirebaseAuth firebaseAuth)\r\n     * - For production use: public FirebaseAuthService() { this(FirebaseAuth.getInstance()); }\r\n     * - For testing: pass a mocked FirebaseAuth instance\r\n     *\r\n     * After implementation with DI, this test should verify:\r\n     * 1) callback.onSuccess() is invoked exactly once\r\n     * 2) callback.onFailure(...) is NEVER invoked\r\n     * 3) FirebaseAuth.signInWithEmailAndPassword(...) is NEVER called\r\n     * 4) FirebaseAuth.getCurrentUser() IS called to check for existing session\r\n     */\r\n    @Test(expected = UnsupportedOperationException.class)\r\n    public void ac4_sessionPersists_reopenApp_stillLoggedIn() {\r\n        final boolean[] successCalled = {false};\r\n        final boolean[] failureCalled = {false};\r\n        final String[] capturedErrorMessage = {null};\r\n\r\n        service.login(\"any@example.com\", \"anyPass\", new AuthService.AuthCallback() {\r\n            @Override\r\n            public void onSuccess() {\r\n                successCalled[0] = true;\r\n                // Expected after implementation with existing session\r\n            }\r\n\r\n            @Override\r\n            public void onFailure(String errorMessage) {\r\n                failureCalled[0] = true;\r\n                capturedErrorMessage[0] = errorMessage;\r\n                fail(\"A persisted session should not trigger failure callback\");\r\n            }\r\n        });\r\n\r\n        // After implementation with dependency injection, uncomment:\r\n        // assertTrue(\"onSuccess should be called when session exists\", successCalled[0]);\r\n        // assertFalse(\"onFailure should not be called when session exists\", failureCalled[0]);\r\n\r\n        // Mockito verification (requires injected mock FirebaseAuth):\r\n        // verify(mockFirebaseAuth).getCurrentUser();  // Should check for existing user\r\n        // verify(mockFirebaseAuth, never()).signInWithEmailAndPassword(anyString(), anyString());  // Should skip login\r\n\r\n        // IMPLEMENTATION TEAM:\r\n        // To make this test work, you MUST:\r\n        // 1. Add a FirebaseAuth parameter to FirebaseAuthService constructor\r\n        // 2. In login(), check if getCurrentUser() != null before calling signInWithEmailAndPassword()\r\n        // 3. If user exists, immediately call callback.onSuccess() and return\r\n    }\r\n    /**\r\n     * AC4 variant: When user is already signed in, login() with valid credentials\r\n     * should succeed immediately without calling signInWithEmailAndPassword()\r\n     */\r\n    @Test(expected = UnsupportedOperationException.class)\r\n    public void ac4_alreadySignedIn_validCredentials_succeedsWithoutReauth() {\r\n        // After DI + implementation, this test should behave almost identically to ac4_sessionPersists...\r\n        // The difference is mostly documentation + future-proofing\r\n        final boolean[] successCalled = {false};\r\n        final boolean[] failureCalled = {false};\r\n\r\n        service.login(\"valid@example.com\", \"validPass\", new AuthService.AuthCallback() {\r\n            @Override\r\n            public void onSuccess() {\r\n                successCalled[0] = true;\r\n            }\r\n            @Override\r\n            public void onFailure(String errorMessage) {\r\n                failureCalled[0] = true;\r\n                fail(\"Should not fail when already signed in\");\r\n            }\r\n        });\r\n\r\n        // After implementation uncomment:\r\n        // assertTrue(successCalled[0]);\r\n        // assertFalse(failureCalled[0]);\r\n        // verify(mockFirebaseAuth).getCurrentUser();\r\n        // verify(mockFirebaseAuth, never()).signInWithEmailAndPassword(anyString(), anyString());\r\n    }\r\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/androidTest/java/com/example/daltutor/auth/FirebaseAuthServiceTest.java b/app/src/androidTest/java/com/example/daltutor/auth/FirebaseAuthServiceTest.java
+--- a/app/src/androidTest/java/com/example/daltutor/auth/FirebaseAuthServiceTest.java	(revision b2278cea6cd287b3633a47c8aa9fa171e6a9ddda)
++++ b/app/src/androidTest/java/com/example/daltutor/auth/FirebaseAuthServiceTest.java	(date 1770236072444)
+@@ -28,7 +28,6 @@
+  */
+ @RunWith(AndroidJUnit4.class)
+ public class FirebaseAuthServiceTest {
+-
+     private AuthService service;
+ 
+     // These are the expected messages specified by acceptance criteria / UI behavior.
+Index: gradle/libs.versions.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>[versions]\r\nagp = \"8.13.2\"\r\nfirebaseBom = \"34.8.0\"\r\njunit = \"4.13.2\"\r\njunitVersion = \"1.1.5\"\r\nespressoCore = \"3.5.1\"\r\nappcompat = \"1.6.1\"\r\nmaterial = \"1.10.0\"\r\nactivity = \"1.8.0\"\r\nconstraintlayout = \"2.1.4\"\r\n\r\n[libraries]\r\nfirebase-bom = { module = \"com.google.firebase:firebase-bom\", version.ref = \"firebaseBom\" }\r\njunit = { group = \"junit\", name = \"junit\", version.ref = \"junit\" }\r\next-junit = { group = \"androidx.test.ext\", name = \"junit\", version.ref = \"junitVersion\" }\r\nespresso-core = { group = \"androidx.test.espresso\", name = \"espresso-core\", version.ref = \"espressoCore\" }\r\nappcompat = { group = \"androidx.appcompat\", name = \"appcompat\", version.ref = \"appcompat\" }\r\nmaterial = { group = \"com.google.android.material\", name = \"material\", version.ref = \"material\" }\r\nactivity = { group = \"androidx.activity\", name = \"activity\", version.ref = \"activity\" }\r\nconstraintlayout = { group = \"androidx.constraintlayout\", name = \"constraintlayout\", version.ref = \"constraintlayout\" }\r\n\r\n[plugins]\r\nandroid-application = { id = \"com.android.application\", version.ref = \"agp\" }\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+--- a/gradle/libs.versions.toml	(revision b2278cea6cd287b3633a47c8aa9fa171e6a9ddda)
++++ b/gradle/libs.versions.toml	(date 1770228504721)
+@@ -8,6 +8,10 @@
+ material = "1.10.0"
+ activity = "1.8.0"
+ constraintlayout = "2.1.4"
++firebaseAuth = "24.0.1"
++credentials = "1.5.0"
++credentialsPlayServicesAuth = "1.5.0"
++googleid = "1.1.1"
+ 
+ [libraries]
+ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+@@ -18,6 +22,10 @@
+ material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+ activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+ constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
++firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
++credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
++credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentialsPlayServicesAuth" }
++googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+ 
+ [plugins]
+ android-application = { id = "com.android.application", version.ref = "agp" }
+Index: .idea/migrations.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/migrations.xml b/.idea/migrations.xml
+new file mode 100644
+--- /dev/null	(date 1770228504754)
++++ b/.idea/migrations.xml	(date 1770228504754)
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectMigrations">
++    <option name="MigrateToGradleLocalJavaHome">
++      <set>
++        <option value="$PROJECT_DIR$" />
++      </set>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/markdown.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/markdown.xml b/.idea/markdown.xml
+new file mode 100644
+--- /dev/null	(date 1770228504746)
++++ b/.idea/markdown.xml	(date 1770228504746)
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="MarkdownSettings">
++    <option name="previewPanelProviderInfo">
++      <ProviderInfo name="Compose (experimental)" className="com.intellij.markdown.compose.preview.ComposePanelProvider" />
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/deploymentTargetSelector.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/deploymentTargetSelector.xml b/.idea/deploymentTargetSelector.xml
+new file mode 100644
+--- /dev/null	(date 1770228504808)
++++ b/.idea/deploymentTargetSelector.xml	(date 1770228504808)
+@@ -0,0 +1,13 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="deploymentTargetSelector">
++    <selectionStates>
++      <SelectionState runConfigName="app">
++        <option name="selectionMode" value="DROPDOWN" />
++      </SelectionState>
++      <SelectionState runConfigName="FirebaseAuthServiceTest">
++        <option name="selectionMode" value="DROPDOWN" />
++      </SelectionState>
++    </selectionStates>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/gradle.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/gradle.xml b/.idea/gradle.xml
+new file mode 100644
+--- /dev/null	(date 1770228504791)
++++ b/.idea/gradle.xml	(date 1770228504791)
+@@ -0,0 +1,19 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="GradleMigrationSettings" migrationVersion="1" />
++  <component name="GradleSettings">
++    <option name="linkedExternalProjectsSettings">
++      <GradleProjectSettings>
++        <option name="testRunner" value="CHOOSE_PER_TEST" />
++        <option name="externalProjectPath" value="$PROJECT_DIR$" />
++        <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$" />
++            <option value="$PROJECT_DIR$/app" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+--- /dev/null	(date 1770236077713)
++++ b/.idea/misc.xml	(date 1770236077713)
+@@ -0,0 +1,9 @@
++<project version="4">
++  <component name="ExternalStorageConfigurationManager" enabled="true" />
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="jbr-21" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/build/classes" />
++  </component>
++  <component name="ProjectType">
++    <option name="id" value="Android" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/.name
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.name b/.idea/.name
+new file mode 100644
+--- /dev/null	(date 1770228504767)
++++ b/.idea/.name	(date 1770228504767)
+@@ -0,0 +1,1 @@
++DalTutor
+\ No newline at end of file
+Index: .idea/AndroidProjectSystem.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/AndroidProjectSystem.xml b/.idea/AndroidProjectSystem.xml
+new file mode 100644
+--- /dev/null	(date 1770228504872)
++++ b/.idea/AndroidProjectSystem.xml	(date 1770228504872)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="AndroidProjectSystem">
++    <option name="providerId" value="com.android.tools.idea.GradleProjectSystem" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/compiler.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/compiler.xml b/.idea/compiler.xml
+new file mode 100644
+--- /dev/null	(date 1770228504850)
++++ b/.idea/compiler.xml	(date 1770228504850)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="CompilerConfiguration">
++    <bytecodeTargetLevel target="21" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1770228504840)
++++ b/.idea/vcs.xml	(date 1770228504840)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/runConfigurations.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/runConfigurations.xml b/.idea/runConfigurations.xml
+new file mode 100644
+--- /dev/null	(date 1770228504818)
++++ b/.idea/runConfigurations.xml	(date 1770228504818)
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="RunConfigurationProducerService">
++    <option name="ignoredProducers">
++      <set>
++        <option value="com.intellij.execution.junit.AbstractAllInDirectoryConfigurationProducer" />
++        <option value="com.intellij.execution.junit.AllInPackageConfigurationProducer" />
++        <option value="com.intellij.execution.junit.PatternConfigurationProducer" />
++        <option value="com.intellij.execution.junit.TestInClassConfigurationProducer" />
++        <option value="com.intellij.execution.junit.UniqueIdConfigurationProducer" />
++        <option value="com.intellij.execution.junit.testDiscovery.JUnitTestDiscoveryConfigurationProducer" />
++        <option value="org.jetbrains.kotlin.idea.junit.KotlinJUnitRunConfigurationProducer" />
++        <option value="org.jetbrains.kotlin.idea.junit.KotlinPatternConfigurationProducer" />
++      </set>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/androidTestResultsUserPreferences.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/androidTestResultsUserPreferences.xml b/.idea/androidTestResultsUserPreferences.xml
+new file mode 100644
+--- /dev/null	(date 1770228504893)
++++ b/.idea/androidTestResultsUserPreferences.xml	(date 1770228504893)
+@@ -0,0 +1,22 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="AndroidTestResultsUserPreferences">
++    <option name="androidTestResultsTableState">
++      <map>
++        <entry key="1430876329">
++          <value>
++            <AndroidTestResultsTableState>
++              <option name="preferredColumnWidths">
++                <map>
++                  <entry key="Duration" value="90" />
++                  <entry key="Pixel_2" value="120" />
++                  <entry key="Tests" value="360" />
++                </map>
++              </option>
++            </AndroidTestResultsTableState>
++          </value>
++        </entry>
++      </map>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1770228504882)
++++ b/.idea/.gitignore	(date 1770228504882)
+@@ -0,0 +1,3 @@
++# Default ignored files
++/shelf/
++/workspace.xml

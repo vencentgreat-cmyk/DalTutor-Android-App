@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
-    // TODO: Temporarily disabled for TDD phase - will be enabled during implementation
-    // id 'com.google.gms.google-services'
+    id 'com.google.gms.google-services'
 }
+
 
 android {
     namespace 'com.example.daltutor'
@@ -39,8 +39,8 @@ dependencies {
     // Firebase dependencies - Temporarily disabled for TDD phase
     // These will be re-enabled when implementation begins (assigned to Jacob Noye)
     // Following TDD principles: Test first, then implement
-    // implementation platform(libs.firebase.bom)
-    // implementation libs.firebase.auth
+     implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
 
     implementation libs.credentials
     implementation libs.credentials.play.services.auth
