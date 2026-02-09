@@ -7,6 +7,7 @@ public interface AuthRepository {
     }
 
     void createUser(String email, String password, AuthCallback callback);
+    void createUser(String email, String password, boolean isTutor, boolean isStudent, AuthCallback callback);
     void signIn(String email, String password, AuthCallback callback);
     void signOut();
     String getCurrentUserId();
