@@ -2,6 +2,7 @@ package com.example.daltutor.auth;
 
 import android.content.Context;
 import com.example.daltutor.R;
+import com.example.daltutor.core.CredentialValidator;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
@@ -20,17 +21,6 @@ public class FirebaseAuthRepository implements AuthRepository {
     private FirebaseAuth mAuth;
     private FirebaseDatabase mDatabase;
     private Context context;
-
-
-    // email regex pattern
-    private static final Pattern EMAIL_PATTERN = Pattern.compile(
-            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
-    );
-
-    // password must contain at least 6 characters, including at least one letter and one number
-    private static final Pattern PASSWORD_PATTERN = Pattern.compile(
-            "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d@$!%*#?&]{6,}$"
-    );
 
     /**
      * Constructs a FirebaseAuthRepository.
@@ -64,7 +54,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!EMAIL_PATTERN.matcher(email.trim()).matches()) {
+        if (!CredentialValidator.isValidEmail(email)) {
             callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
             return;
         }
@@ -75,7 +65,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!PASSWORD_PATTERN.matcher(password).matches()) {
+        if (!CredentialValidator.isValidPassword(password)) {
             callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
             return;
         }
@@ -159,7 +149,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!EMAIL_PATTERN.matcher(email.trim()).matches()) {
+        if (!CredentialValidator.isValidEmail(email)) {
             callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
             return;
         }
@@ -170,7 +160,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!PASSWORD_PATTERN.matcher(password).matches()) {
+        if (!CredentialValidator.isValidPassword(password)) {
             callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
             return;
         }

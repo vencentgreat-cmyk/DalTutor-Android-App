@@ -29,10 +29,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+
     testOptions {
-        unitTests.all {
-            jvmArgs("-XX:+AllowRedefinitionToAddDeleteMethods")
-        }
         unitTests {
             includeAndroidResources = true
         }
@@ -44,16 +42,27 @@ dependencies {
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
+    implementation libs.google.firebase.database
+
+    // JUnit
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+
+    // Robolectric
+    testImplementation libs.robolectric
+    testImplementation libs.core
+
+
+    // UI Automator library
+    androidTestImplementation libs.uiautomator
+    androidTestImplementation libs.runner
+
+    // Mockito
+    testImplementation libs.mockito.core
+    testImplementation libs.mockito.inline
+
+    // Firebase
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.auth
     implementation libs.play.services.auth
-    implementation libs.firebase.database
-    testImplementation libs.junit
-    testImplementation libs.mockito.core
-//    testImplementation libs.mockito.inline
-    testImplementation libs.junit
-    testImplementation libs.robolectric
-    androidTestImplementation libs.ext.junit
-    androidTestImplementation libs.espresso.core
-    implementation platform(libs.firebase.bom)
 }
