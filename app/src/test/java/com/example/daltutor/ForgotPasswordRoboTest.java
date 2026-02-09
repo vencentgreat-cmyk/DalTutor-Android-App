@@ -8,7 +8,9 @@ import android.widget.TextView;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.example.daltutor.ui.ForgotPasswordActivity;
+import com.google.firebase.FirebaseApp;
 
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -27,9 +29,17 @@ public class ForgotPasswordRoboTest {
 
     @Before
     public void setup() {
+        FirebaseApp.clearInstancesForTest();
+        FirebaseApp.initializeApp(ApplicationProvider.getApplicationContext());
+
         controller = Robolectric.buildActivity(ForgotPasswordActivity.class).setup();
         shadow = controller.get();
         context = ApplicationProvider.getApplicationContext();
+    }
+
+    @After
+    public void tearDown() {
+        FirebaseApp.clearInstancesForTest();
     }
 
     @Test
