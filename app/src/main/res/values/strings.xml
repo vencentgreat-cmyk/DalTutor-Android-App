@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">DalTutor</string>
+    <string name="log_in">Log in</string>
+    <string name="email_hint">example@email.ca</string>
+    <string name="password_hint">Password</string>
 </resources>
