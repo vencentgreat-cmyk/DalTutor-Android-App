@@ -1,7 +1,6 @@
 package com.example.daltutor.auth;
 
 import android.content.Context;
-
 import com.example.daltutor.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
