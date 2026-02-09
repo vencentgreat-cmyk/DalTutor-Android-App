@@ -1,11 +1,14 @@
 package com.example.daltutor.auth;
 
+import android.content.Context;
+import com.example.daltutor.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import java.util.regex.Pattern;
 
 public class FirebaseAuthRepository implements AuthRepository {
     private FirebaseAuth mAuth;
+    private Context context;
 
     // email regex pattern
     private static final Pattern EMAIL_PATTERN = Pattern.compile(
@@ -17,31 +20,32 @@ public class FirebaseAuthRepository implements AuthRepository {
             "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d@$!%*#?&]{6,}$"
     );
 
-    public FirebaseAuthRepository(FirebaseAuth firebaseAuth) {
+    public FirebaseAuthRepository(FirebaseAuth firebaseAuth, Context context) {
         mAuth = firebaseAuth;
+        this.context = context;
     }
 
     @Override
     public void createUser(String email, String password, AuthCallback callback) {
         // validate email with regex
         if (email == null || email.trim().isEmpty()) {
-            callback.onFailure("Email cannot be empty");
+            callback.onFailure(context.getString(R.string.INVALID_EMAIL_EMPTY));
             return;
         }
 
         if (!EMAIL_PATTERN.matcher(email.trim()).matches()) {
-            callback.onFailure("Invalid email format");
+            callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
             return;
         }
 
         // validate password with regex
         if (password == null || password.isEmpty()) {
-            callback.onFailure("Password cannot be empty");
+            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_EMPTY));
             return;
         }
 
         if (!PASSWORD_PATTERN.matcher(password).matches()) {
-            callback.onFailure("Password must be at least 6 characters and contain at least one letter and one number");
+            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
             return;
         }
 
@@ -53,12 +57,12 @@ public class FirebaseAuthRepository implements AuthRepository {
                         if (user != null) {
                             callback.onSuccess(user.getUid());
                         } else {
-                            callback.onFailure("User creation failed");
+                            callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
                         }
                     } else {
                         String errorMessage = task.getException() != null
                                 ? task.getException().getMessage()
-                                : "Unknown error";
+                                : context.getString(R.string.UNKNOWN_ERROR);
                         callback.onFailure(errorMessage);
                     }
                 });

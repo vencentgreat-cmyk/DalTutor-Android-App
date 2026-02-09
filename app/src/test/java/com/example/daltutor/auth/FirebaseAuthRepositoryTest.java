@@ -1,6 +1,7 @@
 package com.example.daltutor.auth;
 
 import com.google.firebase.auth.FirebaseAuth;
+import android.content.Context;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -12,7 +13,8 @@ import static org.mockito.Mockito.*;
 public class FirebaseAuthRepositoryTest {
     @Mock
     private FirebaseAuth mockAuth;
-
+    @Mock
+    private Context mockContext;
     private FirebaseAuthRepository repository;
     private String testEmail;
     private String testPassword;
@@ -22,7 +24,7 @@ public class FirebaseAuthRepositoryTest {
     @Before
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        repository = new FirebaseAuthRepository(mockAuth);
+        repository = new FirebaseAuthRepository(mockAuth, mockContext);
         testEmail = "test@example.com";
         testPassword = "password123";
         callbackWasCalled = false;
