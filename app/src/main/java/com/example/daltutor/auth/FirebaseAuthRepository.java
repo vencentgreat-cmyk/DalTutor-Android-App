@@ -22,8 +22,6 @@ public class FirebaseAuthRepository implements AuthRepository {
     private FirebaseDatabase mDatabase;
     private Context context;
 
-    public FirebaseAuthRepository(FirebaseAuth firebaseAuth, Context context) {
-
     /**
      * Constructs a FirebaseAuthRepository.
      *
@@ -151,7 +149,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!EMAIL_PATTERN.matcher(email.trim()).matches()) {
+        if (!CredentialValidator.isValidEmail(email)) {
             callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
             return;
         }
@@ -162,7 +160,7 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        if (!PASSWORD_PATTERN.matcher(password).matches()) {
+        if (!CredentialValidator.isValidPassword(password)) {
             callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
             return;
         }

@@ -14,6 +14,7 @@ activity = "1.8.0"
 constraintlayout = "2.1.4"
 robolectric = "4.16.1"
 uiautomator = "2.3.0"
+firebaseDatabase = "22.0.1"
 
 [libraries]
 core = { module = "androidx.test:core", version.ref = "core" }
@@ -33,6 +34,7 @@ constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayo
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 runner = { module = "androidx.test:runner", version.ref = "core" }
 uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+google-firebase-database = { group = "com.google.firebase", name = "firebase-database", version.ref = "firebaseDatabase" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
