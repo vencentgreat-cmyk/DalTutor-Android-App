@@ -11,6 +11,8 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import android.content.Context;
+
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -45,6 +47,7 @@ public class FirebaseAuthRepositoryTest {
     @Mock
     private FirebaseUser mockFirebaseUser;
 
+    private AutoCloseable closeable;
     private FirebaseAuthRepository repository;
     private String testEmail;
     private String testPassword;
@@ -55,7 +58,7 @@ public class FirebaseAuthRepositoryTest {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.openMocks(this);
+        closeable = MockitoAnnotations.openMocks(this);
         repository = new FirebaseAuthRepository(mockAuth, mockDatabase, mockContext);
         testEmail = "test@example.com";
         testPassword = "password123";
@@ -63,8 +66,15 @@ public class FirebaseAuthRepositoryTest {
         callbackWasCalled = false;
         callbackResult = null;
 
-        when(mockDatabase.getReference("users")).thenReturn(mockUsersRef);
-        when(mockUsersRef.child(testUserId)).thenReturn(mockUserRef);
+        lenient().when(mockDatabase.getReference("users")).thenReturn(mockUsersRef);
+        lenient().when(mockUsersRef.child(testUserId)).thenReturn(mockUserRef);
+    }
+
+    @After
+    public void tearDown() throws Exception {
+        if (closeable != null) {
+            closeable.close();
+        }
     }
 
     // Auth tests
