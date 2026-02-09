@@ -42,7 +42,7 @@ dependencies {
     implementation libs.firebase.database
     testImplementation libs.junit
     testImplementation libs.mockito.core
-    testImplementation libs.mockito.inline
+//    testImplementation libs.mockito.inline
     testImplementation libs.junit
     testImplementation libs.robolectric
     androidTestImplementation libs.ext.junit

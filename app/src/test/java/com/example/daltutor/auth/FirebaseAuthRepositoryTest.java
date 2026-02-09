@@ -13,15 +13,18 @@ import com.google.firebase.database.FirebaseDatabase;
 import android.content.Context;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.robolectric.RobolectricTestRunner;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 import java.util.Map;
 
+@RunWith(RobolectricTestRunner.class)
 public class FirebaseAuthRepositoryTest {
     @Mock
     private FirebaseAuth mockAuth;
