@@ -12,6 +12,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+/**
+ * Firebase-backed implementation of the AuthRepository interface.
+ * Handles user authentication and user data persistence using Firebase Authentication
+ * and Firebase Realtime Database.
+ */
 public class FirebaseAuthRepository implements AuthRepository {
     private FirebaseAuth mAuth;
     private FirebaseDatabase mDatabase;
@@ -28,12 +33,30 @@ public class FirebaseAuthRepository implements AuthRepository {
             "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d@$!%*#?&]{6,}$"
     );
 
+    /**
+     * Constructs a FirebaseAuthRepository.
+     *
+     * @param firebaseAuth     FirebaseAuth instance used for authentication
+     * @param firebaseDatabase FirebaseDatabase instance used for user data storage
+     * @param context          Android context used for accessing string resources
+     */
     public FirebaseAuthRepository(FirebaseAuth firebaseAuth, FirebaseDatabase firebaseDatabase, Context context) {
         mAuth = firebaseAuth;
         mDatabase = firebaseDatabase;
         this.context = context;
     }
 
+    /**
+     * Creates a new user account using email and password authentication.
+     * This method validates the email and password before attempting
+     * Firebase account creation.
+     *
+     * Strictly for testing purposes, the other createUser method is preferred
+     *
+     * @param email    the user's email address
+     * @param password the user's password
+     * @param callback callback used to report success or failure
+     */
     @Override
     public void createUser(String email, String password, AuthCallback callback) {
         // validate email with regex
@@ -77,6 +100,16 @@ public class FirebaseAuthRepository implements AuthRepository {
                 });
     }
 
+    /**
+     * Creates a user record in the Firebase Realtime Database.
+     * Stores role information and metadata associated with the user.
+     *
+     * @param userId     Firebase user ID
+     * @param email      user's email address
+     * @param isTutor    whether the user is a tutor
+     * @param isStudent  whether the user is a student
+     * @param callback  callback used to report success or failure
+     */
     private void createUserInDatabase(String userId, String email, boolean isTutor, boolean isStudent, AuthCallback callback) {
         DatabaseReference usersRef = mDatabase.getReference("users");
         DatabaseReference userRef = usersRef.child(userId);
@@ -102,6 +135,17 @@ public class FirebaseAuthRepository implements AuthRepository {
                 });
     }
 
+    /**
+     * Creates a new user account with assigned roles (tutor and/or student).
+     * After successful authentication, the user's profile is stored
+     * in the Firebase Realtime Database.
+     *
+     * @param email      the user's email address
+     * @param password   the user's password
+     * @param isTutor    whether the user is a tutor
+     * @param isStudent  whether the user is a student
+     * @param callback  callback used to report success or failure
+     */
     @Override
     public void createUser(String email, String password, boolean isTutor, boolean isStudent, AuthCallback callback) {
         // validate that user must be at least one role
@@ -165,12 +209,22 @@ public class FirebaseAuthRepository implements AuthRepository {
         // TODO: implement this
     }
 
+    /**
+     * Returns the UID of the currently authenticated user.
+     *
+     * @return the current user's UID, or null if no user is signed in
+     */
     @Override
     public String getCurrentUserId() {
         FirebaseUser user = mAuth.getCurrentUser();
         return user != null ? user.getUid() : null;
     }
 
+    /**
+     * Checks whether a user is currently signed in.
+     *
+     * @return true if a user is authenticated, false otherwise
+     */
     @Override
     public boolean isUserSignedIn() {
         return mAuth.getCurrentUser() != null;
