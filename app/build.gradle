@@ -47,7 +47,7 @@ dependencies {
     // Following TDD principles: Test first, then implement
      implementation platform(libs.firebase.bom)
     implementation libs.firebase.auth
-
+    implementation libs.firebase.database
     implementation libs.credentials
     implementation libs.credentials.play.services.auth
     implementation libs.googleid
