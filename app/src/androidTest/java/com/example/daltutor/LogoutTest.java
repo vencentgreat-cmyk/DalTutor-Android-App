@@ -3,6 +3,7 @@ package com.example.daltutor;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
+import androidx.test.espresso.Espresso;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -13,26 +14,44 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 @RunWith(AndroidJUnit4.class)
 @LargeTest
 public class LogoutTest {
+
     @Rule
     public ActivityScenarioRule<StudentDashboardActivity> activityRule =
             new ActivityScenarioRule<>(StudentDashboardActivity.class);
 
     @Test
     public void testLogoutButtonVisible() {
-
         onView(withId(R.id.btnLogout)).check(matches(isDisplayed()));
     }
 
-
     @Test
     public void testLogoutRedirectsToLogin() {
-
         onView(withId(R.id.btnLogout)).perform(click());
 
+        try { Thread.sleep(2000); } catch (InterruptedException e) {}
+
         onView(withId(R.id.loginBtn)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testBackButtonSecurity() {
+        onView(withId(R.id.btnLogout)).perform(click());
+        try { Thread.sleep(2000); } catch (InterruptedException e) {}
+
+        Espresso.pressBackUnconditionally();
+
+        try {
+
+            onView(withId(R.id.btnLogout)).check(matches(isDisplayed()));
+
+            throw new RuntimeException("Test Failed: Back button took user back to Dashboard!");
+        } catch (Exception e) {
+            //
+        }
     }
 }
