@@ -2,29 +2,76 @@ package com.example.daltutor;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
+import android.app.role.RoleManager;
+
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
 
 
 public class RoleJUnitTest {
 
+    @Mock
+    private FirebaseUser mockUser;
+
+    @Mock
+    private DatabaseReference mockDatabase;
+
+    private RoleManager roleManager;
+
     @Before
     public void setup(){
-
+        MockitoAnnotations.openMocks(this);
+        roleManager = new RoleManager();
     }
+
+    //Ac1 Tests
 
     @Test
     public void checkUserRoleIsStudent(){
-        assertTrue();
+        String expect = "Student";
+        String userRole = roleManager.getUserRole("Student");
+        assertEquals(expect, userRole);
     }
 
     @Test
     public void checkUserRoleIsTutor(){
-        assertTrue();
+        String expect = "Tutor";
+        String userRole = roleManager.getUserRole("Tutor");
+        assertEquals(expect, userRole);
     }
+
+    @Test
+    public void studentRoleReturnsTrue(){
+        assertTrue(roleManager.isStudent("Student"));
+    }
+
+    @Test
+    public void studentRoleReturnsFalse(){
+        assertFalse(roleManager.isStudent("Tutor"));
+    }
+
+    @Test
+    public void tutorRoleReturnsTrue(){
+        assertTrue(roleManager.isTutor("Tutor"));
+    }
+
+    @Test
+    public void tutorRoleReturnsFalse(){
+        assertFalse(roleManager.isTutor("Student"));
+    }
+
+    @Test
+    public void testNullRole(){
+        String userRole = roleManger.getUserRole(null);
+        assertEquals(null, userRole);
+    }
+
 }
