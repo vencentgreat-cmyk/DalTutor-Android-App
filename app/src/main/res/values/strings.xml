@@ -7,6 +7,8 @@
     <string name="USER_CREATION_FAIL">User creation failed</string>
     <string name="DATABASE_WRITE_FAIL">Database write failed</string>
     <string name="UNKNOWN_ERROR">Unknown error</string>
+    <string name="STUDENT_DASHBOARD_ROLE">Student</string>
+    <string name="TUTOR_DASHBOARD_ROLE">Tutor</string>
     <string name="EMAIL_ALREADY_IN_USE">Email is already registered</string>
     <string name="forgot_password">Forgot Password</string>
     <string name="submit">Submit</string>
