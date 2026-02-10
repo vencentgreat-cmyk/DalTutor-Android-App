@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace 'com.example.daltutor'
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.example.daltutor"
@@ -39,11 +37,16 @@ dependencies {
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.auth
     implementation libs.play.services.auth
+    implementation libs.firebase.database
+
+    // Unit tests (run on JVM)
     testImplementation libs.junit
     testImplementation libs.mockito.core
     testImplementation libs.mockito.inline
-    testImplementation libs.junit
+    testImplementation libs.robolectric
+
+    // Instrumented tests (run on device/emulator)
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
-    implementation platform(libs.firebase.bom)
+    androidTestImplementation libs.core.uiautomator
 }

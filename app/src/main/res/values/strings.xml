@@ -6,4 +6,6 @@
     <string name="INVALID_PASSWORD_STRENGTH">Password must be at least 6 characters and contain at least one letter and one number</string>
     <string name="USER_CREATION_FAIL">User creation failed</string>
     <string name="UNKNOWN_ERROR">Unknown error</string>
+    <string name="STUDENT_DASHBOARD_ROLE">Student</string>
+    <string name="TUTOR_DASHBOARD_ROLE">Tutor</string>
 </resources>
