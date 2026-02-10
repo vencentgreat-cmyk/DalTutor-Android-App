@@ -12,8 +12,19 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
 
-public class StudentDashboardActivity extends AppCompatActivity {
+/**
+ * Dashboard activity for Students/Tutors.
+ * Handles user navigation and secure logout functionality.
+ */
 
+public class StudentDashboardActivity extends AppCompatActivity {
+    /**
+     * Initializes the UI and sets up the logout button listener.
+     * When clicked, it signs the user out of Firebase and clears the activity stack
+     * to prevent returning via the back button.
+     *
+     * @param savedInstanceState validation instance state
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
