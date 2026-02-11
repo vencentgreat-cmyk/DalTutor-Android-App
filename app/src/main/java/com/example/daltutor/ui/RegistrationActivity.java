@@ -1,12 +1,11 @@
 package com.example.daltutor.ui;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -17,26 +16,40 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
 import com.example.daltutor.RegistrationValidator;
+import com.example.daltutor.auth.AuthRepository.AuthCallback;
+import com.example.daltutor.auth.FirebaseAuthRepository;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class RegistrationActivity extends AppCompatActivity {
-
     private EditText emailField;
     private EditText passwordField;
-    private Spinner roleSpinner;
+    private CheckBox checkBoxTutor;
+    private CheckBox checkBoxStudent;
     private Button registerButton;
+    private FirebaseAuthRepository authRepository;
+    private TextView roleErrorTextView;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_register);
+
+        // Initialize Firebase repository
+        authRepository = new FirebaseAuthRepository(
+                FirebaseAuth.getInstance(),
+                FirebaseDatabase.getInstance(),
+                this
+        );
 
         emailField = findViewById(R.id.editTextEmail);
         passwordField = findViewById(R.id.editTextPassword);
-        roleSpinner = findViewById(R.id.spinnerRole);
+        checkBoxTutor = findViewById(R.id.checkBoxTutor);
+        checkBoxStudent = findViewById(R.id.checkBoxStudent);
         registerButton = findViewById(R.id.buttonRegister);
-
-        setupRoleSpinner();
+        roleErrorTextView = findViewById(R.id.textViewRoleError);
 
         registerButton.setOnClickListener(v -> onRegisterClick(v));
 
@@ -45,31 +58,64 @@ public class RegistrationActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
-        Intent intent = new Intent(this, ForgotPasswordActivity.class);
-        startActivity(intent);
-    }
-
-    private void setupRoleSpinner() {
-        String[] roles = {"Select Role", "Tutor", "Student"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, roles);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        roleSpinner.setAdapter(adapter);
     }
 
     public void onRegisterClick(View v) {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
+        boolean isTutor = checkBoxTutor.isChecked();
+        boolean isStudent = checkBoxStudent.isChecked();
+
+        // clear previous errors
+        emailField.setError(null);
+        passwordField.setError(null);
+
+        // validate all fields and collect errors
+        boolean hasErrors = false;
 
         if (!RegistrationValidator.isValidEmail(email)) {
-            emailField.setError("Invalid Email");
-        } else if (!RegistrationValidator.isValidPassword(password)) {
-            passwordField.setError("Password too short");
-        } else if (roleSpinner.getSelectedItemPosition() == 0) {
-            Toast.makeText(this, "Please select a role", Toast.LENGTH_SHORT).show();
-        } else {
-            // Success: Proceed to AC4 (Firebase)
+            emailField.setError(getString(R.string.INVALID_EMAIL_FORMAT));
+            hasErrors = true;
         }
+
+        if (!RegistrationValidator.isValidPassword(password)) {
+            passwordField.setError(getString(R.string.INVALID_PASSWORD_STRENGTH));
+            hasErrors = true;
+        }
+
+        // check if at least one role is selected
+        if (!isTutor && !isStudent) {
+            roleErrorTextView.setText(getString(R.string.INVALID_ROLE_SELECTION));
+            roleErrorTextView.setVisibility(View.VISIBLE);
+            hasErrors = true;
+        } else {
+            roleErrorTextView.setVisibility(View.GONE);
+        }
+
+        if (hasErrors) {
+            return;
+        }
+
+        registerButton.setEnabled(false);
+
+        // create user with Firebase
+        authRepository.createUser(email, password, isTutor, isStudent, new AuthCallback() {
+            @Override
+            public void onSuccess(String userId) {
+                Toast.makeText(RegistrationActivity.this,
+                        getString(R.string.REGISTRATION_SUCCESSFUL), Toast.LENGTH_SHORT).show();
+
+                // TODO: Navigate to next activity (e.g., dashboard navigator)
+
+                registerButton.setEnabled(true);
+            }
+
+            @Override
+            public void onFailure(String errorMessage) {
+                Toast.makeText(RegistrationActivity.this,
+                        getString(R.string.REGISTRATION_FAILED) + errorMessage, Toast.LENGTH_LONG).show();
+                registerButton.setEnabled(true);
+            }
+        });
     }
 }

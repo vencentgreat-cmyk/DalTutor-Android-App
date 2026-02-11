@@ -6,7 +6,6 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
-
 import com.example.daltutor.ui.RegistrationActivity;
 
 import org.junit.Rule;
@@ -28,10 +27,17 @@ public class RegistrationUITest {
         Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
                 .perform(ViewActions.typeText("123"), ViewActions.closeSoftKeyboard());
 
+        Espresso.onView(ViewMatchers.withId(R.id.checkBoxTutor))
+                .perform(ViewActions.click());
+        Espresso.onView(ViewMatchers.withId(R.id.checkBoxStudent))
+                .perform(ViewActions.click());
+
         Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
-        Espresso.onView(ViewMatchers.withText("Invalid Email")).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
-        Espresso.onView(ViewMatchers.withText("Password too short")).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .check(ViewAssertions.matches(ViewMatchers.hasErrorText("Invalid email format")));
+        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
+                .check(ViewAssertions.matches(ViewMatchers.hasErrorText("Password must be at least 6 characters and contain at least one letter and one number")));
     }
 
     @Test
@@ -44,6 +50,8 @@ public class RegistrationUITest {
 
         Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
-        Espresso.onView(ViewMatchers.withText("Please select a role")).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        Espresso.onView(ViewMatchers.withId(R.id.textViewRoleError))
+                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Please select at least one role")));
     }
 }
