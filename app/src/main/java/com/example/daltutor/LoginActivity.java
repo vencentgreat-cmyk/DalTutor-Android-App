@@ -5,6 +5,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -30,22 +31,28 @@ public class LoginActivity extends AppCompatActivity {
         Button loginButton = findViewById(R.id.loginButton);
         EditText loginEmail = findViewById(R.id.loginEmail);
         EditText loginPassword = findViewById(R.id.loginPassword);
+
         FirebaseAuth auth = FirebaseAuth.getInstance();
+        FirebaseUser loggedInUser = auth.getCurrentUser();
+        if (loggedInUser != null) {
+            loginUser(loggedInUser);
+        }
 
         loginButton.setOnClickListener(v -> {
-            String email = loginEmail.getText().toString();
-            String password = loginPassword.getText().toString();
+            String email = loginEmail.getText().toString().trim();
+            String password = loginPassword.getText().toString().trim();
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "WARNING: Email and password fields are empty",
+                Toast.makeText(this, "WARNING: Email or password field is empty",
                         Toast.LENGTH_SHORT).show();
             } else {
-                auth.signInWithEmailAndPassword("email_here", "password_here")
+                auth.signInWithEmailAndPassword(email, password)
                         .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
                         FirebaseUser user = auth.getCurrentUser();
-                        //
-                        // Redirect the user to the tutor or student page here
-                        //
+                        // Temporary message
+                        Toast.makeText(this, "Authentication Success",
+                                Toast.LENGTH_SHORT).show();
+                        loginUser(user);
                     } else {
                         Toast.makeText(this, "Authentication Failed",
                                 Toast.LENGTH_SHORT).show();
@@ -53,6 +60,12 @@ public class LoginActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+
+    protected void loginUser(FirebaseUser user) {
+        //
+        // Redirect the user to the tutor or student page here
+        //
     }
 
 }
