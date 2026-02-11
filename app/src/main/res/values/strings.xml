@@ -15,4 +15,14 @@
     <string name="submit">Submit</string>
     <string name="email_not_registered">The email provided has no account associated with it</string>
     <string name="password_reset_sent">An email with password reset instructions has been sent to the provided address</string>
+    <string name="SIGN_UP">Sign Up</string>
+    <string name="LOG_IN">Log in</string>
+    <string name="WELCOME_MESSAGE">Welcome to DalTutor!</string>
+    <string name="register_to_dal_tutor">Register to Dal Tutor</string>
+    <string name="email_address">Email Address</string>
+    <string name="password_min_6_chars">Password (min. 6 chars)</string>
+    <string name="i_want_to_be_a_tutor">I want to be a Tutor</string>
+    <string name="i_want_to_be_a_student">I want to be a Student</string>
+    <string name="register">Register</string>
+    <string name="select_role_s">Select Role(s):</string>
 </resources>
