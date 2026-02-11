@@ -46,6 +46,20 @@ public class RoleRoboelectricTest {
         assertNotNull(dashboard);
     }
 
+    //Ac3 Test
+
+    @Test
+    public void tutorDashboardDisplaysOnTutorRole(){
+        String userRole = "Tutor";
+        Class<?> dashboardClass = roleManager.getDashboardActivity(userRole);
+        assertEquals(TutorDashboard.class, dashboardClass);
+    }
+
+    @Test
+    public void tutorDashboardCanBeCreated(){
+        TutorDashboard dashboard = Robolectric.buildActivity(TutorDashboard.class).create().get();
+        assertNotNull(dashboard);
+    }
 
 
 

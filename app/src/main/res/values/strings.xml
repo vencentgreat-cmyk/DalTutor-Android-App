@@ -13,4 +13,5 @@
     <string name="submit">Submit</string>
     <string name="email_not_registered">The email provided has no account associated with it</string>
     <string name="password_reset_sent">An email with password reset instructions has been sent to the provided address</string>
+    <string name="DATABASE_WRITE_FAIL">Database write failed</string>
 </resources>
