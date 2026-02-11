@@ -1,11 +1,13 @@
 package com.example.daltutor.auth;
 
+import com.example.daltutor.R;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -194,6 +196,46 @@ public class FirebaseAuthRepositoryTest {
         assertEquals("Should fail when user is neither tutor nor student", "failure", callbackResult);
 
         verify(mockAuth, never()).createUserWithEmailAndPassword(anyString(), anyString());
+        verify(mockDatabase, never()).getReference(anyString());
+    }
+
+    @Test
+    public void testDuplicateEmailShouldFail() {
+        // setup auth task to fail with FirebaseAuthUserCollisionException
+        FirebaseAuthUserCollisionException collisionException = mock(FirebaseAuthUserCollisionException.class);
+        when(collisionException.getMessage()).thenReturn("The email address is already in use by another account.");
+
+        when(mockAuth.createUserWithEmailAndPassword(testEmail, testPassword)).thenReturn(mockAuthTask);
+        when(mockAuthTask.isSuccessful()).thenReturn(false);
+        when(mockAuthTask.getException()).thenReturn(collisionException);
+
+        doAnswer(invocation -> {
+            OnCompleteListener<AuthResult> listener = invocation.getArgument(0);
+            listener.onComplete(mockAuthTask);
+            return mockAuthTask;
+        }).when(mockAuthTask).addOnCompleteListener(any());
+
+        // mock the string resource
+        when(mockContext.getString(R.string.EMAIL_ALREADY_IN_USE)).thenReturn("Email is already registered");
+
+        repository.createUser(testEmail, testPassword, true, false, new AuthRepository.AuthCallback() {
+            @Override
+            public void onSuccess(String userId) {
+                callbackWasCalled = true;
+                callbackResult = "success";
+            }
+
+            @Override
+            public void onFailure(String error) {
+                callbackWasCalled = true;
+                callbackResult = error;
+            }
+        });
+
+        assertTrue("Callback should be called", callbackWasCalled);
+        assertEquals("Should fail with duplicate email error", "Email is already registered", callbackResult);
+
+        // verify that database operations were never attempted
         verify(mockDatabase, never()).getReference(anyString());
     }
 
