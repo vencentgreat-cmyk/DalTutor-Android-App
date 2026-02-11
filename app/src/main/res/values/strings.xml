@@ -1,5 +1,21 @@
 <resources>
     <string name="app_name">DalTutor</string>
+    <string name="INVALID_EMAIL_EMPTY">Email cannot be empty</string>
+    <string name="INVALID_EMAIL_FORMAT">Invalid email format</string>
+    <string name="INVALID_PASSWORD_EMPTY">Password cannot be empty</string>
+    <string name="INVALID_PASSWORD_STRENGTH">Password must be at least 6 characters and contain at least one letter and one number</string>
+    <string name="INVALID_ROLE_SELECTION">Please select at least one role</string>
+    <string name="REGISTRATION_SUCCESSFUL">Registration successful</string>
+    <string name="REGISTRATION_FAILED">Registration failed</string>
+    <string name="USER_CREATION_FAIL">User creation failed</string>
+    <string name="DATABASE_WRITE_FAIL">Database write failed</string>
+    <string name="UNKNOWN_ERROR">Unknown error</string>
+    <string name="EMAIL_ALREADY_IN_USE">Email is already registered</string>
+    <string name="forgot_password_button">Forgot Password?</string>
+    <string name="forgot_password">Forgot Password</string>
+    <string name="submit">Submit</string>
+    <string name="email_not_registered">The email provided has no account associated with it</string>
+    <string name="password_reset_sent">An email with password reset instructions has been sent to the provided address</string>
     <string name="log_in">Log in</string>
     <string name="email_hint">example@email.ca</string>
     <string name="password_hint">Password</string>

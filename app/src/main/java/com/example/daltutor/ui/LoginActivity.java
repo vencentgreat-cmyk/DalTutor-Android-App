@@ -1,10 +1,11 @@
-package com.example.daltutor;
+package com.example.daltutor.ui;
 
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.daltutor.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -28,6 +29,7 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         Button loginButton = findViewById(R.id.loginButton);
+        Button forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
         EditText loginEmail = findViewById(R.id.loginEmail);
         EditText loginPassword = findViewById(R.id.loginPassword);
 
@@ -59,6 +61,8 @@ public class LoginActivity extends AppCompatActivity {
                 });
             }
         });
+
+
     }
 
     protected void loginUser(FirebaseUser user) {

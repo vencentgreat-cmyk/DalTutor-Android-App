@@ -5,12 +5,14 @@ plugins {
 
 android {
     namespace 'com.example.daltutor'
-    compileSdk 36
+    compileSdk {
+        version = release(36)
+    }
 
     defaultConfig {
         applicationId "com.example.daltutor"
         minSdk 30
-        targetSdk 36
+        targetSdk 34
         versionCode 1
         versionName "1.0"
 
@@ -27,6 +29,12 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
 }
 
 dependencies {
@@ -34,20 +42,34 @@ dependencies {
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
+    implementation libs.google.firebase.database
 
+    // JUnit
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+
+    // Robolectric
+    testImplementation libs.robolectric
+    testImplementation libs.core
+
+    // Espresso
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.espresso.contrib
+    androidTestImplementation libs.espresso.intents
+
+    // UI Automator library
+    androidTestImplementation libs.uiautomator
+    androidTestImplementation libs.runner
+
+    // Mockito
+    testImplementation libs.mockito.core
+    testImplementation libs.mockito.inline
+
+    // Firebase
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.auth
+    implementation libs.play.services.auth
 
-    implementation libs.credentials
-    implementation libs.credentials.play.services.auth
-    implementation libs.googleid
-
-    // Testing dependencies
-    testImplementation libs.junit
-    testImplementation "org.mockito:mockito-core:5.11.0"
-
-    androidTestImplementation libs.ext.junit
-    androidTestImplementation libs.espresso.core
-    androidTestImplementation "org.mockito:mockito-android:5.11.0"
-    androidTestImplementation "org.mockito:mockito-core:5.11.0"
+    androidTestImplementation libs.runner
+    androidTestImplementation libs.rules
 }
