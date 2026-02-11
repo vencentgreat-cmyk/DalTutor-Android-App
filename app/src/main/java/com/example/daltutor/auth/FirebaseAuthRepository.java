@@ -4,6 +4,7 @@ import android.content.Context;
 import com.example.daltutor.R;
 import com.example.daltutor.core.CredentialValidator;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -190,16 +191,22 @@ public class FirebaseAuthRepository implements AuthRepository {
                         if (user != null) {
                             String userId = user.getUid();
 
-                            // Create user entry in database
+                            // create user entry in database
                             createUserInDatabase(userId, email.trim(), isTutor, isStudent, callback);
                         } else {
                             callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
                         }
                     } else {
-                        String errorMessage = task.getException() != null
-                                ? task.getException().getMessage()
-                                : context.getString(R.string.UNKNOWN_ERROR);
-                        callback.onFailure(errorMessage);
+                        // check for duplicate email error
+                        Exception exception = task.getException();
+                        if (exception instanceof FirebaseAuthUserCollisionException) {
+                            callback.onFailure(context.getString(R.string.EMAIL_ALREADY_IN_USE));
+                        } else {
+                            String errorMessage = exception != null
+                                    ? exception.getMessage()
+                                    : context.getString(R.string.UNKNOWN_ERROR);
+                            callback.onFailure(errorMessage);
+                        }
                     }
                 });
     }
