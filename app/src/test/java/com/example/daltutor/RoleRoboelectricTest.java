@@ -1,23 +1,53 @@
 package com.example.daltutor;
 
-import android.content.Context;
+import com.example.daltutor.core.RoleManager;
+import android.content.Intent;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.RadioButton;
-import android.widget.Spinner;
-import android.widget.TextView;
-
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
-import org.robolectric.android.controller.ActivityController;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowActivity;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import com.example.daltutor.ui.MainActivity;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 36)
 public class RoleRoboelectricTest {
+
+    private MainActivity activity;
+    private RoleManager roleManager;
+
+    @Before
+    public void setup(){
+        roleManager = new RoleManager();
+    }
+
+    //Ac2 Test
+
+    @Test
+    public void studentDashboardDisplayOnStudentRole(){
+        String userRole = "Student";
+        Class<?> dashboardClass = roleManager.getDashboardActivity(userRole);
+        assertEquals(StudentDashboard.class, dashboardClass);
+    }
+
+    @Test
+    public void studentDashboardCanBeCreated() {
+        StudentDashboard dashboard = Robolectric.buildActivity(StudentDashboard.class).create().get();
+        assertNotNull(dashboard);
+    }
+
+
+
+
 
 }
