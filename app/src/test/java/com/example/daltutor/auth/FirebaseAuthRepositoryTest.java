@@ -22,6 +22,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
@@ -29,6 +30,7 @@ import static org.mockito.Mockito.*;
 import java.util.Map;
 
 @RunWith(org.robolectric.RobolectricTestRunner.class)
+@Config(sdk = 30)
 public class FirebaseAuthRepositoryTest {
     @Mock
     private FirebaseAuth mockAuth;
