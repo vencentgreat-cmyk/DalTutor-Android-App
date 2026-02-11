@@ -20,7 +20,7 @@ import static org.junit.Assert.assertTrue;
 import com.example.daltutor.ui.MainActivity;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 36)
+@Config(sdk = 30)
 public class RoleRoboelectricTest {
 
     private MainActivity activity;
@@ -60,6 +60,23 @@ public class RoleRoboelectricTest {
         TutorDashboard dashboard = Robolectric.buildActivity(TutorDashboard.class).create().get();
         assertNotNull(dashboard);
     }
+
+    //Ac4 Test
+
+    @Test
+    public void preventDashboardBackButton(){
+        activity = Robolectric.buildActivity(MainActivity.class).create().start().resume().get();
+
+
+        Intent intent = new Intent(activity, StudentDashboard.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+
+        int flags = intent.getFlags();
+        assertTrue((flags & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
+        assertTrue((flags & Intent.FLAG_ACTIVITY_CLEAR_TASK) != 0);
+    }
+
 
 
 

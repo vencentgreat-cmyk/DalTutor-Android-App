@@ -25,12 +25,8 @@ import java.util.List;
 
 
 
-<<<<<<<< HEAD:app/src/main/java/com/example/daltutor/StudentDashboard.java
 public class StudentDashboard extends AppCompatActivity {
-========
-public class MainActivity extends AppCompatActivity {
     FirebaseDatabase database = null;
->>>>>>>> origin/feature/Role_Dashboard:app/src/main/java/com/example/daltutor/MainActivity.java
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

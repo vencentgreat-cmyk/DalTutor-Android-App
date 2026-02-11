@@ -21,10 +21,17 @@ public class RoleManager {
         return ROLE_STUDENT.equals(role);
     }
 
+    //check if tutor
+    public boolean isTutor(String role){
+        return ROLE_TUTOR.equals(role);
+    }
+
     //get the dashboard activity
     public Class<?> getDashboardActivity(String role){
         if(isStudent(role)){
             return StudentDashboard.class;
+        } else if (isTutor(role)) {
+            return TutorDashboard.class;
         }
         return null;
     }

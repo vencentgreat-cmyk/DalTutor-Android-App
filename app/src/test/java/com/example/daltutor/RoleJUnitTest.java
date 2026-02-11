@@ -10,8 +10,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
-import android.app.role.RoleManager;
-
+import com.example.daltutor.core.RoleManager;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 
@@ -53,10 +52,12 @@ public class RoleJUnitTest {
         assertTrue(roleManager.isStudent("Student"));
     }
 
+
     @Test
     public void studentRoleReturnsFalse(){
         assertFalse(roleManager.isStudent("Tutor"));
     }
+
 
     @Test
     public void tutorRoleReturnsTrue(){
@@ -70,7 +71,7 @@ public class RoleJUnitTest {
 
     @Test
     public void testNullRole(){
-        String userRole = roleManger.getUserRole(null);
+        String userRole = roleManager.getUserRole(null);
         assertEquals(null, userRole);
     }
 
