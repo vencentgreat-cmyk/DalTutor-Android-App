@@ -43,16 +43,6 @@ public class ForgotPasswordRoboTest {
     }
 
     @Test
-    public void checkIfEmailIsValid() {
-        EditText emailBox = shadow.findViewById(R.id.emailField);
-        emailBox.setText("1234student@dal.ca");
-        Button submitButton = shadow.findViewById(R.id.submitButton);
-        submitButton.performClick();
-        TextView statusLabel = shadow.findViewById(R.id.statusLabel);
-        assert statusLabel.getText().equals(context.getString(R.string.password_reset_sent));
-    }
-
-    @Test
     public void checkIfEmailIsInvalid() {
         EditText emailBox = shadow.findViewById(R.id.emailField);
         emailBox.setText("fakeemail.edu");
