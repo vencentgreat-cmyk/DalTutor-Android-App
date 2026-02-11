@@ -35,11 +35,8 @@ dependencies {
     implementation libs.activity
     implementation libs.constraintlayout
 
-    // Firebase dependencies - Temporarily disabled for TDD phase
-    // These will be re-enabled when implementation begins (assigned to Jacob Noye)
-    // Following TDD principles: Test first, then implement
-    // implementation platform(libs.firebase.bom)
-    // implementation libs.firebase.auth
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
 
     implementation libs.credentials
     implementation libs.credentials.play.services.auth
