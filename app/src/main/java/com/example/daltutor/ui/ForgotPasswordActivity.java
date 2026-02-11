@@ -46,12 +46,20 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private void submitEmail() {
         String email = emailField.getText().toString();
 
-        if (CredentialValidator.isValidEmail(email)) {
-            crud.sendPasswordResetEmail(email);
-            emailField.setText("");
-            statusText.setText(getString(R.string.password_reset_sent));
-        } else {
+        if (!CredentialValidator.isValidEmail(email)) {
             statusText.setText(getString(R.string.INVALID_EMAIL_FORMAT));
+            return;
         }
+
+        crud.checkUserExists(email, (x, y) -> {
+            if (x)
+            {
+                crud.sendPasswordResetEmail(email);
+                emailField.setText("");
+                statusText.setText(getString(R.string.password_reset_sent));
+            } else {
+                statusText.setText(getString(R.string.email_not_registered));
+            }
+        });
     }
 }
