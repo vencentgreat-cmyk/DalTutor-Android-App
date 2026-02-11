@@ -92,6 +92,7 @@ public class FirebaseAuthRepository implements AuthRepository {
     /**
      * Creates a user record in the Firebase Realtime Database.
      * Stores role information and metadata associated with the user.
+     * If database write fails, the authenticated user is deleted to maintain atomicity.
      *
      * @param userId     Firebase user ID
      * @param email      user's email address
@@ -117,10 +118,24 @@ public class FirebaseAuthRepository implements AuthRepository {
                     callback.onSuccess(userId);
                 })
                 .addOnFailureListener(e -> {
-                    String errorMessage = e.getMessage() != null
-                            ? e.getMessage()
-                            : context.getString(R.string.DATABASE_WRITE_FAIL);
-                    callback.onFailure(errorMessage);
+                    // Atomic rollback: delete the authenticated user since database write failed
+                    FirebaseUser currentUser = mAuth.getCurrentUser();
+                    if (currentUser != null && currentUser.getUid().equals(userId)) {
+                        currentUser.delete()
+                                .addOnCompleteListener(deleteTask -> {
+                                    // report the original database error regardless of delete success
+                                    String errorMessage = e.getMessage() != null
+                                            ? e.getMessage()
+                                            : context.getString(R.string.DATABASE_WRITE_FAIL);
+                                    callback.onFailure(errorMessage);
+                                });
+                    } else {
+                        // if user doesn't exist or mismatch, just report the database error
+                        String errorMessage = e.getMessage() != null
+                                ? e.getMessage()
+                                : context.getString(R.string.DATABASE_WRITE_FAIL);
+                        callback.onFailure(errorMessage);
+                    }
                 });
     }
 
@@ -128,6 +143,8 @@ public class FirebaseAuthRepository implements AuthRepository {
      * Creates a new user account with assigned roles (tutor and/or student).
      * After successful authentication, the user's profile is stored
      * in the Firebase Realtime Database.
+     * This operation is atomic: if database creation fails, the authenticated
+     * user will be deleted to prevent orphaned authentication records.
      *
      * @param email      the user's email address
      * @param password   the user's password
