@@ -1,5 +1,6 @@
-package com.example.daltutor;
+package com.example.daltutor.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -14,7 +15,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity {
+import com.example.daltutor.R;
+import com.example.daltutor.RegistrationValidator;
+
+public class RegistrationActivity extends AppCompatActivity {
 
     private EditText emailField;
     private EditText passwordField;
@@ -41,6 +45,9 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Intent intent = new Intent(this, ForgotPasswordActivity.class);
+        startActivity(intent);
     }
 
     private void setupRoleSpinner() {

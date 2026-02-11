@@ -7,6 +7,8 @@ import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 
+import com.example.daltutor.ui.RegistrationActivity;
+
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -15,8 +17,8 @@ import org.junit.runner.RunWith;
 public class RegistrationUITest {
 
     @Rule
-    public ActivityScenarioRule<MainActivity> activityRule =
-            new ActivityScenarioRule<>(MainActivity.class);
+    public ActivityScenarioRule<RegistrationActivity> activityRule =
+            new ActivityScenarioRule<>(RegistrationActivity.class);
 
     @Test
     public void testEmptyEmailAndShortPasswordShowsError() {
