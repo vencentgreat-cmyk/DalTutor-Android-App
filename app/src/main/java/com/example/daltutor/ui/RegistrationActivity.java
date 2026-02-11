@@ -112,8 +112,28 @@ public class RegistrationActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(String errorMessage) {
-                Toast.makeText(RegistrationActivity.this,
-                        getString(R.string.REGISTRATION_FAILED) + errorMessage, Toast.LENGTH_LONG).show();
+                // displays errors possibly returned by FirebaseAuthRepository
+                if (errorMessage.equals(getString(R.string.EMAIL_ALREADY_IN_USE))) {
+                    emailField.setError(errorMessage);
+                    emailField.requestFocus();
+                } else if (errorMessage.equals(getString(R.string.INVALID_EMAIL_FORMAT)) ||
+                        errorMessage.equals(getString(R.string.INVALID_EMAIL_EMPTY))) {
+                    emailField.setError(errorMessage);
+                    emailField.requestFocus();
+                } else if (errorMessage.equals(getString(R.string.INVALID_PASSWORD_STRENGTH)) ||
+                        errorMessage.equals(getString(R.string.INVALID_PASSWORD_EMPTY))) {
+                    passwordField.setError(errorMessage);
+                    passwordField.requestFocus();
+                } else if (errorMessage.contains("tutor") || errorMessage.contains("student")) {
+                    roleErrorTextView.setText(errorMessage);
+                    roleErrorTextView.setVisibility(View.VISIBLE);
+                } else {
+                    // catch rest of errors
+                    Toast.makeText(RegistrationActivity.this,
+                            getString(R.string.REGISTRATION_FAILED) + " " + errorMessage,
+                            Toast.LENGTH_LONG).show();
+                }
+
                 registerButton.setEnabled(true);
             }
         });
