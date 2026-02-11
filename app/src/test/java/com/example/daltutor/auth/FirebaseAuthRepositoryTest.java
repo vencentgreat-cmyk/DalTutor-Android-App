@@ -43,6 +43,8 @@ public class FirebaseAuthRepositoryTest {
     @Mock
     private Task<Void> mockDatabaseTask;
     @Mock
+    private Task<Void> mockDeleteTask;
+    @Mock
     private AuthResult mockAuthResult;
     @Mock
     private FirebaseUser mockFirebaseUser;
@@ -378,6 +380,14 @@ public class FirebaseAuthRepositoryTest {
         when(mockFirebaseUser.getUid()).thenReturn(testUserId);
         when(mockFirebaseUser.getEmail()).thenReturn(testEmail);
 
+        // setup user delete task (needed for rollback)
+        when(mockFirebaseUser.delete()).thenReturn(mockDeleteTask);
+        doAnswer(invocation -> {
+            OnCompleteListener<Void> listener = invocation.getArgument(0);
+            listener.onComplete(mockDeleteTask);
+            return mockDeleteTask;
+        }).when(mockDeleteTask).addOnCompleteListener(any());
+
         // setup database task (failure)
         Exception dbException = new Exception("Database write failed");
         when(mockUserRef.setValue(any())).thenReturn(mockDatabaseTask);
@@ -407,6 +417,64 @@ public class FirebaseAuthRepositoryTest {
 
         assertTrue("Callback should be called", callbackWasCalled);
         assertEquals("Should fail when database write fails", "failure", callbackResult);
+    }
+
+    @Test
+    public void testDatabaseWriteFailureShouldTriggerAuthRollback() {
+        // setup auth task (success)
+        when(mockAuth.createUserWithEmailAndPassword(testEmail, testPassword)).thenReturn(mockAuthTask);
+        when(mockAuthTask.isSuccessful()).thenReturn(true);
+        doAnswer(invocation -> {
+            OnCompleteListener<AuthResult> listener = invocation.getArgument(0);
+            listener.onComplete(mockAuthTask);
+            return mockAuthTask;
+        }).when(mockAuthTask).addOnCompleteListener(any());
+
+        when(mockAuth.getCurrentUser()).thenReturn(mockFirebaseUser);
+        when(mockFirebaseUser.getUid()).thenReturn(testUserId);
+        when(mockFirebaseUser.getEmail()).thenReturn(testEmail);
+
+        // setup user delete task
+        when(mockFirebaseUser.delete()).thenReturn(mockDeleteTask);
+        doAnswer(invocation -> {
+            OnCompleteListener<Void> listener = invocation.getArgument(0);
+            listener.onComplete(mockDeleteTask);
+            return mockDeleteTask;
+        }).when(mockDeleteTask).addOnCompleteListener(any());
+
+        // setup database task (failure)
+        Exception dbException = new Exception("Database write failed");
+        when(mockUserRef.setValue(any())).thenReturn(mockDatabaseTask);
+        doAnswer(invocation -> {
+            return mockDatabaseTask;
+        }).when(mockDatabaseTask).addOnSuccessListener(any());
+
+        doAnswer(invocation -> {
+            OnFailureListener listener = invocation.getArgument(0);
+            listener.onFailure(dbException);
+            return mockDatabaseTask;
+        }).when(mockDatabaseTask).addOnFailureListener(any());
+
+        repository.createUser(testEmail, testPassword, false, true, new AuthRepository.AuthCallback() {
+            @Override
+            public void onSuccess(String userId) {
+                callbackWasCalled = true;
+                callbackResult = "success";
+            }
+
+            @Override
+            public void onFailure(String error) {
+                callbackWasCalled = true;
+                callbackResult = "failure";
+            }
+        });
+
+        assertTrue("Callback should be called", callbackWasCalled);
+        assertEquals("Should fail when database write fails", "failure", callbackResult);
+
+        // verify that user deletion was attempted
+        verify(mockFirebaseUser).delete();
+        verify(mockDeleteTask).addOnCompleteListener(any());
     }
 
     @Test
