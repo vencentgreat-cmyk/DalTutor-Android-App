@@ -17,6 +17,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import static org.mockito.ArgumentMatchers.anyInt;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -66,19 +67,18 @@ public class FirebaseLoginTest {
     }
 
     private void stubFirebaseSignInFailure(String email, String password) {
-        @SuppressWarnings("unchecked")
-        Task<AuthResult> mockTask = (Task<AuthResult>) mock(Task.class);
-
+        Task<AuthResult> mockTask = mock(Task.class);
         when(mockTask.isSuccessful()).thenReturn(false);
-        when(mockTask.getException()).thenReturn(new Exception("invalid credentials"));
+        when(mockTask.getException()).thenReturn(new Exception("Mock auth failure"));
 
-        doAnswer(invocation -> {
+        when(mockAuth.signInWithEmailAndPassword(email, password)).thenReturn(mockTask);
+
+        // Immediately invoke the listener
+        when(mockTask.addOnCompleteListener(any())).thenAnswer(invocation -> {
             OnCompleteListener<AuthResult> listener = invocation.getArgument(0);
             listener.onComplete(mockTask);
             return mockTask;
-        }).when(mockTask).addOnCompleteListener(any(OnCompleteListener.class));
-
-        when(mockAuth.signInWithEmailAndPassword(email, password)).thenReturn(mockTask);
+        });
     }
 
     @Test
@@ -115,9 +115,10 @@ public class FirebaseLoginTest {
     }
 
     @Test
-    public void ac2_invalidEmailOrPassword_showsAuthenticationFailed() {
+    public void ac2_invalidEmailOrPassword_showsAuthenticationFailed() throws InterruptedException {
         String email = "wrong@example.com";
         String password = "wrongPass";
+        when(mockContext.getString(anyInt())).thenReturn(AUTH_FAILED);
 
         // Setup: No current user, failed sign-in
         when(mockAuth.getCurrentUser()).thenReturn(null);
@@ -136,8 +137,7 @@ public class FirebaseLoginTest {
             @Override
             public void onFailure(String errorMessage) {
                 failureCalled.set(true);
-                error.set(errorMessage);
-            }
+                error.set(errorMessage);}
         });
 
         assertFalse("onSuccess should NOT be called for invalid credentials", successCalled.get());
@@ -152,6 +152,7 @@ public class FirebaseLoginTest {
     public void ac3_emptyInputFields_warnsAndSkipsFirebaseAuth() {
         String email = "";
         String password = "";
+        when(mockContext.getString(anyInt())).thenReturn(EMPTY_INPUT_WARNING);
 
         AtomicBoolean successCalled = new AtomicBoolean(false);
         AtomicBoolean failureCalled = new AtomicBoolean(false);
