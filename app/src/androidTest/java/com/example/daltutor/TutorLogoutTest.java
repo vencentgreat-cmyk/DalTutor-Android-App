@@ -31,6 +31,6 @@ public class TutorLogoutTest {
     public void testLogoutRedirectsToLogin() {
         onView(withId(R.id.btnLogout)).perform(click());
         try { Thread.sleep(2000); } catch (InterruptedException e) {}
-        onView(withId(R.id.loginBtn)).check(matches(isDisplayed()));
+        onView(withId(R.id.login_button)).check(matches(isDisplayed()));
     }
 }

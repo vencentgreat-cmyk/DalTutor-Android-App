@@ -34,7 +34,7 @@ public class RegistrationActivity extends AppCompatActivity {
     private Button registerButton;
     private FirebaseAuthRepository authRepository;
     private TextView roleErrorTextView;
-
+    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -145,7 +145,7 @@ public class RegistrationActivity extends AppCompatActivity {
     }
 
     private void navigateToDashboard() {
-        RoleManager roleManager = new RoleManager();
+        RoleManager roleManager = new RoleManager(firebaseAuth);
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
             @Override
             public void onRolesFetched(List<String> roles) {

@@ -28,6 +28,7 @@ public class LoginActivity extends AppCompatActivity {
     private Button loginButton;
     private Button forgotPasswordButton;
     private FirebaseAuthRepository authRepository;
+    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,7 +82,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     protected void loginSuccessful(String userId) {
-        RoleManager roleManager = new RoleManager();
+        RoleManager roleManager = new RoleManager(firebaseAuth);
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
             @Override
             public void onRolesFetched(List<String> roles) {

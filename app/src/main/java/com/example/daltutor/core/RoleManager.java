@@ -20,7 +20,10 @@ public class RoleManager {
     private DatabaseReference databaseReference;
     private FirebaseAuth firebaseAuth;
 
+    // Constructor without firebase for testing
     public RoleManager() {
+    }
+    public RoleManager(FirebaseAuth firebaseAuth) {
         firebaseAuth = FirebaseAuth.getInstance();
         databaseReference = FirebaseDatabase.getInstance().getReference("users");
     }
