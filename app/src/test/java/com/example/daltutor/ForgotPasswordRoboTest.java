@@ -20,7 +20,7 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 36)
+@Config(sdk = 30)
 public class ForgotPasswordRoboTest {
 
     ActivityController<ForgotPasswordActivity> controller;

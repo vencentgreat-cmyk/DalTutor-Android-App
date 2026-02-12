@@ -20,12 +20,21 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TutorDashboard"
+            android:exported="false" />
+        <activity
+            android:name=".StudentDashboard"
+            android:exported="false" />
+        <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true">
         </activity>
-        <activity
-            android:name=".ui.ForgotPasswordActivity"
-            android:exported="true" />
     </application>
 
 </manifest>
