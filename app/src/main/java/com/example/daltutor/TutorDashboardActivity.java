@@ -1,13 +1,17 @@
 package com.example.daltutor;
-
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import android.content.Intent;
+import android.widget.Button;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.firebase.auth.FirebaseAuth;
 
 public class TutorDashboardActivity extends AppCompatActivity {
 
@@ -23,10 +27,26 @@ public class TutorDashboardActivity extends AppCompatActivity {
         });
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                // blocks back button
-            }
+                    @Override
+                    public void handleOnBackPressed() {
+                        // blocks back button
+                    }
+
+                });
+
+        Button logoutBtn = findViewById(R.id.btnLogout);
+
+        logoutBtn.setOnClickListener(v -> {
+
+            FirebaseAuth.getInstance().signOut();
+
+            Intent intent = new Intent(TutorDashboardActivity.this, LoginActivity.class);
+
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent);
+
+            finish();
         });
     }
 }
