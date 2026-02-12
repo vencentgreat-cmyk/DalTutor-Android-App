@@ -213,7 +213,31 @@ public class FirebaseAuthRepository implements AuthRepository {
 
     @Override
     public void signIn(String email, String password, AuthCallback callback) {
-        // TODO: implement this
+        // check for empty input fields first
+        if ((email == null || email.trim().isEmpty()) || (password == null || password.isEmpty())) {
+            callback.onFailure("Empty input fields");
+            return;
+        }
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser != null) {
+            callback.onSuccess(currentUser.getUid());
+            return;
+        }
+
+        mAuth.signInWithEmailAndPassword(email.trim(), password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        FirebaseUser user = mAuth.getCurrentUser();
+                        if (user != null) {
+                            callback.onSuccess(user.getUid());
+                        } else {
+                            callback.onFailure("Authentication Failed");
+                        }
+                    } else {
+                        callback.onFailure("Authentication Failed");
+                    }
+                });
     }
 
     @Override
@@ -241,4 +265,5 @@ public class FirebaseAuthRepository implements AuthRepository {
     public boolean isUserSignedIn() {
         return mAuth.getCurrentUser() != null;
     }
+
 }
