@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -16,6 +17,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class LoginActivity extends AppCompatActivity {
+    private EditText loginEmail;
+    private EditText loginPassword;
+    private Button loginButton;
+    private Button forgotPasswordButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,22 +33,22 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button loginButton = findViewById(R.id.loginButton);
-        Button forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
-        EditText loginEmail = findViewById(R.id.loginEmail);
-        EditText loginPassword = findViewById(R.id.loginPassword);
+        loginEmail = findViewById(R.id.loginEmail);
+        loginPassword = findViewById(R.id.loginPassword);
+        loginButton = findViewById(R.id.loginButton);
+        forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
 
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser loggedInUser = auth.getCurrentUser();
         if (loggedInUser != null) {
-            loginUser(loggedInUser);
+            loginSuccessful(loggedInUser);
         }
 
         loginButton.setOnClickListener(v -> {
             String email = loginEmail.getText().toString().trim();
             String password = loginPassword.getText().toString().trim();
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "WARNING: Email or password field is empty",
+                Toast.makeText(this, R.string.LOGIN_EMPTY_EMAIL_PASSWORD,
                         Toast.LENGTH_SHORT).show();
             } else {
                 auth.signInWithEmailAndPassword(email, password)
@@ -53,19 +58,23 @@ public class LoginActivity extends AppCompatActivity {
                         // Temporary message
                         Toast.makeText(this, "Authentication Success",
                                 Toast.LENGTH_SHORT).show();
-                        loginUser(user);
+                        loginSuccessful(user);
                     } else {
-                        Toast.makeText(this, "Authentication Failed",
+                        Toast.makeText(this, R.string.LOGIN_AUTHENTICATION_FAILED,
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
             }
         });
 
+        forgotPasswordButton.setOnClickListener(v -> {
+            Intent forgotPasswordPage = new Intent(this, ForgotPasswordActivity.class);
+            startActivity(forgotPasswordPage);
+        });
 
     }
 
-    protected void loginUser(FirebaseUser user) {
+    protected void loginSuccessful(FirebaseUser user) {
         //
         // Redirect the user to the tutor or student page here
         //

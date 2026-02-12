@@ -11,6 +11,8 @@
     <string name="DATABASE_WRITE_FAIL">Database write failed</string>
     <string name="UNKNOWN_ERROR">Unknown error</string>
     <string name="EMAIL_ALREADY_IN_USE">Email is already registered</string>
+    <string name="LOGIN_EMPTY_EMAIL_PASSWORD">WARNING: The email or password field is empty</string>
+    <string name="LOGIN_AUTHENTICATION_FAILED">Authentication Failed</string>
     <string name="forgot_password_button">Forgot Password?</string>
     <string name="forgot_password">Forgot Password</string>
     <string name="submit">Submit</string>
