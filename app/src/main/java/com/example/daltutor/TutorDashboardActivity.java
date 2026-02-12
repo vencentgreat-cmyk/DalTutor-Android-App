@@ -11,6 +11,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.daltutor.ui.LandingActivity;
+import com.example.daltutor.ui.LoginActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class TutorDashboardActivity extends AppCompatActivity {
@@ -40,7 +42,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
             FirebaseAuth.getInstance().signOut();
 
-            Intent intent = new Intent(TutorDashboardActivity.this, LoginActivity.class);
+            Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
 
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
 

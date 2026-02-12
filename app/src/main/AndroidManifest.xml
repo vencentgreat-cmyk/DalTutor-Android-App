@@ -14,26 +14,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
         <activity
-<<<<<<< HEAD
             android:name=".ui.LandingActivity"
-=======
-            android:name=".TutorDashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".StudentDashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
->>>>>>> story5
-            android:exported="true">
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".StudentDashboardActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.LoginActivity"
             android:exported="false" />
@@ -46,12 +36,8 @@
             android:name=".TutorDashboardActivity"
             android:exported="false" />
         <activity
-            android:name=".StudentDashboardActivity"
-            android:exported="false" />
-        <activity
             android:name=".ui.RegistrationActivity"
-            android:exported="true">
-        </activity>
+            android:exported="true"/>
     </application>
 
 </manifest>
