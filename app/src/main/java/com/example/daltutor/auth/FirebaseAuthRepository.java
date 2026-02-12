@@ -215,7 +215,7 @@ public class FirebaseAuthRepository implements AuthRepository {
     public void signIn(String email, String password, AuthCallback callback) {
         // check for empty input fields first
         if ((email == null || email.trim().isEmpty()) || (password == null || password.isEmpty())) {
-            callback.onFailure("Empty input fields");
+            callback.onFailure(context.getString(R.string.LOGIN_EMPTY_EMAIL_PASSWORD));
             return;
         }
 
@@ -232,10 +232,10 @@ public class FirebaseAuthRepository implements AuthRepository {
                         if (user != null) {
                             callback.onSuccess(user.getUid());
                         } else {
-                            callback.onFailure("Authentication Failed");
+                            callback.onFailure(context.getString(R.string.LOGIN_UNKNOWN_ERROR));
                         }
                     } else {
-                        callback.onFailure("Authentication Failed");
+                        callback.onFailure(context.getString(R.string.LOGIN_INCORRECT_CREDENTIALS));
                     }
                 });
     }

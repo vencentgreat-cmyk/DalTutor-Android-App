@@ -7,8 +7,10 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.daltutor.R;
+import com.example.daltutor.auth.AuthRepository;
+import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.FirebaseDatabase;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText loginPassword;
     private Button loginButton;
     private Button forgotPasswordButton;
+    private FirebaseAuthRepository authRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,33 +41,32 @@ public class LoginActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.loginButton);
         forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
 
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        FirebaseUser loggedInUser = auth.getCurrentUser();
-        if (loggedInUser != null) {
-            loginSuccessful(loggedInUser);
+        authRepository = new FirebaseAuthRepository(
+                FirebaseAuth.getInstance(),
+                FirebaseDatabase.getInstance(),
+                this
+        );
+        if (authRepository.isUserSignedIn()) {
+            loginSuccessful(authRepository.getCurrentUserId());
         }
 
         loginButton.setOnClickListener(v -> {
             String email = loginEmail.getText().toString().trim();
             String password = loginPassword.getText().toString().trim();
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, R.string.LOGIN_EMPTY_EMAIL_PASSWORD,
-                        Toast.LENGTH_SHORT).show();
-            } else {
-                auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener(this, task -> {
-                    if (task.isSuccessful()) {
-                        FirebaseUser user = auth.getCurrentUser();
-                        // Temporary message
-                        Toast.makeText(this, "Authentication Success",
-                                Toast.LENGTH_SHORT).show();
-                        loginSuccessful(user);
-                    } else {
-                        Toast.makeText(this, R.string.LOGIN_AUTHENTICATION_FAILED,
-                                Toast.LENGTH_SHORT).show();
-                    }
-                });
-            }
+            authRepository.signIn(email, password, new AuthRepository.AuthCallback() {
+                @Override
+                public void onSuccess(String userId) {
+                    loginSuccessful(userId);
+                }
+
+                @Override
+                public void onFailure(String error) {
+                    Toast.makeText(LoginActivity.this,
+                            getString(R.string.LOGIN_AUTHENTICATION_FAILED) + " " + error,
+                            Toast.LENGTH_LONG).show();
+                    loginPassword.setText("");
+                }
+            });
         });
 
         forgotPasswordButton.setOnClickListener(v -> {
@@ -74,7 +76,7 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    protected void loginSuccessful(FirebaseUser user) {
+    protected void loginSuccessful(String userId) {
         //
         // Redirect the user to the tutor or student page here
         //

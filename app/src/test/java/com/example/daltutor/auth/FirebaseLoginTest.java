@@ -23,8 +23,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class FirebaseLoginTest {
 
-    private static final String AUTH_FAILED = "Authentication Failed";
-    private static final String EMPTY_INPUT_WARNING = "Empty input fields";
+    private static final String AUTH_FAILED = "Authentication Failed: Entered email or password is incorrect";
+    private static final String EMPTY_INPUT_WARNING = "Authentication Failed: Email or password field is empty";
 
     @Mock
     private FirebaseAuth mockAuth;
@@ -142,7 +142,7 @@ public class FirebaseLoginTest {
 
         assertFalse("onSuccess should NOT be called for invalid credentials", successCalled.get());
         assertTrue("onFailure should be called for invalid credentials", failureCalled.get());
-        assertEquals("Error message should be 'Authentication Failed'", AUTH_FAILED, error.get());
+        assertEquals("Error message was incorrect", AUTH_FAILED, error.get());
 
         verify(mockAuth).getCurrentUser();
         verify(mockAuth).signInWithEmailAndPassword(email, password);
@@ -172,7 +172,7 @@ public class FirebaseLoginTest {
 
         assertFalse("onSuccess should NOT be called for empty inputs", successCalled.get());
         assertTrue("onFailure should be called for empty inputs", failureCalled.get());
-        assertEquals("Error message should be 'Empty input fields'", EMPTY_INPUT_WARNING, error.get());
+        assertEquals("Error message was incorrect", EMPTY_INPUT_WARNING, error.get());
 
         verify(mockAuth, never()).signInWithEmailAndPassword(anyString(), anyString());
         verify(mockAuth, never()).getCurrentUser();

@@ -1,5 +1,7 @@
 package com.example.daltutor.auth;
 
+import com.google.firebase.auth.FirebaseUser;
+
 public interface AuthRepository {
     interface AuthCallback {
         void onSuccess(String userId);
