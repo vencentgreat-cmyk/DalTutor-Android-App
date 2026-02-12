@@ -54,4 +54,62 @@ public class RegistrationUITest {
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Please select at least one role")));
     }
+
+    @Test
+    public void testEmailAlreadyInUseShowsErrorOnEmailField() {
+        // register user once
+        String duplicateEmail = "duplicate@dal.ca";
+
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .perform(ViewActions.typeText(duplicateEmail), ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
+                .perform(ViewActions.typeText("password123"),
+                        ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(ViewMatchers.withId(R.id.checkBoxTutor))
+                .perform(ViewActions.click());
+
+        Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
+
+        // wait for registration to complete
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // register user second time
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .perform(ViewActions.clearText());
+        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
+                .perform(ViewActions.clearText());
+
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .perform(ViewActions.typeText(duplicateEmail), ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
+                .perform(ViewActions.typeText("password456"),
+                        ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(ViewMatchers.withId(R.id.checkBoxStudent))
+                .perform(ViewActions.click());
+
+        Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
+
+        // wait for registration to fail
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // verify duplicate error was caught
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .check(ViewAssertions.matches(ViewMatchers
+                        .hasErrorText("Email is already registered")));
+
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .check(ViewAssertions.matches(ViewMatchers.hasFocus()));
+    }
 }

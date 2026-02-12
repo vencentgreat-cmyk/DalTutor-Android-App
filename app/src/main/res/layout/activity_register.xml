@@ -12,7 +12,7 @@
         android:id="@+id/headerTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Register to Dal Tutor"
+        android:text="@string/register_to_dal_tutor"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/registrationContainer"
@@ -36,14 +36,15 @@
             android:id="@+id/editTextEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email Address"
+            android:hint="@string/email_address"
             android:inputType="textEmailAddress" />
 
         <EditText
             android:id="@+id/editTextPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Password (min. 6 chars)"
+            android:layout_marginTop="8dp"
+            android:hint="@string/password_min_6_chars"
             android:inputType="textPassword" />
 
         <TextView
@@ -51,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Select Role(s):"
+            android:text="@string/select_role_s"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -59,25 +60,26 @@
             android:id="@+id/checkBoxTutor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="I want to be a Tutor" />
+            android:text="@string/i_want_to_be_a_tutor" />
 
         <CheckBox
             android:id="@+id/checkBoxStudent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="I want to be a Student" />
+            android:text="@string/i_want_to_be_a_student" />
 
         <Button
             android:id="@+id/buttonRegister"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Register" />
+            android:text="@string/register" />
 
         <TextView
             android:id="@+id/textViewRoleError"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:textColor="#FF0000"
             android:visibility="gone" />
 
