@@ -11,7 +11,6 @@ import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * Firebase-backed implementation of the AuthRepository interface.
@@ -214,7 +213,31 @@ public class FirebaseAuthRepository implements AuthRepository {
 
     @Override
     public void signIn(String email, String password, AuthCallback callback) {
-        // TODO: implement this
+        // check for empty input fields first
+        if ((email == null || email.trim().isEmpty()) || (password == null || password.isEmpty())) {
+            callback.onFailure(context.getString(R.string.LOGIN_EMPTY_EMAIL_PASSWORD));
+            return;
+        }
+
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser != null) {
+            callback.onSuccess(currentUser.getUid());
+            return;
+        }
+
+        mAuth.signInWithEmailAndPassword(email.trim(), password)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        FirebaseUser user = mAuth.getCurrentUser();
+                        if (user != null) {
+                            callback.onSuccess(user.getUid());
+                        } else {
+                            callback.onFailure(context.getString(R.string.LOGIN_UNKNOWN_ERROR));
+                        }
+                    } else {
+                        callback.onFailure(context.getString(R.string.LOGIN_INCORRECT_CREDENTIALS));
+                    }
+                });
     }
 
     @Override
@@ -242,4 +265,5 @@ public class FirebaseAuthRepository implements AuthRepository {
     public boolean isUserSignedIn() {
         return mAuth.getCurrentUser() != null;
     }
+
 }

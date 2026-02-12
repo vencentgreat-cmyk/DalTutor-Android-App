@@ -31,7 +31,7 @@ import java.util.Map;
 
 @RunWith(org.robolectric.RobolectricTestRunner.class)
 @Config(sdk = 30)
-public class FirebaseAuthRepositoryTest {
+public class FirebaseRegistrationTest {
     @Mock
     private FirebaseAuth mockAuth;
     @Mock
