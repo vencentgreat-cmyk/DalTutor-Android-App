@@ -42,6 +42,8 @@ dependencies {
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
+    testImplementation libs.constraintlayout
+    testImplementation libs.constraintlayout.core
     implementation libs.google.firebase.database
 
     // JUnit
@@ -72,4 +74,11 @@ dependencies {
 
     androidTestImplementation libs.runner
     androidTestImplementation libs.rules
+
+    testImplementation libs.conscrypt.openjdk
+    testImplementation libs.arch.core.runtime
+    testImplementation libs.arch.core.testing
+    testImplementation libs.emoji2
+    testImplementation libs.emoji2.views.helper
+
 }

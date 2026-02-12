@@ -34,9 +34,8 @@ public class LandingActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.login_button);
 
         loginButton.setOnClickListener(v -> {
-            // TODO: Make this redirect to the LoginActivity when that makes it in here
-            // Intent intent = new Intent(LandingActivity.this, LoginActivity.class);
-            // startActivity(intent);
+            Intent intent = new Intent(LandingActivity.this, LoginActivity.class);
+            startActivity(intent);
         });
 
         signupButton.setOnClickListener(v -> {

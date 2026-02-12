@@ -7,11 +7,15 @@ import static org.junit.Assert.assertNotNull;
 import android.content.Context;
 import android.content.Intent;
 
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
@@ -25,22 +29,26 @@ public class ForgotPasswordUIAutomatorTest {
     private static final int TIMEOUT = 5000; // 5 seconds
 
     @Before
-    public void setUp() {
+    public void setUp() throws UiObjectNotFoundException {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-
         device.pressHome();
 
-        device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), TIMEOUT);
-
-        Context context = getApplicationContext();
-        Intent intent = context.getPackageManager()
-                .getLaunchIntentForPackage("com.example.daltutor");
+        // Launch App
+        Context context = ApplicationProvider.getApplicationContext();
+        Intent intent = context.getPackageManager().getLaunchIntentForPackage("com.example.daltutor");
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.pkg("com.example.daltutor").depth(0)), TIMEOUT);
+        // wait until the app is ready
+        device.wait(Until.hasObject(By.res("com.example.daltutor", "login_button")), TIMEOUT);
+        device.findObject(By.res("com.example.daltutor", "login_button")).click();
 
-        // Navigate to ForgotPasswordActivity (not yet implemented)
+        // click Forgot Password on Login Screen
+        device.wait(Until.hasObject(By.res("com.example.daltutor", "forgotPasswordButton")), TIMEOUT);
+        device.findObject(By.res("com.example.daltutor", "forgotPasswordButton")).click();
+
+        // looking for the specific email field we are about to test
+        device.wait(Until.hasObject(By.res("com.example.daltutor", "emailField")), TIMEOUT);
     }
 
     @Test
