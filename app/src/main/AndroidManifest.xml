@@ -22,14 +22,16 @@
         <activity
             android:name=".ui.LoginActivity"
             android:exported="false" />
+        <activity android:name=".DashboardChoiceActivity"
+            android:exported="false"/>
         <activity
             android:name=".ui.ForgotPasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".TutorDashboard"
+            android:name=".TutorDashboardActivity"
             android:exported="false" />
         <activity
-            android:name=".StudentDashboard"
+            android:name=".StudentDashboardActivity"
             android:exported="false" />
         <activity
             android:name=".ui.RegistrationActivity"
