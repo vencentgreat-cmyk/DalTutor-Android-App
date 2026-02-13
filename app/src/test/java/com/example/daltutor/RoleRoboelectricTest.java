@@ -14,7 +14,10 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+import androidx.test.core.app.ApplicationProvider;
+
 import com.example.daltutor.ui.MainActivity;
+import com.google.firebase.FirebaseApp;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 30)
@@ -25,6 +28,7 @@ public class RoleRoboelectricTest {
 
     @Before
     public void setup(){
+        FirebaseApp.initializeApp(ApplicationProvider.getApplicationContext());
         roleManager = new RoleManager();
     }
 
