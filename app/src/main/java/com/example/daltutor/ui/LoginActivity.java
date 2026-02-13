@@ -6,9 +6,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.daltutor.DashboardChoiceActivity;
 import com.example.daltutor.R;
 import com.example.daltutor.auth.AuthRepository;
 import com.example.daltutor.auth.FirebaseAuthRepository;
+import com.example.daltutor.core.RoleManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -18,12 +20,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.List;
+
 public class LoginActivity extends AppCompatActivity {
     private EditText loginEmail;
     private EditText loginPassword;
     private Button loginButton;
     private Button forgotPasswordButton;
     private FirebaseAuthRepository authRepository;
+    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,9 +82,30 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     protected void loginSuccessful(String userId) {
-        //
-        // Redirect the user to the tutor or student page here
-        //
+        RoleManager roleManager = new RoleManager(firebaseAuth);
+        roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
+            @Override
+            public void onRolesFetched(List<String> roles) {
+                if (roleManager.hasBothRoles(roles)) {
+                    // navigate to the dashboard selector
+                    Intent intent = new Intent(LoginActivity.this, DashboardChoiceActivity.class);
+                    startActivity(intent);
+                    finish();
+                } else {
+                    // navigate to the dashboard they have
+                    Class<?> dashboard = roleManager.getDashboardActivity(roles.get(0));
+                    Intent intent = new Intent(LoginActivity.this, dashboard);
+                    startActivity(intent);
+                    finish();
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(LoginActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
+
 
 }

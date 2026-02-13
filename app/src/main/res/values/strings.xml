@@ -9,8 +9,8 @@
     <string name="REGISTRATION_FAILED">Registration failed:</string>
     <string name="USER_CREATION_FAIL">User creation failed</string>
     <string name="UNKNOWN_ERROR">Unknown error</string>
-    <string name="STUDENT_DASHBOARD_ROLE">Student</string>
-    <string name="TUTOR_DASHBOARD_ROLE">Tutor</string>
+    <string name="STUDENT_DASHBOARD_ROLE">Student Dashboard</string>
+    <string name="TUTOR_DASHBOARD_ROLE">Tutor Dashboard</string>
     <string name="EMAIL_ALREADY_IN_USE">Email is already registered</string>
     <string name="LOGIN_AUTHENTICATION_FAILED">Authentication failed:</string>
     <string name="LOGIN_EMPTY_EMAIL_PASSWORD">Email or password field is empty</string>
@@ -35,4 +35,6 @@
     <string name="i_want_to_be_a_student">I want to be a Student</string>
     <string name="register">Register</string>
     <string name="select_role_s">Select Role(s):</string>
+    <string name="SELECT_DASHBOARD">Select your dashboard</string>
+    <string name="logout">Logout</string>
 </resources>

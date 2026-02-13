@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,12 +15,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.daltutor.DashboardChoiceActivity;
 import com.example.daltutor.R;
 import com.example.daltutor.RegistrationValidator;
 import com.example.daltutor.auth.AuthRepository.AuthCallback;
 import com.example.daltutor.auth.FirebaseAuthRepository;
+import com.example.daltutor.core.RoleManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
+
+import java.util.List;
 
 public class RegistrationActivity extends AppCompatActivity {
     private EditText emailField;
@@ -29,7 +34,7 @@ public class RegistrationActivity extends AppCompatActivity {
     private Button registerButton;
     private FirebaseAuthRepository authRepository;
     private TextView roleErrorTextView;
-
+    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,7 +110,7 @@ public class RegistrationActivity extends AppCompatActivity {
                 Toast.makeText(RegistrationActivity.this,
                         getString(R.string.REGISTRATION_SUCCESSFUL), Toast.LENGTH_SHORT).show();
 
-                // TODO: Navigate to next activity (e.g., dashboard navigator)
+                navigateToDashboard();
 
                 registerButton.setEnabled(true);
             }
@@ -138,4 +143,29 @@ public class RegistrationActivity extends AppCompatActivity {
             }
         });
     }
+
+    private void navigateToDashboard() {
+        RoleManager roleManager = new RoleManager(firebaseAuth);
+        roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
+            @Override
+            public void onRolesFetched(List<String> roles) {
+                if (roleManager.hasBothRoles(roles)) {
+                    Intent intent = new Intent(RegistrationActivity.this, DashboardChoiceActivity.class);
+                    startActivity(intent);
+                    finish();
+                } else {
+                    Class<?> dashboard = roleManager.getDashboardActivity(roles.get(0));
+                    Intent intent = new Intent(RegistrationActivity.this, dashboard);
+                    startActivity(intent);
+                    finish();
+                }
+            }
+
+            @Override
+            public void onError(String error) {
+                Toast.makeText(RegistrationActivity.this, "Error fetching roles: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
 }
