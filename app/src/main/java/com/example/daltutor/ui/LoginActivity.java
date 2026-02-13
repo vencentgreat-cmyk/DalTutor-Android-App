@@ -82,7 +82,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     protected void loginSuccessful(String userId) {
-        RoleManager roleManager = new RoleManager(firebaseAuth);
+        RoleManager roleManager = new RoleManager();
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
             @Override
             public void onRolesFetched(List<String> roles) {

@@ -14,6 +14,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.daltutor.R;
 import com.example.daltutor.core.CredentialValidator;
 import com.example.daltutor.data.FirebaseCRUD;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class ForgotPasswordActivity extends AppCompatActivity {
 
@@ -21,7 +23,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private Button submitButton;
     private TextView statusText;
 
-    private FirebaseCRUD crud;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +40,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         submitButton = findViewById(R.id.submitButton);
         statusText = findViewById(R.id.statusLabel);
 
-        crud = new FirebaseCRUD();
+        auth = FirebaseAuth.getInstance();
 
         submitButton.setOnClickListener(view -> submitEmail());
     }
@@ -51,15 +53,15 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             return;
         }
 
-        crud.checkUserExists(email, (x, y) -> {
-            if (x)
-            {
-                crud.sendPasswordResetEmail(email);
-                emailField.setText("");
-                statusText.setText(getString(R.string.password_reset_sent));
-            } else {
-                statusText.setText(getString(R.string.email_not_registered));
-            }
+        Task<Void> task = auth.sendPasswordResetEmail(email);
+
+        task.addOnFailureListener(e -> {
+            statusText.setText(getString(R.string.email_not_registered));
+        });
+
+        task.addOnSuccessListener(x -> {
+            emailField.setText("");
+            statusText.setText(getString(R.string.password_reset_sent));
         });
     }
 }
