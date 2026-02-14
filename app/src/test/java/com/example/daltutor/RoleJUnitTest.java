@@ -12,7 +12,12 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Context;
+
+import androidx.test.core.app.ApplicationProvider;
+
 import com.example.daltutor.core.RoleManager;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 
@@ -31,6 +36,7 @@ public class RoleJUnitTest {
 
     @Before
     public void setup(){
+        FirebaseApp.initializeApp(ApplicationProvider.getApplicationContext());
         MockitoAnnotations.openMocks(this);
         roleManager = new RoleManager();
     }
