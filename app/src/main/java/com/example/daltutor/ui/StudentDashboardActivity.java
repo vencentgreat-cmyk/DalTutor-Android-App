@@ -1,4 +1,5 @@
-package com.example.daltutor;
+package com.example.daltutor.ui;
+
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -11,43 +12,49 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.daltutor.ui.LandingActivity;
-import com.example.daltutor.ui.LoginActivity;
+import com.example.daltutor.R;
+import com.example.daltutor.auth.AuthRepository;
+import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 
-public class TutorDashboardActivity extends AppCompatActivity {
+public class StudentDashboardActivity extends AppCompatActivity {
+
+    private AuthRepository authRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_tutor_dashboard);
+        setContentView(R.layout.activity_student_dashboard);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-                    @Override
-                    public void handleOnBackPressed() {
-                        // blocks back button
-                    }
+        authRepository = new FirebaseAuthRepository(
+                FirebaseAuth.getInstance(),
+                FirebaseDatabase.getInstance(),
+                this
+        );
 
-                });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // blocks back button
+            }
+        });
 
         Button logoutBtn = findViewById(R.id.btnLogout);
 
         logoutBtn.setOnClickListener(v -> {
+            authRepository.signOut();
 
-            FirebaseAuth.getInstance().signOut();
-
-            Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
-
+            Intent intent = new Intent(StudentDashboardActivity.this, LandingActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
             startActivity(intent);
-
             finish();
         });
     }

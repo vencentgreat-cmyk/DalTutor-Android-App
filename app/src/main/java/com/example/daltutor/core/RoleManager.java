@@ -1,7 +1,7 @@
 package com.example.daltutor.core;
 
-import com.example.daltutor.StudentDashboardActivity;
-import com.example.daltutor.TutorDashboardActivity;
+import com.example.daltutor.ui.StudentDashboardActivity;
+import com.example.daltutor.ui.TutorDashboardActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
@@ -13,6 +13,11 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Manages user roles (Student and Tutor).
+ * Handles fetching roles from Firebase and determining which dashboard
+ * a user should be directed to based on their assigned roles.
+ */
 public class RoleManager {
 
     public static final String ROLE_STUDENT = "Student";
@@ -20,12 +25,23 @@ public class RoleManager {
     private DatabaseReference databaseReference;
     private FirebaseAuth firebaseAuth;
 
+    /**
+     * Creates a new RoleManager and sets up connections to Firebase Authentication
+     * and the Firebase Realtime Database under "users".
+     */
     public RoleManager() {
         firebaseAuth = FirebaseAuth.getInstance();
         databaseReference = FirebaseDatabase.getInstance().getReference("users");
     }
 
-    // legacy method - kept for unit tests
+    /**
+     * Returns the role string that was passed in.
+     * <p>
+     * This is a legacy method kept for backward compatibility with existing unit tests.
+     *
+     * @param role the role string to check (e.g. "Student" or "Tutor"), may be null
+     * @return the same role string if non-null, or null if the input was null
+     */
     public String getUserRole(String role){
         if (role != null) {
             return role;
@@ -34,12 +50,33 @@ public class RoleManager {
         }
     }
 
+    /**
+     * Callback interface used to receive the result of a role fetch operation.
+     */
     public interface RoleCallback {
+
+        /**
+         * Called when the user's roles have been successfully retrieved.
+         *
+         * @param roles a list of role strings (e.g. "Student", "Tutor") assigned to the user;
+         *              will contain at least one entry
+         */
         void onRolesFetched(List<String> roles);
+
+        /**
+         * Called when the role fetch operation fails for any reason.
+         *
+         * @param error a human-readable message describing what went wrong
+         */
         void onError(String error);
     }
 
-    // fetch user roles from Firebase
+    /**
+     * Fetches the roles assigned to the currently logged-in user from Firebase.
+     * <p>
+     *
+     * @param callback the RoleCallback that will receive the roles or an error message
+     */
     public void fetchUserRoles(RoleCallback callback) {
         FirebaseUser currentUser = firebaseAuth.getCurrentUser();
 
@@ -83,34 +120,71 @@ public class RoleManager {
         });
     }
 
-    // check if user has student role
-    // legacy method - kept for unit tests
+    /**
+     * Checks whether the given role string represents a student.
+     * <p>
+     * This is a legacy method kept for backward compatibility with existing unit tests.
+     *
+     * @param role the role string to check
+     * @return true if the role equals "Student", false otherwise
+     */
     public boolean isStudent(String role){
         return ROLE_STUDENT.equals(role);
     }
 
-    // check if user has student role
+    /**
+     * Checks whether the given list of roles includes the Student role.
+     *
+     * @param roles the list of role strings assigned to a user; may be null
+     * @return true if the list is non-null and contains "Student", false otherwise
+     */
     public boolean isStudent(List<String> roles) {
         return roles != null && roles.contains(ROLE_STUDENT);
     }
 
-    // check if user has tutor role
-    // legacy method - kept for unit tests
+    /**
+     * Checks whether the given role string represents a tutor.
+     * <p>
+     * This is a legacy method kept for backward compatibility with existing unit tests.
+     *
+     * @param role the role string to check
+     * @return true if the role equals "Tutor", false otherwise
+     */
     public boolean isTutor(String role){
         return ROLE_TUTOR.equals(role);
     }
 
-    // check if user has tutor role
+    /**
+     * Checks whether the given list of roles includes the Tutor role.
+     *
+     * @param roles the list of role strings assigned to a user; may be null
+     * @return true if the list is non-null and contains "Tutor", false otherwise
+     */
     public boolean isTutor(List<String> roles) {
         return roles != null && roles.contains(ROLE_TUTOR);
     }
 
-    // check if user has both roles
+    /**
+     * Checks whether the user has been assigned both the Student and Tutor roles.
+     *
+     * @param roles the list of role strings assigned to a user; may be null
+     * @return true if the list contains both "Student" and "Tutor", false otherwise
+     */
     public boolean hasBothRoles(List<String> roles) {
         return isStudent(roles) && isTutor(roles);
     }
 
-    // legacy method - kept for unit tests
+    /**
+     * Returns the dashboard Activity class that corresponds to the given role string.
+     * <p>
+     * This is a legacy method kept for backward compatibility with existing unit tests.
+     * New code should use getAllDashboards(List) instead.
+     *
+     * @param role the role string to look up
+     * @return StudentDashboardActivity.class for "Student",
+     *         TutorDashboardActivity.class for "Tutor",
+     *         or null if the role does not match either
+     */
     public Class<?> getDashboardActivity(String role){
         if(isStudent(role)){
             return StudentDashboardActivity.class;
@@ -120,7 +194,14 @@ public class RoleManager {
         return null;
     }
 
-    // get all possible dashboards for a user
+    /**
+     * Returns a list of dashboard Activity classes for all roles the user holds.
+     * <p>
+     *
+     * @param roles the list of role strings assigned to a user; may be null or empty
+     * @return a list of Activity classes for each role the user has; may be empty if
+     *         no matching roles are found
+     */
     public List<Class<?>> getAllDashboards(List<String> roles) {
         List<Class<?>> dashboards = new ArrayList<>();
         if (isStudent(roles)) {

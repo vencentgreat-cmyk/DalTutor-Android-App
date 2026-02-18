@@ -6,7 +6,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import com.example.daltutor.DashboardChoiceActivity;
 import com.example.daltutor.R;
 import com.example.daltutor.auth.AuthRepository;
 import com.example.daltutor.auth.FirebaseAuthRepository;

@@ -14,6 +14,8 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
+import com.example.daltutor.ui.TutorDashboardActivity;
+
 @RunWith(AndroidJUnit4.class)
 @LargeTest
 public class TutorLogoutTest {

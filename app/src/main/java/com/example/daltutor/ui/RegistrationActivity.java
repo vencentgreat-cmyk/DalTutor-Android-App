@@ -15,9 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.daltutor.DashboardChoiceActivity;
 import com.example.daltutor.R;
-import com.example.daltutor.RegistrationValidator;
+import com.example.daltutor.core.CredentialValidator;
 import com.example.daltutor.auth.AuthRepository.AuthCallback;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.core.RoleManager;
@@ -78,12 +77,12 @@ public class RegistrationActivity extends AppCompatActivity {
         // validate all fields and collect errors
         boolean hasErrors = false;
 
-        if (!RegistrationValidator.isValidEmail(email)) {
+        if (!CredentialValidator.isValidEmail(email)) {
             emailField.setError(getString(R.string.INVALID_EMAIL_FORMAT));
             hasErrors = true;
         }
 
-        if (!RegistrationValidator.isValidPassword(password)) {
+        if (!CredentialValidator.isValidPassword(password)) {
             passwordField.setError(getString(R.string.INVALID_PASSWORD_STRENGTH));
             hasErrors = true;
         }

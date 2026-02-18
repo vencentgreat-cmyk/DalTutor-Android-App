@@ -17,6 +17,8 @@ import static org.junit.Assert.assertTrue;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.example.daltutor.ui.MainActivity;
+import com.example.daltutor.ui.StudentDashboardActivity;
+import com.example.daltutor.ui.TutorDashboardActivity;
 import com.google.firebase.FirebaseApp;
 
 @RunWith(RobolectricTestRunner.class)
