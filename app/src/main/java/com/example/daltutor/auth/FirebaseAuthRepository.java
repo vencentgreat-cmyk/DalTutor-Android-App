@@ -37,10 +37,10 @@ public class FirebaseAuthRepository implements AuthRepository {
 
     /**
      * Creates a new user account using email and password authentication.
-     * This method validates the email and password before attempting
-     * Firebase account creation.
+     * Validates the email and password before attempting Firebase account creation.
      *
-     * Strictly for testing purposes, the other createUser method is preferred
+     * This overload is intended strictly for testing purposes. The four-parameter
+     * overload that accepts role flags is preferred for production use.
      *
      * @param email    the user's email address
      * @param password the user's password
@@ -90,14 +90,13 @@ public class FirebaseAuthRepository implements AuthRepository {
     }
 
     /**
-     * Creates a user record in the Firebase Realtime Database.
-     * Stores role information and metadata associated with the user.
-     * If database write fails, the authenticated user is deleted to maintain atomicity.
+     * Writes a new user record to the Firebase Realtime Database under the "users" node.
+     * Stores the user's ID, email, role flags, and the time the account was created.
      *
-     * @param userId     Firebase user ID
-     * @param email      user's email address
-     * @param isTutor    whether the user is a tutor
-     * @param isStudent  whether the user is a student
+     * @param userId    the Firebase UID of the newly created user
+     * @param email     the user's email address
+     * @param isTutor   true if the user should be assigned the tutor role
+     * @param isStudent true if the user should be assigned the student role
      * @param callback  callback used to report success or failure
      */
     private void createUserInDatabase(String userId, String email, boolean isTutor, boolean isStudent, AuthCallback callback) {
@@ -141,15 +140,14 @@ public class FirebaseAuthRepository implements AuthRepository {
 
     /**
      * Creates a new user account with assigned roles (tutor and/or student).
-     * After successful authentication, the user's profile is stored
-     * in the Firebase Realtime Database.
-     * This operation is atomic: if database creation fails, the authenticated
-     * user will be deleted to prevent orphaned authentication records.
+     * Validates the email and password, then creates the Firebase Authentication account.
+     * On success, the user's profile and role information are saved to the database
+     * via createUserInDatabase.
      *
-     * @param email      the user's email address
-     * @param password   the user's password
-     * @param isTutor    whether the user is a tutor
-     * @param isStudent  whether the user is a student
+     * @param email     the user's email address
+     * @param password  the user's password
+     * @param isTutor   true if the user should be assigned the tutor role
+     * @param isStudent true if the user should be assigned the student role
      * @param callback  callback used to report success or failure
      */
     @Override
@@ -210,7 +208,16 @@ public class FirebaseAuthRepository implements AuthRepository {
                 });
     }
 
-
+    /**
+     * Signs in an existing user using their email and password.
+     * If a user is already signed in, their UID is returned immediately without
+     * making another network request.
+     * Reports an error if either field is empty, or if the credentials are incorrect.
+     *
+     * @param email    the user's email address
+     * @param password the user's password
+     * @param callback callback used to report success or failure
+     */
     @Override
     public void signIn(String email, String password, AuthCallback callback) {
         // check for empty input fields first
@@ -240,9 +247,12 @@ public class FirebaseAuthRepository implements AuthRepository {
                 });
     }
 
+    /**
+     * Signs out the currently authenticated user from Firebase.
+     */
     @Override
     public void signOut() {
-        // TODO: implement this
+        mAuth.signOut();
     }
 
     /**

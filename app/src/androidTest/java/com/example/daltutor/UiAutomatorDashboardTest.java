@@ -14,12 +14,11 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
-import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
-import org.junit.Assert;
+import com.example.daltutor.ui.DashboardChoiceActivity;
+
 import org.junit.Before;
 import org.junit.Test;
 

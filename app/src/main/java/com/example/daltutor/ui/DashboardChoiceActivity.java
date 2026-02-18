@@ -1,9 +1,13 @@
-package com.example.daltutor;
+package com.example.daltutor.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.daltutor.R;
 
 public class DashboardChoiceActivity extends AppCompatActivity {
 
@@ -23,6 +27,13 @@ public class DashboardChoiceActivity extends AppCompatActivity {
         studentDashboardButton.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardChoiceActivity.this, StudentDashboardActivity.class);
             startActivity(intent);
+        });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // blocks back button
+            }
         });
     }
 }

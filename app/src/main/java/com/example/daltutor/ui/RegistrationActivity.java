@@ -15,9 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.daltutor.DashboardChoiceActivity;
 import com.example.daltutor.R;
-import com.example.daltutor.RegistrationValidator;
+import com.example.daltutor.core.RegistrationValidator;
 import com.example.daltutor.auth.AuthRepository.AuthCallback;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.core.RoleManager;
