@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
     id 'com.google.gms.google-services'
 }
 
@@ -7,6 +8,11 @@ android {
     namespace 'com.example.daltutor'
     compileSdk {
         version = release(36)
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding true
     }
 
     defaultConfig {
@@ -66,6 +72,9 @@ dependencies {
     // Mockito
     testImplementation libs.mockito.core
     testImplementation libs.mockito.inline
+
+    // Google Maps
+    implementation "com.google.android.gms:play-services-maps:20.0.0"
 
     // Firebase
     implementation platform(libs.firebase.bom)
