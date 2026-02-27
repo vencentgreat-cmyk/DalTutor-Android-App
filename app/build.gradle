@@ -73,7 +73,7 @@ dependencies {
     testImplementation libs.mockito.inline
 
     // Google Maps
-    implementation "com.google.android.gms:play-services-maps:20.0.0"
+    implementation libs.play.services.maps
 
     // Firebase
     implementation platform(libs.firebase.bom)
