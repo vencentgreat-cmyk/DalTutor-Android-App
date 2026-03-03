@@ -37,4 +37,5 @@
     <string name="select_role_s">Select Role(s):</string>
     <string name="SELECT_DASHBOARD">Select your dashboard</string>
     <string name="logout">Logout</string>
+    <string name="view_tutor_session">My Tutor Sessions</string>
 </resources>
