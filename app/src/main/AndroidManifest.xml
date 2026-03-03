@@ -15,6 +15,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
+        <activity
+            android:name=".ui.ViewTutorSessionActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.gms.version"
@@ -26,7 +29,7 @@
 
         <activity
             android:name=".ui.LandingActivity"
-            android:exported="true" >
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -38,7 +41,8 @@
         <activity
             android:name=".ui.LoginActivity"
             android:exported="false" />
-        <activity android:name=".ui.DashboardChoiceActivity"
+        <activity
+            android:name=".ui.DashboardChoiceActivity"
             android:exported="false"/>
         <activity
             android:name=".ui.ForgotPasswordActivity"
@@ -49,10 +53,6 @@
         <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true"/>
-        <activity
-            android:name=".ui.TutorialSearchActivity"
-            android:exported="false" />
-        <activity android:name=".ui.CreateTutorialActivity" />
     </application>
 
 </manifest>

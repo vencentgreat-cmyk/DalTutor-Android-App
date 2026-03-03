@@ -45,4 +45,5 @@
     <string name="subject_e_g_csci">Subject (e.g. CSCI)</string>
     <string name="tutorial_title">Tutorial Title</string>
     <string name="create_tutorial_session">Create Tutorial Session</string>
+    <string name="view_tutor_session">My Tutor Sessions</string>
 </resources>
