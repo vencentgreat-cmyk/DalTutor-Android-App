@@ -9,7 +9,6 @@ mockito = "5.12.0"
 mockito-inline = "5.2.0"
 junit = "4.13.2"
 junitVersion = "1.1.5"
-espressoCore = "3.5.1"
 espresso = "3.7.0"
 appcompat = "1.6.1"
 material = "1.10.0"
@@ -23,16 +22,13 @@ conscrypt = "2.5.2"
 uiautomator = "2.3.0"
 archCore = "2.2.0"
 emoji2 = "1.4.0"
-googleAndroidLibrariesMapsplatformSecretsGradlePlugin = "2.0.1"
 
 [libraries]
-core-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 core = { module = "androidx.test:core", version.ref = "core" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }
-firebase-database = { module = "com.google.firebase:firebase-database" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "play-services-auth" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockito-inline = {module = "org.mockito:mockito-inline", version.ref = "mockito-inline"}
@@ -58,5 +54,3 @@ emoji2-views-helper = { group = "androidx.emoji2", name = "emoji2-views-helper",
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-google-android-libraries-mapsplatform-secrets-gradle-plugin = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "googleAndroidLibrariesMapsplatformSecretsGradlePlugin" }
-
