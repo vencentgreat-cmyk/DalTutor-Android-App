@@ -16,6 +16,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
         <activity
+            android:name=".ui.DisplayStudentInfo"
+            android:exported="false" />
+        <activity
             android:name=".ui.ViewTutorSessionActivity"
             android:exported="false" />
 
