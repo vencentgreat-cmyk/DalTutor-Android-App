@@ -8,42 +8,40 @@
     tools:context=".ui.ViewTutorSessionActivity">
 
     <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="176dp"
-        android:layout_marginTop="109dp"
-        android:layout_marginEnd="177dp"
-        android:layout_marginBottom="69dp"
-        android:text="TextView"
-        app:layout_constraintBottom_toTopOf="@+id/OwnTutorSessions"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ListView
-        android:id="@+id/OwnTutorSessions"
-        android:layout_width="409dp"
-        android:layout_height="557dp"
-        android:layout_marginStart="1dp"
-        android:layout_marginTop="174dp"
-        android:layout_marginEnd="1dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
         android:id="@+id/OwnTutorSessionHead"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="177dp"
         android:layout_marginTop="97dp"
         android:layout_marginEnd="177dp"
-        android:layout_marginBottom="58dp"
         android:text="@string/view_tutor_session"
-        app:layout_constraintBottom_toTopOf="@+id/OwnTutorSessions"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/no_student_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="171dp"
+        android:layout_marginTop="29dp"
+        android:layout_marginEnd="182dp"
+        android:text="@string/no_student_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/OwnTutorSessionHead" />
+
+    <ListView
+        android:id="@+id/registered_students"
+        android:layout_width="409dp"
+        android:layout_height="564dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/no_student_view" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
