@@ -42,5 +42,8 @@ public class LandingActivity extends AppCompatActivity {
             Intent intent = new Intent(LandingActivity.this, RegistrationActivity.class);
             startActivity(intent);
         });
+
+        Intent intent = new Intent(LandingActivity.this, MapsActivity.class);
+        startActivity(intent);
     }
 }
