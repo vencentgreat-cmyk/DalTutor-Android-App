@@ -43,6 +43,7 @@ public class LandingActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        // Remove this before merging
         Intent intent = new Intent(LandingActivity.this, MapsActivity.class);
         startActivity(intent);
     }
