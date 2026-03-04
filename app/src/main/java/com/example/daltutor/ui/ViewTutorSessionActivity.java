@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.daltutor.R;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.auth.AuthRepository;
+import com.example.daltutor.data.Student;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -44,9 +45,9 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         emptyView = findViewById(R.id.no_student_view);
 
         //create array of fake students, for Wiley
-        ArrayList<String> fake_students = null;
+        ArrayList<Student> fake_students = null;
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+        ArrayAdapter<Student> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
                 fake_students
@@ -59,8 +60,13 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             listView.setAdapter(adapter);
         }
 
-
     }
 
+    public static void getStudentInfo(Student student){
+        System.out.println(
+                "Name: " + student.getName() + ", Email: " + student.getEmail() +
+                        ", Id " + student.getId()
+        );
+    }
 
 }
