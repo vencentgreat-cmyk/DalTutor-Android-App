@@ -38,4 +38,5 @@
     <string name="SELECT_DASHBOARD">Select your dashboard</string>
     <string name="logout">Logout</string>
     <string name="view_tutor_session">My Tutor Sessions</string>
+    <string name="no_student_text">No Student</string>
 </resources>
