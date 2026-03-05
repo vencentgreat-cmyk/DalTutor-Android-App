@@ -1,6 +1,8 @@
 package com.example.daltutor.data;
 
-public class Student {
+import java.io.Serializable;
+
+public class Student implements Serializable {
     private String name;
     private String email;
     private String Id;
