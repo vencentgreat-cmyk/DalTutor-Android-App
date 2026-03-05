@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -39,19 +40,29 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         // TODO: replace with real data
         ArrayList<Student> students = new ArrayList<>();
 
+        Intent intent = getIntent();
+        if (intent != null && intent.hasExtra("student_list")) {
+            ArrayList<Student> extras =
+                    (ArrayList<Student>) intent.getSerializableExtra("student_list");
+            if (extras != null) {
+                students = extras;
+            }
+        }
+
         if (students.isEmpty()) {
             listView.setVisibility(View.GONE);
             emptyView.setVisibility(View.VISIBLE);
         } else {
             emptyView.setVisibility(View.GONE);
             listView.setVisibility(View.VISIBLE);
-            ArrayAdapter<Student> adapter = new ArrayAdapter<>(
-                    this,
-                    android.R.layout.simple_list_item_1,
-                    students
-            );
-            listView.setAdapter(adapter);
         }
+
+        ArrayAdapter<Student> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                students
+        );
+        listView.setAdapter(adapter);
     }
 
     public static void getStudentInfo(Student student) {
