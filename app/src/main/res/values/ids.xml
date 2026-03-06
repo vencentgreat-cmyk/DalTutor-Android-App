@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="sessionCardView" />
+    <item type="id" name="sessionDetailsLayout" />
+    <item type="id" name="textSessionTitle" />
+    <item type="id" name="textTutorName" />
+    <item type="id" name="textSessionTime" />
+    <item type="id" name="textSessionLocation" />
+    <item type="id" name="progressBarLoading" />
+    <item type="id" name="studentDashboardLayout" />
+    <item type="id" name="textErrorMessage" />
+</resources>
