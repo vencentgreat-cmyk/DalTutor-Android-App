@@ -8,7 +8,7 @@
       <SelectionState runConfigName="Tests in 'com.example.daltutor'">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="UiAutomatorDashboardTest">
+      <SelectionState runConfigName="TutorialSearchUiTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
