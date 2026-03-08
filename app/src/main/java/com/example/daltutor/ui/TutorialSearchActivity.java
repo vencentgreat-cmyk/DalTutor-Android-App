@@ -1,5 +1,7 @@
 package com.example.daltutor.ui;
 
-public class TutorialSearchActivity {
+import android.app.Activity;
+
+public class TutorialSearchActivity extends Activity {
 //    TODO
 }
