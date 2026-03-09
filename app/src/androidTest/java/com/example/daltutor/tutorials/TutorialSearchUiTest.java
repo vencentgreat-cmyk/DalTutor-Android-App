@@ -34,7 +34,6 @@ public class TutorialSearchUiTest {
 
     // AC2: Subject code field accepts text input
     @Test
-    @Ignore("Implementation pending")
     public void subjectCodeField_acceptsTextInput() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -47,7 +46,6 @@ public class TutorialSearchUiTest {
 
     // AC2: Numeric code field accepts numeric input
     @Test
-    @Ignore("Implementation pending")
     public void numericCodeField_acceptsNumericInput() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -60,7 +58,6 @@ public class TutorialSearchUiTest {
 
     // AC2: Numeric code field is optional – search button still enabled when only subject code is filled
     @Test
-    @Ignore("Implementation pending")
     public void searchButton_enabledWithSubjectCodeOnly() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -75,7 +72,6 @@ public class TutorialSearchUiTest {
 
     // AC2: Pressing search with a subject code triggers the query
     @Test
-    @Ignore("Implementation pending")
     public void searchButton_click_withSubjectCode_doesNotCrash() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -93,7 +89,6 @@ public class TutorialSearchUiTest {
 
     // AC3: Keyword / subject-matter field is visible and accepts input
     @Test
-    @Ignore("Implementation pending")
     public void keywordField_isVisibleAndAcceptsInput() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -107,7 +102,6 @@ public class TutorialSearchUiTest {
 
     // AC3: Pressing search with a keyword triggers the query
     @Test
-    @Ignore("Implementation pending")
     public void searchButton_click_withKeyword_doesNotCrash() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -123,7 +117,6 @@ public class TutorialSearchUiTest {
 
     // AC4: "Sort by Date" button is visible on the search screen
     @Test
-    @Ignore("Implementation pending")
     public void sortByDateButton_isVisible() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -135,7 +128,6 @@ public class TutorialSearchUiTest {
 
     // AC4: Clicking "Sort by Date" does not crash the activity
     @Test
-    @Ignore("Implementation pending")
     public void sortByDateButton_click_doesNotCrash() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -148,7 +140,6 @@ public class TutorialSearchUiTest {
 
     // AC5: "Sort by Distance" button is visible on the search screen
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistanceButton_isVisible() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -160,7 +151,6 @@ public class TutorialSearchUiTest {
 
     // AC5: Clicking "Sort by Distance" does not crash the activity
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistanceButton_click_doesNotCrash() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -173,7 +163,6 @@ public class TutorialSearchUiTest {
 
     // AC2/AC3: Clearing the search fields resets to full list
     @Test
-    @Ignore("Implementation pending")
     public void clearingSearchFields_andSearching_showsAllResults() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
@@ -191,7 +180,6 @@ public class TutorialSearchUiTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void recyclerView_isPresentOnLaunch() {
         try (ActivityScenario<TutorialSearchActivity> scenario =
                      ActivityScenario.launch(TutorialSearchActivity.class)) {
