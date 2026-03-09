@@ -1,6 +1,7 @@
 package com.example.daltutor.ui;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,5 +23,19 @@ public class DisplayStudentInfo extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Retrieve student info passed from ViewTutorSessionActivity
+        String name = getIntent().getStringExtra("STUDENT_NAME");
+        String email = getIntent().getStringExtra("STUDENT_EMAIL");
+        String id = getIntent().getStringExtra("STUDENT_ID");
+
+        // Display in TextViews
+        TextView studentName = findViewById(R.id.studentName);
+        TextView studentEmail = findViewById(R.id.studentEmail);
+        TextView studentId = findViewById(R.id.studentId);
+
+        studentName.setText(name);
+        studentEmail.setText(email);
+        studentId.setText(id);
     }
 }
