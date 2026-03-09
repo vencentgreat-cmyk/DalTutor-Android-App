@@ -82,12 +82,14 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
 
-        for (SearchResult result : results){
-            LatLng location = new LatLng(result.latitude, result.longitude);
-            mMap.addMarker(new MarkerOptions().position(location)
-                    .title(result.sessionName)
-                    .snippet(result.sessionId));
-            mMap.setOnInfoWindowClickListener(this);
+        if (results != null) {
+            for (SearchResult result : results){
+                LatLng location = new LatLng(result.latitude, result.longitude);
+                mMap.addMarker(new MarkerOptions().position(location)
+                        .title(result.sessionName)
+                        .snippet(result.sessionId));
+                mMap.setOnInfoWindowClickListener(this);
+            }
         }
 
         centerMapLocation();

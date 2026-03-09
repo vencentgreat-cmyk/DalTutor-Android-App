@@ -2,6 +2,7 @@ package com.example.daltutor.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -12,6 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
+import com.example.daltutor.data.SearchResult;
+
+import java.util.ArrayList;
 
 public class LandingActivity extends AppCompatActivity {
     private TextView welcomeMessage;
@@ -44,7 +48,10 @@ public class LandingActivity extends AppCompatActivity {
         });
 
         // Remove this before merging
-        Intent intent = new Intent(LandingActivity.this, MapsActivity.class);
-        startActivity(intent);
+//        Intent intent = new Intent(LandingActivity.this, MapsActivity.class);
+//        ArrayList<SearchResult> results = new ArrayList<>();
+//        results.add(new SearchResult("fakeid", "Killam Stats 1001", 44.637557562581094, -63.59121988618805));
+//        intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, results);
+//        startActivity(intent);
     }
 }
