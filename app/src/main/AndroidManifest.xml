@@ -49,6 +49,9 @@
         <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true"/>
+        <activity
+            android:name=".ui.TutorialSearchActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
