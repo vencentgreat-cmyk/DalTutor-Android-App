@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="etSubjectCode" type="id" />
+    <item name="etNumericCode" type="id" />
+    <item name="btnSearch" type="id" />
+    <item name="rvTutorials" type="id" />
+    <item name="etKeyword" type="id" />
+    <item name="btnSortDate" type="id" />
+    <item name="btnSortDistance" type="id"/>
+</resources>
