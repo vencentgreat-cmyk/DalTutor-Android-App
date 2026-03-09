@@ -55,6 +55,8 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             }
         }
 
+        final ArrayList<Student> finalStudents = students;
+
         if (students.isEmpty()) {
             listView.setVisibility(View.GONE);
             emptyView.setVisibility(View.VISIBLE);
@@ -71,7 +73,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
-            Student selected = students.get(position);
+            Student selected = finalStudents.get(position);
             showStudentInfo(selected);
         });
 

@@ -3,6 +3,7 @@ package com.example.daltutor;
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
@@ -10,6 +11,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.hamcrest.Matchers.anything;
+import static org.hamcrest.Matchers.comparesEqualTo;
+import static org.hamcrest.Matchers.containsString;
 
 import android.content.Intent;
 import android.view.View;
@@ -141,5 +144,45 @@ public class ViewTutorSessionActivityTest {
                         : "Expected no_student_view to be hidden when students are present";
             }
         });
+    }
+
+
+    //TESTS FOR POPUP
+    @Test
+    public void clickingStudent_showsPopupWithStudentName(){
+        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
+                perform(click());
+
+        onView(withText("Bob Information"))
+                .check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void clickingStudent_showsPopupWithStudentEmail(){
+        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
+                perform(click());
+
+        onView(withText(containsString("Bob@dal.ca"))).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void clickingStudent_showsPopupWithStudentId() {
+        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
+                perform(click());
+
+        onView(withText(containsString("B00123456"))).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void dialog_closesWhenDismissed(){
+        onData(anything())
+                .inAdapterView(withId(R.id.registered_students))
+                .atPosition(0)
+                .perform(click());
+
+        onView(withText("Close")).perform(click());
+
+        onView(withText("Bob Information"))
+                .check(doesNotExist());
     }
 }
