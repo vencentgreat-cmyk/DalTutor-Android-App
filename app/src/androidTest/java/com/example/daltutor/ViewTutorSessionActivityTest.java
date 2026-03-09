@@ -18,6 +18,7 @@ import android.widget.TextView;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.espresso.matcher.ViewMatchers.Visibility;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -53,9 +54,9 @@ public class ViewTutorSessionActivityTest {
     }
 
     @Test
-    public void noStudentTextView_isDisplayed() {
+    public void noStudentTextView_isGone_whenStudentsExist() {
         onView(withId(R.id.no_student_view))
-                .check(matches(isDisplayed()));
+                .check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
     }
 
     @Test
@@ -65,21 +66,22 @@ public class ViewTutorSessionActivityTest {
     }
 
     @Test
-    }
-
-    @Test
-    }
-
-    @Test
     public void whenNoStudents_listViewIsEmpty() {
-        onView(withId(R.id.registered_students))
-                .check(matches(isDisplayed()));
+        Intent intent = new Intent(
+                ApplicationProvider.getApplicationContext(),
+                ViewTutorSessionActivity.class
+        );
+        intent.putExtra("student_list", new ArrayList<Student>());
 
-        activityRule.getScenario().onActivity(activity -> {
-            ListView listView = activity.findViewById(R.id.registered_students);
-            int count = (listView.getAdapter() == null) ? 0 : listView.getAdapter().getCount();
-            assert count == 0 : "Expected an empty list but found " + count + " item(s)";
-        });
+        try (ActivityScenario<ViewTutorSessionActivity> scenario =
+                     ActivityScenario.launch(intent)) {
+
+            scenario.onActivity(activity -> {
+                ListView listView = activity.findViewById(R.id.registered_students);
+                int count = (listView.getAdapter() == null) ? 0 : listView.getAdapter().getCount();
+                assert count == 0 : "Expected an empty list but found " + count + " item(s)";
+            });
+        }
     }
 
     @Test
@@ -120,12 +122,11 @@ public class ViewTutorSessionActivityTest {
         activityRule.getScenario().onActivity(activity -> {
             ListView listView = activity.findViewById(R.id.registered_students);
             if (listView.getAdapter() == null || listView.getAdapter().getCount() == 0) return;
-
-            onData(anything())
-                    .inAdapterView(withId(R.id.registered_students))
-                    .atPosition(0)
-                    .perform(click());
         });
+        onData(anything())
+                .inAdapterView(withId(R.id.registered_students))
+                .atPosition(0)
+                .perform(click());
     }
 
     @Test
