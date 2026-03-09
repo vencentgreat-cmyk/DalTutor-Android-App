@@ -22,6 +22,7 @@ conscrypt = "2.5.2"
 uiautomator = "2.3.0"
 archCore = "2.2.0"
 emoji2 = "1.4.0"
+playServicesLocation = "21.3.0"
 
 [libraries]
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
@@ -51,6 +52,7 @@ arch-core-runtime = { group = "androidx.arch.core", name = "core-runtime", versi
 arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCore" }
 emoji2 = { group = "androidx.emoji2", name = "emoji2", version.ref = "emoji2" }
 emoji2-views-helper = { group = "androidx.emoji2", name = "emoji2-views-helper", version.ref = "emoji2" }
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

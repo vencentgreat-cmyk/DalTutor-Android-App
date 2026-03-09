@@ -1,11 +1,23 @@
 package com.example.daltutor.ui;
 
+import static java.util.logging.Logger.getLogger;
+
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.FragmentActivity;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 
 import com.example.daltutor.R;
+import com.example.daltutor.data.SearchResult;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -14,11 +26,25 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.example.daltutor.databinding.ActivityMapsBinding;
+import com.google.android.gms.tasks.OnSuccessListener;
 
-public class MapsActivity extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnMarkerClickListener {
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Logger;
+
+public class MapsActivity extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnInfoWindowClickListener {
+
+    public static final String EXTRA_SEARCH_RESULTS = "search_results";
+
+    private final int PERMISSIONS_REQUEST_CODE = 15863;
 
     private GoogleMap mMap;
     private ActivityMapsBinding binding;
+
+    private FusedLocationProviderClient fusedLocationClient;
+
+    ArrayList<SearchResult> results;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +57,16 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
+
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+
+        Intent intent = getIntent();
+        Serializable extras = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            extras = intent.getSerializableExtra(EXTRA_SEARCH_RESULTS, ArrayList.class);
+        }
+        if (extras != null)
+            results = (ArrayList<SearchResult>) extras;
     }
 
     /**
@@ -46,22 +82,58 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
 
-        // Add a marker in Sydney and move the camera
-        LatLng sydney = new LatLng(-34, 151);
-        mMap.addMarker(new MarkerOptions().position(sydney).title("Marker in Sydney"));
-        mMap.setOnMarkerClickListener(this);
-        mMap.moveCamera(CameraUpdateFactory.newLatLng(sydney));
+        for (SearchResult result : results){
+            LatLng location = new LatLng(result.latitude, result.longitude);
+            mMap.addMarker(new MarkerOptions().position(location)
+                    .title(result.sessionName)
+                    .snippet(result.sessionId));
+            mMap.setOnInfoWindowClickListener(this);
+        }
+
+        centerMapLocation();
+    }
+
+    private void centerMapLocation() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION},
+                    PERMISSIONS_REQUEST_CODE);
+            return;
+        }
+        fusedLocationClient.getLastLocation()
+                .addOnSuccessListener(this, new OnSuccessListener<Location>() {
+                    @Override
+                    public void onSuccess(Location location) {
+                        // Got last known location. In some rare situations this can be null.
+                        if (location != null) {
+                            LatLng currentLocation = new LatLng(location.getLatitude(), location.getLongitude());
+                            mMap.moveCamera(CameraUpdateFactory.newLatLng(currentLocation));
+                        }
+                    }
+                });
     }
 
     @Override
-    public boolean onMarkerClick(Marker marker) {
-        // Handle marker click here
-        if (marker.isInfoWindowShown()) {
-            TutorSessionInfo session = TutorSessionInfo.newInstance("", "");
-            session.show(getSupportFragmentManager(), "TutorSessionInfo");
-            return true; // Consume the event
+    public void onInfoWindowClick(Marker marker) {
+        TutorSessionInfo session = TutorSessionInfo.newInstance("", "");
+        session.show(getSupportFragmentManager(), "TutorSessionInfo");
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        switch (requestCode) {
+            case PERMISSIONS_REQUEST_CODE: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0
+                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    centerMapLocation();
+                }
+            }
         }
-        return false; // Allow default behavior
     }
 
 }
+
