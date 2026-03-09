@@ -8,7 +8,16 @@
       <SelectionState runConfigName="ViewTutorSessionActivityTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="studentListShowsNames()">
+      <SelectionState runConfigName="noStudentTextView_isGone_whenStudentsExist()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="whenStudentsExist_listViewShowsItems()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="whenStudentsExist_noStudentLabelIsHidden()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="whenNoStudents_listViewIsEmpty()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
