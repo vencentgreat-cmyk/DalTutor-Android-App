@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -12,15 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+
 
 import com.example.daltutor.R;
-import com.example.daltutor.auth.FirebaseAuthRepository;
-import com.example.daltutor.auth.AuthRepository;
 import com.example.daltutor.data.Student;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 
@@ -74,16 +70,32 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         );
         listView.setAdapter(adapter);
 
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            Student selected = students.get(position);
+            showStudentInfo(selected);
+        });
+
 
     }
 
-    public static void getStudentInfo(Student student) {
-        if (student == null) return;
+    public static void getStudentInfo(Student student){
         System.out.println(
-                "Name: "  + student.getName()  +
-                        ", Email: " + student.getEmail() +
-                        ", Id: "    + student.getId()
-        );
+                "Name: " + student.getName() + ", Email: " + student.getEmail() +
+                        ", Id: " + student.getId()
+                );
+    }
+
+
+    public void showStudentInfo(Student student) {
+        if (student == null) return;
+        new AlertDialog.Builder(this).setTitle(student.getName() + " Information")
+                .setMessage(
+                        "Name: " + student.getName() + "\n" +
+                        "Email: " + student.getEmail() + "\n" +
+                                "Id: " + student.getId() + "\n"
+                )
+                .setPositiveButton("Close", ((dialog, which) -> dialog.dismiss()))
+                .show();
 
     }
 
