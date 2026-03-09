@@ -12,9 +12,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.daltutor.R;
+import com.example.daltutor.auth.FirebaseAuthRepository;
+import com.example.daltutor.auth.AuthRepository;
 import com.example.daltutor.data.Student;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 
@@ -22,7 +28,6 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
 
     private ListView listView;
     private TextView emptyView;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,12 +38,17 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
         listView = findViewById(R.id.registered_students);
         emptyView = findViewById(R.id.no_student_view);
 
-        // TODO: replace with real data
+        //create array of fake students
         ArrayList<Student> students = new ArrayList<>();
+        Student s1 = new Student("Bob", "Bob@dal.ca", "B00123456");
+        Student s2 = new Student("Alice", "Alice@dal.ca", "B00987654");
+        Student s3 = new Student("Carol", "Carol@dal.ca", "B01900001");
+        students.add(s1);
+        students.add(s2);
+        students.add(s3);
 
         Intent intent = getIntent();
         if (intent != null && intent.hasExtra("student_list")) {
@@ -63,6 +73,8 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                 students
         );
         listView.setAdapter(adapter);
+
+
     }
 
     public static void getStudentInfo(Student student) {
@@ -72,5 +84,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                         ", Email: " + student.getEmail() +
                         ", Id: "    + student.getId()
         );
+
     }
+
 }

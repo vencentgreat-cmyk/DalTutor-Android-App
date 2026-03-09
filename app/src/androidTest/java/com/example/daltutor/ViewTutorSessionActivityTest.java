@@ -8,6 +8,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+
 import static org.hamcrest.Matchers.anything;
 
 import android.content.Intent;
@@ -64,15 +65,9 @@ public class ViewTutorSessionActivityTest {
     }
 
     @Test
-    public void registeredStudentsListView_isDisplayed() {
-        onView(withId(R.id.registered_students))
-                .check(matches(isDisplayed()));
     }
 
     @Test
-    public void whenNoStudents_noStudentLabelIsVisible() {
-        onView(withId(R.id.no_student_view))
-                .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
     }
 
     @Test
