@@ -52,6 +52,7 @@
         <activity
             android:name=".ui.TutorialSearchActivity"
             android:exported="false" />
+        <activity android:name=".ui.CreateTutorialActivity" />
     </application>
 
 </manifest>

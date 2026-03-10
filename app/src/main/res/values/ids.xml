@@ -14,6 +14,7 @@
     <item name="et_tutorial_location" type="id" />
     <item name="et_tutorial_datetime" type="id" />
     <item name="btn_create_tutorial" type="id" />
+    <item name="create_tutorial_button" type="id"/>
     <item name="til_tutorial_title" type="id" />
     <item name="til_class_subject" type="id" />
     <item name="til_class_number" type="id" />
