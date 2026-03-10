@@ -143,6 +143,11 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
         }
     }
 
+    /**
+     * Starts the map view activity with a given list of search results
+     * @param context Intent context
+     * @param results List of results to display
+     */
     public void startActivity(Context context, ArrayList<SearchResult> results) {
         Intent intent = new Intent(context, MapsActivity.class);
         intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, results);
