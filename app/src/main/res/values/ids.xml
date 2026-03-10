@@ -7,4 +7,17 @@
     <item name="etKeyword" type="id" />
     <item name="btnSortDate" type="id" />
     <item name="btnSortDistance" type="id"/>
+    <item name="et_tutorial_title" type="id" />
+    <item name="et_class_number" type="id" />
+    <item name="et_class_subject" type="id" />
+    <item name="et_tutorial_description" type="id" />
+    <item name="et_tutorial_location" type="id" />
+    <item name="et_tutorial_datetime" type="id" />
+    <item name="btn_create_tutorial" type="id" />
+    <item name="til_tutorial_title" type="id" />
+    <item name="til_class_subject" type="id" />
+    <item name="til_class_number" type="id" />
+    <item name="til_tutorial_description" type="id" />
+    <item name="til_tutorial_location" type="id" />
+    <item name="til_tutorial_datetime" type="id" />
 </resources>

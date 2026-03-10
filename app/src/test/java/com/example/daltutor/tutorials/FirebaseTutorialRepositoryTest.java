@@ -1,4 +1,4 @@
-package com.example.daltutor.tutorialcreation;
+package com.example.daltutor.tutorials;
 
 import com.example.daltutor.data.FirebaseTutorialRepository;
 import com.example.daltutor.model.Tutorial;

@@ -1,4 +1,4 @@
-package com.example.daltutor.tutorialcreation;
+package com.example.daltutor.tutorials;
 
 import com.example.daltutor.core.TutorialValidator;
 import com.example.daltutor.core.TutorialValidator.ValidationResult;

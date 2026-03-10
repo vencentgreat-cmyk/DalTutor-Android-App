@@ -1,0 +1,150 @@
+package com.example.daltutor.tutorials;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import com.example.daltutor.R;
+import com.example.daltutor.ui.CreateTutorialActivity;
+
+import org.junit.Ignore;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.clearText;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.hasErrorText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.containsString;
+
+@RunWith(AndroidJUnit4.class)
+public class CreateTutorialActivityUITest {
+
+    private void fillAllFieldsValid() {
+        onView(withId(R.id.et_tutorial_title))
+                .perform(replaceText("Intro to Linked Lists"), closeSoftKeyboard());
+        onView(withId(R.id.et_class_subject))
+                .perform(replaceText("CSCI"), closeSoftKeyboard());
+        onView(withId(R.id.et_class_number))
+                .perform(replaceText("2110"), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_description))
+                .perform(replaceText("A starter walkthrough."), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_location))
+                .perform(replaceText("Goldberg"), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_datetime))
+                .perform(replaceText("2027-01-01T10:00:00-04:00"), closeSoftKeyboard());
+    }
+
+    private void clickSubmit() {
+        onView(withId(R.id.btn_create_tutorial)).perform(click());
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void emptyTitle_showsTitleError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_tutorial_title)).perform(clearText(), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_title))
+                    .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void invalidSubjectCode_showsClassError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_class_subject)).perform(replaceText("cs"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_class_subject))
+                    .check(matches(hasErrorText(containsString("4 uppercase"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void invalidNumericCode_showsClassError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_class_number)).perform(replaceText("21"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_class_number))
+                    .check(matches(hasErrorText(containsString("4 digits"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void emptyDescription_showsDescriptionError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_tutorial_description)).perform(clearText(), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_description))
+                    .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void emptyLocation_showsLocationError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_tutorial_location)).perform(clearText(), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_location))
+                    .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void emptyDateTime_showsDateTimeError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_tutorial_datetime)).perform(clearText(), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_datetime))
+                    .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void pastDateTime_showsFutureError() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            onView(withId(R.id.et_tutorial_datetime))
+                    .perform(replaceText("2020-01-01T10:00:00-04:00"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_datetime))
+                    .check(matches(hasErrorText(containsString("future"))));
+        }
+    }
+
+    @Test
+    @Ignore("Implementation pending")
+    public void allFieldsValid_showsSuccessToast() {
+        try (ActivityScenario<CreateTutorialActivity> ignored =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillAllFieldsValid();
+            clickSubmit();
+            onView(withText(containsString("Tutorial created")))
+                    .check(matches(isDisplayed()));
+        }
+    }
+}
