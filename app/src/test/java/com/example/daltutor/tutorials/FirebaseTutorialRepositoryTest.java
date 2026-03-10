@@ -6,7 +6,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -48,7 +47,6 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void saveTutorial_callsSetValueWithCorrectTutorial() {
         Tutorial tutorial = buildValidTutorial();
 
@@ -70,7 +68,6 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void saveTutorial_navigatesToTutorialsNode() {
         repository.saveTutorial(buildValidTutorial(), null);
 
@@ -79,7 +76,6 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void saveTutorial_injectsGeneratedKeyIntoTutorial() {
         Tutorial tutorial = buildValidTutorial();
 
@@ -90,7 +86,6 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void saveTutorial_withListener_callsSetValueWithListener() {
         DatabaseReference.CompletionListener listener = (error, ref) -> {};
 
