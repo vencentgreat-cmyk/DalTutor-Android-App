@@ -4,9 +4,18 @@ import com.example.daltutor.model.Tutorial;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Handles filtering and sorting for tutorial search results.
+ * This class contains the business logic for User Story 1 (AC1-5).
+ */
 public class TutorialSearchFilter {
 
+    /**
+     * Filters a list of tutorials using a raw query string.
+     * @param tutorials the list to filter.
+     * @param query the search query containing subject or numeric parts.
+     * @return a list containing only matching tutorials.
+     */
     public List<Tutorial> filterByCourseCode(List<Tutorial> tutorials, String query) {
         if (query == null) return new ArrayList<>();
         String subject = query.replaceAll("[^a-zA-Z]", "");
@@ -14,6 +23,13 @@ public class TutorialSearchFilter {
         return filterByCourseCode(tutorials, subject, numeric);
     }
 
+    /**
+     * Filters by subject and numeric codes with wildcard support (AC2).
+     * @param tutorials the list to filter.
+     * @param subjectCode course prefix like CSCI.
+     * @param numericCode course number like 3130.
+     * @return filtered tutorial list.
+     */
     public List<Tutorial> filterByCourseCode(List<Tutorial> tutorials, String subjectCode, String numericCode) {
         List<Tutorial> result = new ArrayList<>();
         String sCode = subjectCode == null ? "" : subjectCode.trim().toUpperCase();
@@ -31,6 +47,12 @@ public class TutorialSearchFilter {
         return result;
     }
 
+    /**
+     * Filters tutorials by keywords found in title or description (AC3).
+     * @param tutorials the list to filter.
+     * @param keyword the term to search for.
+     * @return list of tutorials containing the keyword.
+     */
     public List<Tutorial> filterBySubjectMatter(List<Tutorial> tutorials, String keyword) {
         List<Tutorial> result = new ArrayList<>();
         if (keyword == null || keyword.trim().isEmpty()) return result;
@@ -45,6 +67,11 @@ public class TutorialSearchFilter {
         return result;
     }
 
+    /**
+     * Sorts tutorials chronologically (AC4).
+     * @param tutorials the list to sort.
+     * @return tutorials ordered by date and time.
+     */
     public List<Tutorial> sortByDateTime(List<Tutorial> tutorials) {
         List<Tutorial> sorted = new ArrayList<>(tutorials);
         sorted.sort((t1, t2) -> {
@@ -55,6 +82,13 @@ public class TutorialSearchFilter {
         return sorted;
     }
 
+    /**
+     * Sorts tutorials by distance from a reference point (AC5).
+     * @param tutorials the list to sort.
+     * @param refLat reference latitude.
+     * @param refLng reference longitude.
+     * @return tutorials ordered from nearest to farthest.
+     */
     public List<Tutorial> sortByDistance(List<Tutorial> tutorials, double refLat, double refLng) {
         List<Tutorial> sorted = new ArrayList<>(tutorials);
         sorted.sort((t1, t2) -> {
@@ -65,6 +99,14 @@ public class TutorialSearchFilter {
         return sorted;
     }
 
+    /**
+     * Computes distance between coordinates using the haversine formula.
+     * @param lat1 latitude of first point.
+     * @param lng1 longitude of first point.
+     * @param lat2 latitude of second point.
+     * @param lng2 longitude of second point.
+     * @return distance in kilometers.
+     */
     public double haversineKm(double lat1, double lng1, double lat2, double lng2) {
         double r = 6371.0;
         double dLat = Math.toRadians(lat2 - lat1);

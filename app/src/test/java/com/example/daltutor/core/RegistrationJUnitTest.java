@@ -27,6 +27,7 @@ public class RegistrationJUnitTest {
 
     /**
      * Verifies that a tutorial is not full when enrollment is below capacity.
+     * This ensures the logic doesn't prematurely block registrations.
      */
     @Test
     public void testIsTutorialNotFull() {

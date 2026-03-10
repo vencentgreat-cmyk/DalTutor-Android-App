@@ -7,6 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.daltutor.R;
 
+/**
+ * Interface for searching and sorting available tutorials.
+ * Handles user interactions for Story 1.
+ */
 public class TutorialSearchActivity extends AppCompatActivity {
 
     EditText etSubjectCode;
@@ -17,6 +21,10 @@ public class TutorialSearchActivity extends AppCompatActivity {
     Button btnSortDistance;
     RecyclerView rvTutorials;
 
+    /**
+     * Initializes the activity, binds UI elements, and sets listeners.
+     * @param savedInstanceState the previous state of the activity.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
