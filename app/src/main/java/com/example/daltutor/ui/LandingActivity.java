@@ -46,12 +46,5 @@ public class LandingActivity extends AppCompatActivity {
             Intent intent = new Intent(LandingActivity.this, RegistrationActivity.class);
             startActivity(intent);
         });
-
-        // Remove this before merging
-//        Intent intent = new Intent(LandingActivity.this, MapsActivity.class);
-//        ArrayList<SearchResult> results = new ArrayList<>();
-//        results.add(new SearchResult("fakeid", "Killam Stats 1001", 44.637557562581094, -63.59121988618805));
-//        intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, results);
-//        startActivity(intent);
     }
 }
