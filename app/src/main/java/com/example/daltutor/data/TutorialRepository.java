@@ -2,6 +2,7 @@ package com.example.daltutor.data;
 
 import com.example.daltutor.model.Tutorial;
 import java.util.List;
+import com.google.firebase.database.DatabaseReference;
 
 /**
  * Abstraction over Firebase Realtime Database "tutorials" node.
@@ -17,4 +18,6 @@ public interface TutorialRepository {
         void onSuccess(List<Tutorial> tutorials);
         void onFailure(Exception e);
     }
+
+    void saveTutorial(Tutorial tutorial, DatabaseReference.CompletionListener completionListener);
 }
