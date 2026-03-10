@@ -8,6 +8,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.FragmentActivity;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
@@ -82,13 +83,17 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
     public void onMapReady(GoogleMap googleMap) {
         mMap = googleMap;
 
+        mMap.setOnInfoWindowClickListener(this);
+
         if (results != null) {
             for (SearchResult result : results){
                 LatLng location = new LatLng(result.latitude, result.longitude);
-                mMap.addMarker(new MarkerOptions().position(location)
+                Marker marker = mMap.addMarker(new MarkerOptions().position(location)
                         .title(result.sessionName)
-                        .snippet(result.sessionId));
-                mMap.setOnInfoWindowClickListener(this);
+                        .snippet(result.description));
+
+                if (marker != null)
+                    marker.setTag(result);
             }
         }
 
@@ -118,7 +123,8 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
 
     @Override
     public void onInfoWindowClick(Marker marker) {
-        TutorSessionInfo session = TutorSessionInfo.newInstance("", "");
+        SearchResult result = (SearchResult) marker.getTag();
+        TutorSessionInfo session = TutorSessionInfo.newInstance(result);
         session.show(getSupportFragmentManager(), "TutorSessionInfo");
     }
 
@@ -137,5 +143,10 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
         }
     }
 
+    public void startActivity(Context context, ArrayList<SearchResult> results) {
+        Intent intent = new Intent(context, MapsActivity.class);
+        intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, results);
+        startActivity(intent);
+    }
 }
 
