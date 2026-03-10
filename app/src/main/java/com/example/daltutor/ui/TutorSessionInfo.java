@@ -15,7 +15,7 @@ import com.example.daltutor.data.SearchResult;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 /**
- * A simple {@link Fragment} subclass.
+ * A simple {@link BottomSheetDialogFragment} subclass.
  * Use the {@link TutorSessionInfo#newInstance} factory method to
  * create an instance of this fragment.
  */

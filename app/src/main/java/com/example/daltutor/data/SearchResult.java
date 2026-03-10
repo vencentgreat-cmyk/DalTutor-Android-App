@@ -2,6 +2,9 @@ package com.example.daltutor.data;
 
 import java.io.Serializable;
 
+/**
+ * A data class which is used to display markers on the map
+ */
 public class SearchResult implements Serializable
 {
     public String sessionId;
