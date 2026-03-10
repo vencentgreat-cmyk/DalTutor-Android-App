@@ -1,12 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item type="id" name="sessionCardView" />
-    <item type="id" name="sessionDetailsLayout" />
-    <item type="id" name="textSessionTitle" />
-    <item type="id" name="textTutorName" />
-    <item type="id" name="textSessionTime" />
-    <item type="id" name="textSessionLocation" />
-    <item type="id" name="progressBarLoading" />
-    <item type="id" name="studentDashboardLayout" />
-    <item type="id" name="textErrorMessage" />
+    <item name="PLACEHOLDER_session_list_item" type="id"/>
+    <item name="PLACEHOLDER_detail_root_layout" type="id"/>
+    <item name="PLACEHOLDER_text_title" type="id"/>
+    <item name="PLACEHOLDER_text_tutor_name" type="id"/>
+    <item name="PLACEHOLDER_text_date_time" type="id"/>
+    <item name="PLACEHOLDER_text_location" type="id"/>
+    <item name="PLACEHOLDER_progress_bar" type="id"/>
+    <item name="PLACEHOLDER_text_error" type="id"/>
+    <item name="PLACEHOLDER_student_dashboard_layout" type="id"/>
 </resources>
