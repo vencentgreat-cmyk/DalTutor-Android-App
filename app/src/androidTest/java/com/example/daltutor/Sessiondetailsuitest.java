@@ -16,10 +16,23 @@ import com.example.daltutor.ui.StudentDashboardActivity;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
+import org.junit.Before;
+import org.junit.After;
 
 @RunWith(AndroidJUnit4.class)
 public class Sessiondetailsuitest {
+
+    @Before
+    public void setUp() {
+        TutorialDetailActivity.USE_FAKE_DATA_FOR_TESTS = true;
+        TutorialDetailActivity.FORCE_ERROR_MODE = false;
+    }
+
+    @After
+    public void tearDown() {
+        TutorialDetailActivity.USE_FAKE_DATA_FOR_TESTS = false;
+        TutorialDetailActivity.FORCE_ERROR_MODE = false;
+    }
 
     // TODO (UI Developer): Replace StudentDashboardActivity with the correct
     // starting Activity once the tutorial list is implemented
@@ -135,14 +148,11 @@ public class Sessiondetailsuitest {
      */
     @Test
     public void testShowErrorStateWhenDetailsFailToLoad() {
-        // Navigate to detail screen
-        // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
+        TutorialDetailActivity.FORCE_ERROR_MODE = true;
+
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
-        // Verify error message TextView is displayed when loading fails
-        // TODO (UI Developer): Replace PLACEHOLDER_text_error with real ID
-        // Also ensure the Activity has logic to show this view on Firebase failure
         Espresso.onView(ViewMatchers.withId(R.id.detail_text_error))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
