@@ -14,7 +14,7 @@
       <SelectionState runConfigName="whenStudentsExist_noStudentLabelIsHidden()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="whenNoStudents_listViewIsEmpty()">
+      <SelectionState runConfigName="LogoutTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="whenStudentsExist_firstListItemIsClickable()">
