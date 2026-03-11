@@ -120,7 +120,7 @@ public class Sessiondetailsuitest {
 
         // Step 4: Verify we returned to the student dashboard / session list
         // TODO (UI Developer): Replace PLACEHOLDER_student_dashboard_layout with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.student_dashboard_root))
+        Espresso.onView(ViewMatchers.withId(R.id.main))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 
