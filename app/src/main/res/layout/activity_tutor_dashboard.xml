@@ -28,4 +28,18 @@
         android:text="@string/logout"
         tools:ignore="MissingConstraints" />
 
+    <Button
+        android:id="@+id/btnViewSession"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="158dp"
+        android:layout_marginTop="55dp"
+        android:layout_marginEnd="158dp"
+        android:layout_marginBottom="422dp"
+        android:text="@string/view_tutor_session"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tutorDashboardTitle" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
