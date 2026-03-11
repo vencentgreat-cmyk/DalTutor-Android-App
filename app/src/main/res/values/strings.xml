@@ -40,4 +40,5 @@
     <string name="view_tutor_session">My Tutor Sessions</string>
     <string name="no_student_text">No Student</string>
     <string name="view_sessions">View My Sessions</string>
+    <string name="display_session_header">My Upcoming Sessions</string>
 </resources>
