@@ -61,7 +61,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         Button viewSessionsBtn = findViewById(R.id.btnViewSession);
         viewSessionsBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(TutorDashboardActivity.this, ViewTutorSessionActivity.class);
+            Intent intent = new Intent(TutorDashboardActivity.this, SessionListActivity.class);
             startActivity(intent);
         });
     }
