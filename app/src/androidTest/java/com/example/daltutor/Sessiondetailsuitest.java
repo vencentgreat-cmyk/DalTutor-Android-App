@@ -90,12 +90,12 @@ public class Sessiondetailsuitest {
     public void testShowLoadingStateWhileFetchingDetails() {
         // Navigate to detail screen
         // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_session_list_item))
+        Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Verify progress bar is shown while Firebase data is loading
         // TODO (UI Developer): Replace PLACEHOLDER_progress_bar with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_progress_bar))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_progress_bar))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 
@@ -107,12 +107,12 @@ public class Sessiondetailsuitest {
     public void testBackNavigationReturnsToListScreen() {
         // Step 1: Navigate to detail screen
         // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_session_list_item))
+        Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Step 2: Verify detail screen is showing
         // TODO (UI Developer): Replace PLACEHOLDER_detail_root_layout with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_detail_root_layout))
+        Espresso.onView(ViewMatchers.withId(R.id.activity_tutorial_detail_root))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // Step 3: Press back button
@@ -120,7 +120,7 @@ public class Sessiondetailsuitest {
 
         // Step 4: Verify we returned to the student dashboard / session list
         // TODO (UI Developer): Replace PLACEHOLDER_student_dashboard_layout with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_student_dashboard_layout))
+        Espresso.onView(ViewMatchers.withId(R.id.student_dashboard_root))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 
@@ -137,13 +137,13 @@ public class Sessiondetailsuitest {
     public void testShowErrorStateWhenDetailsFailToLoad() {
         // Navigate to detail screen
         // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_session_list_item))
+        Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Verify error message TextView is displayed when loading fails
         // TODO (UI Developer): Replace PLACEHOLDER_text_error with real ID
         // Also ensure the Activity has logic to show this view on Firebase failure
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_text_error))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_text_error))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 }
