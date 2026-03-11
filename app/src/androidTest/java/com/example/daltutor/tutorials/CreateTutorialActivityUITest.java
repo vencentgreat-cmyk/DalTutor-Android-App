@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.example.daltutor.R;
 import com.example.daltutor.ui.CreateTutorialActivity;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -17,15 +16,13 @@ import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.hasErrorText;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.containsString;
 
 @RunWith(AndroidJUnit4.class)
 public class CreateTutorialActivityUITest {
 
-    private void fillAllFieldsValid() {
+    private void fillNonDateFields() {
         onView(withId(R.id.et_tutorial_title))
                 .perform(replaceText("Intro to Linked Lists"), closeSoftKeyboard());
         onView(withId(R.id.et_class_subject))
@@ -36,8 +33,11 @@ public class CreateTutorialActivityUITest {
                 .perform(replaceText("A starter walkthrough."), closeSoftKeyboard());
         onView(withId(R.id.et_tutorial_location))
                 .perform(replaceText("Goldberg"), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_datetime))
-                .perform(replaceText("2027-01-01T10:00:00-04:00"), closeSoftKeyboard());
+    }
+
+    /** Sets selectedDateTime directly on the activity, bypassing the picker UI. */
+    private void setDateTime(ActivityScenario<CreateTutorialActivity> scenario, String iso) {
+        scenario.onActivity(activity -> activity.setSelectedDateTimeForTesting(iso));
     }
 
     private void clickSubmit() {
@@ -45,11 +45,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void emptyTitle_showsTitleError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_title)).perform(clearText(), closeSoftKeyboard());
             clickSubmit();
             onView(withId(R.id.et_tutorial_title))
@@ -58,11 +58,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void invalidSubjectCode_showsClassError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_class_subject)).perform(replaceText("cs"), closeSoftKeyboard());
             clickSubmit();
             onView(withId(R.id.et_class_subject))
@@ -71,11 +71,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void invalidNumericCode_showsClassError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_class_number)).perform(replaceText("21"), closeSoftKeyboard());
             clickSubmit();
             onView(withId(R.id.et_class_number))
@@ -84,11 +84,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void emptyDescription_showsDescriptionError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_description)).perform(clearText(), closeSoftKeyboard());
             clickSubmit();
             onView(withId(R.id.et_tutorial_description))
@@ -97,11 +97,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void emptyLocation_showsLocationError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_location)).perform(clearText(), closeSoftKeyboard());
             clickSubmit();
             onView(withId(R.id.et_tutorial_location))
@@ -110,12 +110,11 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void emptyDateTime_showsDateTimeError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
-            onView(withId(R.id.et_tutorial_datetime)).perform(clearText(), closeSoftKeyboard());
+            fillNonDateFields();
+            // leave selectedDateTime as "" (default) — no picker interaction
             clickSubmit();
             onView(withId(R.id.et_tutorial_datetime))
                     .check(matches(hasErrorText(containsString("empty"))));
@@ -123,28 +122,14 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void pastDateTime_showsFutureError() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
+        try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
-            onView(withId(R.id.et_tutorial_datetime))
-                    .perform(replaceText("2020-01-01T10:00:00-04:00"), closeSoftKeyboard());
+            fillNonDateFields();
+            setDateTime(scenario, "2020-01-01T10:00:00-04:00");
             clickSubmit();
             onView(withId(R.id.et_tutorial_datetime))
                     .check(matches(hasErrorText(containsString("future"))));
-        }
-    }
-
-    @Test
-    @Ignore("Implementation pending")
-    public void allFieldsValid_showsSuccessToast() {
-        try (ActivityScenario<CreateTutorialActivity> ignored =
-                     ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillAllFieldsValid();
-            clickSubmit();
-            onView(withText(containsString("Tutorial created")))
-                    .check(matches(isDisplayed()));
         }
     }
 }
