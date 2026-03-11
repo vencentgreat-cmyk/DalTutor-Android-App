@@ -13,6 +13,11 @@ public class Session {
         this.location = location;
     }
 
+    @Override
+    public String toString() {
+        return name + "\n" + date + "\n" + time + "\n" + location;
+    }
+
     public String getName() {
         return name;
     }
