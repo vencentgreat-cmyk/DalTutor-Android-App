@@ -35,12 +35,12 @@ public class Sessiondetailsuitest {
     public void testNavigateFromListToDetailsScreen() {
         // Step 1: Tap a tutorial card in the session list
         // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_session_list_item))
+        Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Step 2: Verify the detail screen root layout is displayed
         // TODO (UI Developer): Replace PLACEHOLDER_detail_root_layout with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_detail_root_layout))
+        Espresso.onView(ViewMatchers.withId(R.id.activity_tutorial_detail_root))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 
@@ -53,31 +53,31 @@ public class Sessiondetailsuitest {
     public void testDetailsScreenDisplaysAllRequiredFields() {
         // Navigate to detail screen first
         // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_session_list_item))
+        Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Verify tutorial title is displayed
         // Expected value from Firebase: "Intro to Linked Lists"
         // TODO (UI Developer): Replace PLACEHOLDER_text_title with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_text_title))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_text_title))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Intro to Linked Lists")));
 
         // Verify tutor name is displayed
         // TODO (UI Developer): Replace PLACEHOLDER_text_tutor_name with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_text_tutor_name))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_text_tutor_name))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // Verify date/time is displayed
         // Expected value from Firebase: "2026-03-15T14:00:00-07:00"
         // TODO (UI Developer): Replace PLACEHOLDER_text_date_time with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_text_date_time))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_text_date_time))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // Verify location name is displayed
         // Expected value from Firebase: "Goldberg"
         // TODO (UI Developer): Replace PLACEHOLDER_text_location with real ID
-        Espresso.onView(ViewMatchers.withId(R.id.PLACEHOLDER_text_location))
+        Espresso.onView(ViewMatchers.withId(R.id.detail_text_location))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Goldberg")));
     }
