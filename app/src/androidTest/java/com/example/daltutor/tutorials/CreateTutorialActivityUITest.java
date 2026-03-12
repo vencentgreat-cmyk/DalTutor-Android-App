@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.example.daltutor.R;
 import com.example.daltutor.ui.CreateTutorialActivity;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -130,6 +131,48 @@ public class CreateTutorialActivityUITest {
             clickSubmit();
             onView(withId(R.id.et_tutorial_datetime))
                     .check(matches(hasErrorText(containsString("future"))));
+        }
+    }
+
+    @Ignore("Implementation pending")
+    @Test
+    public void emptyCapacity_showsCapacityError() {
+        try (ActivityScenario<CreateTutorialActivity> scenario =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
+            onView(withId(R.id.et_tutorial_capacity)).perform(clearText(), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_capacity))
+                    .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Ignore("Implementation pending")
+    @Test
+    public void decimalCapacity_showsWholeNumberError() {
+        try (ActivityScenario<CreateTutorialActivity> scenario =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
+            onView(withId(R.id.et_tutorial_capacity)).perform(replaceText("3.5"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_capacity))
+                    .check(matches(hasErrorText(containsString("whole"))));
+        }
+    }
+
+    @Ignore("Implementation pending")
+    @Test
+    public void validWholeNumberCapacity_doesNotShowError() {
+        try (ActivityScenario<CreateTutorialActivity> scenario =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
+            onView(withId(R.id.et_tutorial_capacity)).perform(replaceText("10"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_capacity))
+                    .check(matches(hasErrorText(containsString(""))));
         }
     }
 }

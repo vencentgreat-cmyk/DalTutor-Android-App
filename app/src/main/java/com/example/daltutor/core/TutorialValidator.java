@@ -118,6 +118,17 @@ public class TutorialValidator {
     }
 
     /**
+     * Validates that capacity is a numerical value
+     *
+     * @param capacity the capacity as a Number
+     * @return a passing result, or a failure is the capacity was null or not a whole number
+     */
+    public ValidationResult validateCapacity(Number capacity) {
+        // TODO
+        return null;
+    }
+
+    /**
      * Holds the result of a validation check.
      */
     public static final class ValidationResult {
