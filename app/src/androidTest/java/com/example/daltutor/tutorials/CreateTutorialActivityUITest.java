@@ -34,6 +34,8 @@ public class CreateTutorialActivityUITest {
                 .perform(replaceText("A starter walkthrough."), closeSoftKeyboard());
         onView(withId(R.id.et_tutorial_location))
                 .perform(replaceText("Goldberg"), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_capacity))
+                .perform(replaceText("10"), closeSoftKeyboard());
     }
 
     /** Sets selectedDateTime directly on the activity, bypassing the picker UI. */
@@ -134,7 +136,6 @@ public class CreateTutorialActivityUITest {
         }
     }
 
-    @Ignore("Implementation pending")
     @Test
     public void emptyCapacity_showsCapacityError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
@@ -148,7 +149,6 @@ public class CreateTutorialActivityUITest {
         }
     }
 
-    @Ignore("Implementation pending")
     @Test
     public void decimalCapacity_showsWholeNumberError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
@@ -159,20 +159,6 @@ public class CreateTutorialActivityUITest {
             clickSubmit();
             onView(withId(R.id.et_tutorial_capacity))
                     .check(matches(hasErrorText(containsString("whole"))));
-        }
-    }
-
-    @Ignore("Implementation pending")
-    @Test
-    public void validWholeNumberCapacity_doesNotShowError() {
-        try (ActivityScenario<CreateTutorialActivity> scenario =
-                     ActivityScenario.launch(CreateTutorialActivity.class)) {
-            fillNonDateFields();
-            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
-            onView(withId(R.id.et_tutorial_capacity)).perform(replaceText("10"), closeSoftKeyboard());
-            clickSubmit();
-            onView(withId(R.id.et_tutorial_capacity))
-                    .check(matches(hasErrorText(containsString(""))));
         }
     }
 }

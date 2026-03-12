@@ -29,10 +29,20 @@ import java.util.Calendar;
  */
 public class CreateTutorialActivity extends AppCompatActivity {
 
-    private TextInputLayout    tilTitle, tilSubject, tilNumber,
-            tilDescription, tilLocation, tilDatetime;
-    private TextInputEditText  etTitle, etSubject, etNumber,
-            etDescription, etLocation, etDatetime;
+    private TextInputLayout tilTitle;
+    private TextInputLayout tilSubject;
+    private TextInputLayout tilNumber;
+    private TextInputLayout tilDescription;
+    private TextInputLayout tilLocation;
+    private TextInputLayout tilDatetime;
+    private TextInputEditText  etTitle;
+    private TextInputEditText etSubject;
+    private TextInputEditText etNumber;
+    private TextInputEditText etDescription;
+    private TextInputEditText etLocation;
+    private TextInputEditText etDatetime;
+    private TextInputLayout   tilCapacity;
+    private TextInputEditText etCapacity;
     private MaterialButton     btnCreate;
 
     private TutorialValidator          validator;
@@ -80,6 +90,9 @@ public class CreateTutorialActivity extends AppCompatActivity {
         etDescription  = findViewById(R.id.et_tutorial_description);
         etLocation     = findViewById(R.id.et_tutorial_location);
         etDatetime     = findViewById(R.id.et_tutorial_datetime);
+
+        tilCapacity = findViewById(R.id.til_tutorial_capacity);
+        etCapacity  = findViewById(R.id.et_tutorial_capacity);
 
         btnCreate      = findViewById(R.id.btn_create_tutorial);
     }
@@ -160,6 +173,26 @@ public class CreateTutorialActivity extends AppCompatActivity {
         ValidationResult r5 = validator.validateDateTime(selectedDateTime);
         if (!r5.isValid()) { tilDatetime.setError(r5.getErrorMessage()); etDatetime.setError(r5.getErrorMessage()); hasError = true; }
 
+        String capacityStr = text(etCapacity);
+        Number capacity = null;
+        if (capacityStr.isEmpty()) {
+            tilCapacity.setError("Capacity must not be empty");
+            etCapacity.setError("Capacity must not be empty");
+            hasError = true;
+        } else {
+            try {
+                capacity = Double.parseDouble(capacityStr);
+            } catch (NumberFormatException e) {
+                capacity = null;
+            }
+            ValidationResult r6 = validator.validateCapacity(capacity);
+            if (!r6.isValid()) {
+                tilCapacity.setError(r6.getErrorMessage());
+                etCapacity.setError(r6.getErrorMessage());
+                hasError = true;
+            }
+        }
+
         if (hasError) return;
 
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
@@ -167,7 +200,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
 
         Tutorial tutorial = new Tutorial(
                 null, subject, number, title, description, selectedDateTime,
-                uid, location, 0.0, 0.0, null);
+                uid, location, 0.0, 0.0, null, (int)capacity);
 
         repository.saveTutorial(tutorial, (error, ref) -> {
             if (error == null) {
@@ -200,6 +233,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         tilDescription.setError(null); etDescription.setError(null);
         tilLocation.setError(null);    etLocation.setError(null);
         tilDatetime.setError(null);    etDatetime.setError(null);
+        tilCapacity.setError(null);    etCapacity.setError(null);
     }
 
     /**

@@ -48,4 +48,5 @@
     <string name="create_tutorial_session">Create Tutorial Session</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="capacity">Capacity</string>
 </resources>
