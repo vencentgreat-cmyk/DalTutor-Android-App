@@ -107,7 +107,8 @@ public class FirebaseTutorialRepositoryTest {
                 "Goldberg",                         // locationName
                 44.6374,                            // latitude
                 -63.5872,                           // longitude
-                null                                // registeredUsers
+                null,                               // registeredUsers
+                20                                  // max capacity
         );
     }
 }

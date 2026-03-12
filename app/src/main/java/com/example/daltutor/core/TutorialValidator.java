@@ -124,8 +124,17 @@ public class TutorialValidator {
      * @return a passing result, or a failure is the capacity was null or not a whole number
      */
     public ValidationResult validateCapacity(Number capacity) {
-        // TODO
-        return null;
+        if (capacity == null) {
+            return ValidationResult.failure("Capacity must not be null");
+        }
+
+        double value = capacity.doubleValue();
+
+        if (value != Math.floor(value) || Double.isInfinite(value)) {
+            return ValidationResult.failure("Capacity must be a whole number");
+        }
+
+        return ValidationResult.success();
     }
 
     /**
