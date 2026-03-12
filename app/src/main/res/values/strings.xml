@@ -37,6 +37,7 @@
     <string name="select_role_s">Select Role(s):</string>
     <string name="SELECT_DASHBOARD">Select your dashboard</string>
     <string name="logout">Logout</string>
+    <string name="title_activity_maps">MapsActivity</string>
     <string name="create_tutorial">Create Tutorial</string>
     <string name="location_building_room">Location (building / room)</string>
     <string name="date_amp_time"><![CDATA[Date & Time]]></string>
@@ -45,4 +46,6 @@
     <string name="subject_e_g_csci">Subject (e.g. CSCI)</string>
     <string name="tutorial_title">Tutorial Title</string>
     <string name="create_tutorial_session">Create Tutorial Session</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
