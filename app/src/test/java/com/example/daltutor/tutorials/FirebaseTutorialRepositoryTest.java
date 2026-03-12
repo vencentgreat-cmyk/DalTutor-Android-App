@@ -17,6 +17,7 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -30,6 +31,10 @@ public class FirebaseTutorialRepositoryTest {
     @Mock private DatabaseReference mockTutorialsRef;
     @Mock private DatabaseReference mockPushRef;
 
+    @Mock private DatabaseReference mockSpecificTutorialRef;
+    @Mock private DatabaseReference mockRegisteredUsersRef;
+    @Mock private DatabaseReference mockSpecificUserRef;
+
     private FirebaseTutorialRepository repository;
 
     @Before
@@ -42,6 +47,10 @@ public class FirebaseTutorialRepositoryTest {
         when(mockPushRef.getKey())               .thenReturn("generated-push-key-123");
         when(mockPushRef.setValue(any()))        .thenReturn(null);
         doNothing().when(mockPushRef).setValue(any(), any());
+
+        when(mockTutorialsRef.child(anyString())).thenReturn(mockSpecificTutorialRef);
+        when(mockSpecificTutorialRef.child("registeredUsers")).thenReturn(mockRegisteredUsersRef);
+        when(mockRegisteredUsersRef.child(anyString())).thenReturn(mockSpecificUserRef);
 
         repository = new FirebaseTutorialRepository(mockDatabase);
     }
@@ -93,6 +102,28 @@ public class FirebaseTutorialRepositoryTest {
 
         // two-arg setValue(Object, CompletionListener) must be used when a listener is provided
         verify(mockPushRef).setValue(any(), any(DatabaseReference.CompletionListener.class));
+    }
+
+    @Test
+    public void registerUserForTutorial_updatesCorrectFirebasePath() {
+        String tutorialId = "TUT_999";
+        String studentId = "STUDENT_123";
+
+        repository.registerUserForTutorial(tutorialId, studentId);
+
+        verify(mockTutorialsRef).child(tutorialId);
+        verify(mockSpecificTutorialRef).child("registeredUsers");
+        verify(mockRegisteredUsersRef).child(studentId);
+        verify(mockSpecificUserRef).setValue(true);
+    }
+
+    @Test
+    public void getTutorial_targetsCorrectNode() {
+        String tutorialId = "TUT_FETCH_1";
+
+        repository.getTutorial(tutorialId);
+
+        verify(mockTutorialsRef).child(tutorialId);
     }
 
     private Tutorial buildValidTutorial() {

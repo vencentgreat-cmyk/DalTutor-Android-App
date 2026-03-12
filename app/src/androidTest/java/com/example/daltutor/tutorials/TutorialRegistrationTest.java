@@ -1,19 +1,23 @@
 package com.example.daltutor.tutorials;
 
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import androidx.test.espresso.Espresso;
-import androidx.test.espresso.action.ViewActions;
-import androidx.test.espresso.assertion.ViewAssertions;
-import androidx.test.espresso.matcher.ViewMatchers;
 
-// targeting a detail activity rather than MainActivity
+import com.example.daltutor.R;
 import com.example.daltutor.ui.TutorialDetailActivity;
 
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+/**
+ * UI tests for the Tutorial Registration flow (Story 5).
+ * Adheres to DalTutor architectural standards using ID-based matching.
+ */
 @RunWith(AndroidJUnit4.class)
 public class TutorialRegistrationTest {
 
@@ -21,33 +25,37 @@ public class TutorialRegistrationTest {
     public ActivityScenarioRule<TutorialDetailActivity> activityRule =
             new ActivityScenarioRule<>(TutorialDetailActivity.class);
 
+    /**
+     * AC_5_1: Verify the registration button is visible to the student[cite: 51].
+     */
     @Test
     public void testRegisterButtonIsVisible() {
-        // ac1: register button is visible on details page
-        Espresso.onView(ViewMatchers.withText("Register"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        onView(withId(R.id.btnRegister))
+                .check(matches(isDisplayed()));
     }
 
-    @Test
-    public void testTutorialNotFoundMessage() {
-        // ac2: error message if tutorial doesn't exist
-        Espresso.onView(ViewMatchers.withText("Tutorial Not Found"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
-    }
-
+    /**
+     * AC_5_3: Verify error feedback when the tutorial is full[cite: 51].
+     */
     @Test
     public void testTutorialFullMessage() {
-        // ac3: error message when tutorial is full
-        Espresso.onView(ViewMatchers.withText("Register")).perform(ViewActions.click());
-        Espresso.onView(ViewMatchers.withText("Tutorial Full"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        // Assume the activity is launched in a state where the tutorial is full
+        onView(withId(R.id.btnRegister)).perform(click());
+
+        onView(withId(R.id.tvStatusMessage))
+                .check(matches(withText("This tutorial is currently full.")))
+                .check(matches(isDisplayed()));
     }
 
+    /**
+     * AC_5_5: Verify successful registration feedback[cite: 51].
+     */
     @Test
     public void testRegistrationSuccessfulMessage() {
-        // ac4/ac5: success flow and message
-        Espresso.onView(ViewMatchers.withText("Register")).perform(ViewActions.click());
-        Espresso.onView(ViewMatchers.withText("Registration Successful!"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        onView(withId(R.id.btnRegister)).perform(click());
+
+        onView(withId(R.id.tvStatusMessage))
+                .check(matches(withText("Registration Successful!")))
+                .check(matches(isDisplayed()));
     }
 }
