@@ -2,6 +2,7 @@ package com.example.daltutor.ui;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -149,6 +150,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         String number      = text(etNumber);
         String description = text(etDescription);
         String location    = text(etLocation);
+        String capacityStr = text(etCapacity);
 
         boolean hasError = false;
 
@@ -173,22 +175,21 @@ public class CreateTutorialActivity extends AppCompatActivity {
         ValidationResult r5 = validator.validateDateTime(selectedDateTime);
         if (!r5.isValid()) { tilDatetime.setError(r5.getErrorMessage()); etDatetime.setError(r5.getErrorMessage()); hasError = true; }
 
-        String capacityStr = text(etCapacity);
-        Number capacity = null;
+        int capacityValue = 0;
         if (capacityStr.isEmpty()) {
             tilCapacity.setError("Capacity must not be empty");
-            etCapacity.setError("Capacity must not be empty");
             hasError = true;
         } else {
             try {
-                capacity = Double.parseDouble(capacityStr);
+                capacityValue = Integer.parseInt(capacityStr);
+
+                ValidationResult r6 = validator.validateCapacity(capacityValue);
+                if (!r6.isValid()) {
+                    tilCapacity.setError(r6.getErrorMessage());
+                    hasError = true;
+                }
             } catch (NumberFormatException e) {
-                capacity = null;
-            }
-            ValidationResult r6 = validator.validateCapacity(capacity);
-            if (!r6.isValid()) {
-                tilCapacity.setError(r6.getErrorMessage());
-                etCapacity.setError(r6.getErrorMessage());
+                tilCapacity.setError("Please enter a valid number");
                 hasError = true;
             }
         }
@@ -200,11 +201,17 @@ public class CreateTutorialActivity extends AppCompatActivity {
 
         Tutorial tutorial = new Tutorial(
                 null, subject, number, title, description, selectedDateTime,
-                uid, location, 0.0, 0.0, null, (int)capacity);
+                uid, location, 0.0, 0.0, null, capacityValue);
 
         repository.saveTutorial(tutorial, (error, ref) -> {
             if (error == null) {
                 Toast.makeText(this, "Tutorial created successfully!", Toast.LENGTH_SHORT).show();
+
+//              // Move user back to Tutor Dashboard
+                Intent intent = new Intent(CreateTutorialActivity.this, TutorDashboardActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+
+                startActivity(intent);
                 finish();
             } else {
                 Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
