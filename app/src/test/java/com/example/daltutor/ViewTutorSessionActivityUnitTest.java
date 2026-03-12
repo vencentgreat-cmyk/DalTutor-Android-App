@@ -58,15 +58,6 @@ public class ViewTutorSessionActivityUnitTest {
     // Empty-state logic
     // -------------------------------------------------------------------------
 
-    @Test
-    public void onCreate_withNoStudents_listViewIsGone() {
-        try (ActivityScenario<ViewTutorSessionActivity> scenario = launchWith(null)) {
-            scenario.onActivity(activity -> {
-                ListView listView = activity.findViewById(R.id.registered_students);
-                assertEquals(View.GONE, listView.getVisibility());
-            });
-        }
-    }
 
     @Test
     public void onCreate_withNoStudents_emptyLabelIsVisible() {

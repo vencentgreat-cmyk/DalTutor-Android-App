@@ -37,7 +37,7 @@ public class SessionListActivity extends AppCompatActivity {
         listView = findViewById(R.id.session_list);
 
 
-        // fake data for test
+        // Fake data for test
         ArrayList<Session> sessions = new ArrayList<>();
         sessions.add(new Session("Calculus", "2026-3-20", "2:30 pm", "McCain Room 101"));
         sessions.add(new Session("French", "2026-3-22", "10:00 am", "McCain Room 103"));
@@ -52,6 +52,7 @@ public class SessionListActivity extends AppCompatActivity {
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Session selected = sessions.get(position);
+            // Display tutor session information
             Intent intent = new Intent(this, ViewTutorSessionActivity.class);
             intent.putExtra("SESSION_NAME", selected.getName());
             startActivity(intent);

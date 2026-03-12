@@ -3,6 +3,12 @@ package com.example.daltutor.data;
 import java.io.Serializable;
 
 public class Student implements Serializable {
+
+    /**
+     * Class provides Student information
+     * Used to provide student information to the tutor
+     */
+
     private String name;
     private String email;
     private String Id;

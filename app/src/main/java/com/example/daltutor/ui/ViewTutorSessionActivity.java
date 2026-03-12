@@ -42,9 +42,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         Student s1 = new Student("Bob", "Bob@dal.ca", "B00123456");
         Student s2 = new Student("Alice", "Alice@dal.ca", "B00987654");
         Student s3 = new Student("Carol", "Carol@dal.ca", "B01900001");
-        students.add(s1);
-        students.add(s2);
-        students.add(s3);
+
 
         Intent intent = getIntent();
         if (intent != null && intent.hasExtra("student_list")) {
@@ -53,6 +51,10 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             if (extras != null) {
                 students = extras;
             }
+        } else {
+            students.add(s1);
+            students.add(s2);
+            students.add(s3);
         }
 
         final ArrayList<Student> finalStudents = students;
@@ -81,6 +83,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     }
 
     public static void getStudentInfo(Student student){
+        if(student == null){ return; }
         System.out.println(
                 "Name: " + student.getName() + ", Email: " + student.getEmail() +
                         ", Id: " + student.getId()

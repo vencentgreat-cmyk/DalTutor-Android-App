@@ -1,6 +1,12 @@
 package com.example.daltutor.data;
 
 public class Session {
+
+    /**
+     * Class provides session information
+     * Used to provide a date, time and location for the tutor and student
+     */
+
     private final String name;
     private final String date;
     private final String time;

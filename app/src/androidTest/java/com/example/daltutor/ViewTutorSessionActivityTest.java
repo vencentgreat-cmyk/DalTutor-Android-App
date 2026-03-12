@@ -40,6 +40,8 @@ import java.util.ArrayList;
 @LargeTest
 public class ViewTutorSessionActivityTest {
 
+    //UI Tests for displaying tutor list
+
     @Rule
     public ActivityScenarioRule<ViewTutorSessionActivity> activityRule =
             new ActivityScenarioRule<>(ViewTutorSessionActivity.class);

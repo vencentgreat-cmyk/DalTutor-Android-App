@@ -52,7 +52,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
-
+            // Logout user
             Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -60,7 +60,9 @@ public class TutorDashboardActivity extends AppCompatActivity {
         });
 
         Button viewSessionsBtn = findViewById(R.id.btnViewSession);
+
         viewSessionsBtn.setOnClickListener(v -> {
+            // Display the list of sessions owned by the tutor
             Intent intent = new Intent(TutorDashboardActivity.this, SessionListActivity.class);
             startActivity(intent);
         });
