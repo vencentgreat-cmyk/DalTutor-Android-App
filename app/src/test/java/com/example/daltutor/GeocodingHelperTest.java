@@ -8,6 +8,8 @@ import android.content.Context;
 import android.location.Address;
 import android.location.Geocoder;
 
+import com.google.android.gms.maps.model.LatLng;
+
 import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -18,6 +20,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import java.io.IOException;
 import java.util.Collections;
+
 import com.example.daltutor.core.GeocodingHelper;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -26,18 +29,6 @@ public class GeocodingHelperTest {
     @Mock private Context mockContext;
 
     private static final double DELTA = 0.0001;
-
-    // LatLng
-
-    @Test
-    @Ignore("Implementation pending")
-    public void latLng_storesValues() {
-        GeocodingHelper.LatLng ll = new GeocodingHelper.LatLng(44.6, -63.5);
-        assertEquals(44.6,  ll.latitude,  DELTA);
-        assertEquals(-63.5, ll.longitude, DELTA);
-    }
-
-    // geocode() input guards
 
     @Test
     @Ignore("Implementation pending")
@@ -60,12 +51,10 @@ public class GeocodingHelperTest {
         }
     }
 
-    // geocode() results
-
     @Test
-    @Ignore("Implementation pending")
     @SuppressWarnings("deprecation")
-    public void geocode_validLocation_returnsCoordinates() throws IOException {
+    @Ignore("Implementation pending")
+    public void geocode_validLocation_returnsCoordinates() {
         Address addr = mock(Address.class);
         when(addr.getLatitude()).thenReturn(44.6);
         when(addr.getLongitude()).thenReturn(-63.5);
@@ -77,7 +66,7 @@ public class GeocodingHelperTest {
 
             gs.when(Geocoder::isPresent).thenReturn(true);
 
-            GeocodingHelper.LatLng result = GeocodingHelper.geocode(mockContext, "Halifax");
+            LatLng result = GeocodingHelper.geocode(mockContext, "Halifax");
             assertNotNull(result);
             assertEquals(44.6,  result.latitude,  DELTA);
             assertEquals(-63.5, result.longitude, DELTA);
@@ -85,8 +74,8 @@ public class GeocodingHelperTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     @SuppressWarnings("deprecation")
+    @Ignore("Implementation pending")
     public void geocode_noResults_returnsNull() throws IOException {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
@@ -99,9 +88,9 @@ public class GeocodingHelperTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     @SuppressWarnings("deprecation")
-    public void geocode_ioException_returnsNull() throws IOException {
+    @Ignore("Implementation pending")
+    public void geocode_ioException_returnsNull() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
                      (m, ctx) -> when(m.getFromLocationName(anyString(), anyInt()))
@@ -112,12 +101,10 @@ public class GeocodingHelperTest {
         }
     }
 
-    // geocodeInto()
-
     @Test
-    @Ignore("Implementation pending")
     @SuppressWarnings("deprecation")
-    public void geocodeInto_success_writesArrayAndReturnsTrue() throws IOException {
+    @Ignore("Implementation pending")
+    public void geocodeInto_success_writesArrayAndReturnsTrue() {
         Address addr = mock(Address.class);
         when(addr.getLatitude()).thenReturn(44.6);
         when(addr.getLongitude()).thenReturn(-63.5);
@@ -137,9 +124,9 @@ public class GeocodingHelperTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     @SuppressWarnings("deprecation")
-    public void geocodeInto_failure_returnsFalseAndLeavesArrayUnchanged() throws IOException {
+    @Ignore("Implementation pending")
+    public void geocodeInto_failure_returnsFalseAndLeavesArrayUnchanged() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
                      (m, ctx) -> when(m.getFromLocationName(anyString(), anyInt()))
