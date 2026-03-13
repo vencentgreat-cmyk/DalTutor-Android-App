@@ -8,10 +8,10 @@ import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 
 // TODO (UI Developer): Replace this import with the actual Tutorial Detail Activity class
- import com.example.daltutor.ui.TutorialDetailActivity;
 
 // TODO (UI Developer): Replace this import with the actual Student Dashboard Activity
 import com.example.daltutor.ui.StudentDashboardActivity;
+import com.example.daltutor.ui.TutorialDetailActivity;
 
 import org.junit.Rule;
 import org.junit.Test;

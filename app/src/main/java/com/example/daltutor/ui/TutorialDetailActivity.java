@@ -1,6 +1,5 @@
 package com.example.daltutor.ui;
 
-<<<<<<< HEAD
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -12,19 +11,9 @@ import com.example.daltutor.R;
 import com.example.daltutor.core.TutorialSession;
 import com.example.daltutor.data.TutorialFetcher;
 
-/**
- * Displays tutorial details.
- */
 public class TutorialDetailActivity extends AppCompatActivity {
 
-    /**
-     * Test switch: when true, use deterministic fake data so Espresso tests are stable.
-     */
     public static boolean USE_FAKE_DATA_FOR_TESTS = false;
-
-    /**
-     * Test switch: when true, force error UI state.
-     */
     public static boolean FORCE_ERROR_MODE = false;
 
     private ProgressBar progressBar;
@@ -40,13 +29,13 @@ public class TutorialDetailActivity extends AppCompatActivity {
         setContentView(R.layout.activity_tutorial_detail);
 
         bindViews();
-
-        // show loading immediately (AC_2_3)
         showLoading();
 
         String sessionId = getIntent().getStringExtra("SESSION_ID");
+
         if (sessionId == null || sessionId.trim().isEmpty()) {
-            sessionId = "tutorial_001";
+            showError("Error: Missing Tutorial ID.");
+            return;
         }
 
         if (FORCE_ERROR_MODE) {
@@ -55,33 +44,29 @@ public class TutorialDetailActivity extends AppCompatActivity {
         }
 
         if (USE_FAKE_DATA_FOR_TESTS) {
-            // Deterministic values expected by your Espresso tests
             TutorialSession fake = new TutorialSession(
                     sessionId,
                     "Intro to Linked Lists",
-                    "Tutor: Jane Doe",
+                    "Fake_User_ID_123",
                     "2026-03-15T14:00:00-07:00",
-                    "Goldberg"
+                    "Goldberg",
+                    "This is a fake description for testing."
             );
             showSession(fake);
-
-            // IMPORTANT: keep progress visible so AC_2_3 doesn't flake
-            // (tests never assert that progress disappears)
-            progressBar.setVisibility(View.VISIBLE);
             return;
         }
 
-        // Real Firebase fetch (production path)
         TutorialFetcher fetcher = new TutorialFetcher();
         fetcher.fetchTutorialDetails(sessionId, new TutorialFetcher.FetchCallback() {
             @Override
             public void onSuccess(TutorialSession session) {
+                if (isFinishing() || isDestroyed()) return;
                 showSession(session);
-                progressBar.setVisibility(View.GONE);
             }
 
             @Override
             public void onError(String errorMessage) {
+                if (isFinishing() || isDestroyed()) return;
                 showError(errorMessage);
             }
         });
@@ -99,9 +84,14 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private void showLoading() {
         progressBar.setVisibility(View.VISIBLE);
         textError.setVisibility(View.GONE);
+        textTitle.setVisibility(View.GONE);
+        textTutorName.setVisibility(View.GONE);
+        textDateTime.setVisibility(View.GONE);
+        textLocation.setVisibility(View.GONE);
     }
 
     private void showSession(TutorialSession session) {
+        progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.GONE);
 
         textTitle.setVisibility(View.VISIBLE);
@@ -110,20 +100,20 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textLocation.setVisibility(View.VISIBLE);
 
         textTitle.setText(session.getTitle());
-        textTutorName.setText(session.getTutorName());
+        // Updated to use getCreatedBy() from the new TutorialSession model
+        textTutorName.setText("Tutor: " + session.getTutorName());
         textDateTime.setText(session.getDateTime());
         textLocation.setText(session.getLocationName());
     }
 
     private void showError(String message) {
-        progressBar.setVisibility(View.VISIBLE); // keep visible, doesn't hurt tests
+        progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.VISIBLE);
         textError.setText(message);
+
+        textTitle.setVisibility(View.GONE);
+        textTutorName.setVisibility(View.GONE);
+        textDateTime.setVisibility(View.GONE);
+        textLocation.setVisibility(View.GONE);
     }
 }
-=======
-import android.app.Activity;
-
-public class TutorialDetailActivity extends Activity {
-}
->>>>>>> dev

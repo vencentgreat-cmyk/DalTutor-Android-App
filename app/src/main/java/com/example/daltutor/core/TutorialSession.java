@@ -1,44 +1,36 @@
 package com.example.daltutor.core;
 
-/**
- * Business object representing a tutorial session.
- */
+import com.google.firebase.database.IgnoreExtraProperties;
+
+@IgnoreExtraProperties
 public class TutorialSession {
     private String id;
     private String title;
-    private String tutorName;
+    private String createdBy;
     private String dateTime;
     private String locationName;
+    private String description;
+    private String tutorName;
 
-    /** Required empty constructor for Firebase. */
     public TutorialSession() {
-        // empty
     }
 
-    /**
-     * Constructs a TutorialSession.
-     *
-     * @param id session id
-     * @param title tutorial title
-     * @param tutorName tutor name
-     * @param dateTime date/time string
-     * @param locationName location name
-     */
-    public TutorialSession(String id, String title, String tutorName, String dateTime, String locationName) {
+    public TutorialSession(String id, String title, String createdBy, String dateTime, String locationName, String description) {
         this.id = id;
         this.title = title;
-        this.tutorName = tutorName;
+        this.createdBy = createdBy;
         this.dateTime = dateTime;
         this.locationName = locationName;
+        this.description = description;
     }
 
     public String getId() { return id; }
-
     public String getTitle() { return title; }
+    public String getCreatedBy() { return createdBy; }
+    public String getDateTime() { return dateTime; }
+    public String getLocationName() { return locationName; }
+    public String getDescription() { return description; }
 
     public String getTutorName() { return tutorName; }
-
-    public String getDateTime() { return dateTime; }
-
-    public String getLocationName() { return locationName; }
+    public void setTutorName(String tutorName) { this.tutorName = tutorName; }
 }

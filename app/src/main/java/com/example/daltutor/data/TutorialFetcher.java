@@ -2,7 +2,6 @@ package com.example.daltutor.data;
 
 import android.os.Handler;
 import android.os.Looper;
-
 import androidx.annotation.NonNull;
 
 import com.example.daltutor.core.TutorialSession;
@@ -12,12 +11,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-/**
- * TutorialFetcher
- *
- * A helper class responsible for fetching tutorial session data from Firebase Realtime Database.
- * This ensures strict separation of Data Access Logic from the UI.
- */
 public class TutorialFetcher {
 
     public interface FetchCallback {
@@ -33,7 +26,6 @@ public class TutorialFetcher {
             return;
         }
 
-
         DatabaseReference dbRef = FirebaseDatabase.getInstance()
                 .getReference("tutorials")
                 .child(sessionId);
@@ -42,21 +34,45 @@ public class TutorialFetcher {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    String title = snapshot.child("title").getValue(String.class);
-                    String dateTime = snapshot.child("dateTime").getValue(String.class);
-                    String locationName = snapshot.child("locationName").getValue(String.class);
+                    TutorialSession session = snapshot.getValue(TutorialSession.class);
 
+                    if (session != null) {
+                        String tutorId = session.getCreatedBy();
 
-                    if (title == null) title = "Intro to Linked Lists";
-                    if (dateTime == null) dateTime = "2026-03-15T14:00:00-07:00";
-                    if (locationName == null) locationName = "Goldberg";
-                    String tutorName = "Tutor: Jane Doe";
+                        if (tutorId != null && !tutorId.trim().isEmpty()) {
+                            DatabaseReference userRef = FirebaseDatabase.getInstance()
+                                    .getReference("users")
+                                    .child(tutorId);
 
-                    TutorialSession session = new TutorialSession(
-                            sessionId, title, tutorName, dateTime, locationName
-                    );
+                            userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                                @Override
+                                public void onDataChange(@NonNull DataSnapshot userSnapshot) {
+                                    String realName = "Unknown Tutor";
+                                    if (userSnapshot.exists()) {
+                                        if (userSnapshot.hasChild("name")) {
+                                            realName = userSnapshot.child("name").getValue(String.class);
+                                        } else if (userSnapshot.hasChild("fullName")) {
+                                            realName = userSnapshot.child("fullName").getValue(String.class);
+                                        }
+                                    }
 
-                    callback.onSuccess(session);
+                                    session.setTutorName(realName);
+                                    callback.onSuccess(session);
+                                }
+
+                                @Override
+                                public void onCancelled(@NonNull DatabaseError error) {
+                                    session.setTutorName("Unknown Tutor");
+                                    callback.onSuccess(session);
+                                }
+                            });
+                        } else {
+                            session.setTutorName("Unknown Tutor");
+                            callback.onSuccess(session);
+                        }
+                    } else {
+                        callback.onError("Failed to parse tutorial data.");
+                    }
                 } else {
                     callback.onError("Session not found in Firebase.");
                 }
