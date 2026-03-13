@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <resources>
     <item name="PLACEHOLDER_session_list_item" type="id"/>
     <item name="PLACEHOLDER_detail_root_layout" type="id"/>
@@ -8,4 +9,29 @@
     <item name="PLACEHOLDER_progress_bar" type="id"/>
     <item name="PLACEHOLDER_text_error" type="id"/>
     <item name="PLACEHOLDER_student_dashboard_layout" type="id"/>
+=======
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="etSubjectCode" type="id" />
+    <item name="etNumericCode" type="id" />
+    <item name="btnSearch" type="id" />
+    <item name="rvTutorials" type="id" />
+    <item name="etKeyword" type="id" />
+    <item name="btnSortDate" type="id" />
+    <item name="btnSortDistance" type="id"/>
+    <item name="et_tutorial_title" type="id" />
+    <item name="et_class_number" type="id" />
+    <item name="et_class_subject" type="id" />
+    <item name="et_tutorial_description" type="id" />
+    <item name="et_tutorial_location" type="id" />
+    <item name="et_tutorial_datetime" type="id" />
+    <item name="btn_create_tutorial" type="id" />
+    <item name="create_tutorial_button" type="id"/>
+    <item name="til_tutorial_title" type="id" />
+    <item name="til_class_subject" type="id" />
+    <item name="til_class_number" type="id" />
+    <item name="til_tutorial_description" type="id" />
+    <item name="til_tutorial_location" type="id" />
+    <item name="til_tutorial_datetime" type="id" />
+>>>>>>> dev
 </resources>

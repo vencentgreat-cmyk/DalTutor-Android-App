@@ -9,6 +9,11 @@ android {
         version = release(36)
     }
 
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+
     defaultConfig {
         applicationId "com.example.daltutor"
         minSdk 30
@@ -66,6 +71,9 @@ dependencies {
     // Mockito
     testImplementation libs.mockito.core
     testImplementation libs.mockito.inline
+
+    // Google Maps
+    implementation libs.play.services.maps
 
     // Firebase
     implementation platform(libs.firebase.bom)

@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+<<<<<<< HEAD
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -120,3 +121,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textError.setText(message);
     }
 }
+=======
+import android.app.Activity;
+
+public class TutorialDetailActivity extends Activity {
+}
+>>>>>>> dev
