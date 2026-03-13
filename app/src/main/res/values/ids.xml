@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="PLACEHOLDER_session_list_item" type="id"/>
     <item name="PLACEHOLDER_detail_root_layout" type="id"/>
@@ -9,9 +9,7 @@
     <item name="PLACEHOLDER_progress_bar" type="id"/>
     <item name="PLACEHOLDER_text_error" type="id"/>
     <item name="PLACEHOLDER_student_dashboard_layout" type="id"/>
-=======
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
+
     <item name="etSubjectCode" type="id" />
     <item name="etNumericCode" type="id" />
     <item name="btnSearch" type="id" />
@@ -33,5 +31,6 @@
     <item name="til_tutorial_description" type="id" />
     <item name="til_tutorial_location" type="id" />
     <item name="til_tutorial_datetime" type="id" />
->>>>>>> dev
+    <item name="et_tutorial_capacity" type="id" />
+
 </resources>

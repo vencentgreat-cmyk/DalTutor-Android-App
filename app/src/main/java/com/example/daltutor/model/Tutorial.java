@@ -75,6 +75,11 @@ public class Tutorial {
     private List<String> registeredUsers;
 
     /**
+     * A max number for capacity.
+     */
+    private int maxCapacity;
+
+    /**
      * Required no-argument constructor for Firebase deserialisation.
      * Do not use directly in application code - prefer the full constructor.
      */
@@ -95,12 +100,14 @@ public class Tutorial {
      * @param longitude        longitude of the venue in decimal degrees
      * @param registeredUsers  list of Firebase UIDs of registered students;
      *                         may be null if no students have registered
+     * @param maxCapacity      the max number of students who can register for
+     *                         the tutorial
      */
     public Tutorial(String id, String classSubjectCode, String classNumericCode,
                     String title, String description, String dateTime,
                     String createdBy, String locationName,
                     double latitude, double longitude,
-                    List<String> registeredUsers) {
+                    List<String> registeredUsers, int maxCapacity) {
         this.id = id;
         this.classSubjectCode = classSubjectCode;
         this.classNumericCode = classNumericCode;
@@ -112,6 +119,7 @@ public class Tutorial {
         this.latitude = latitude;
         this.longitude = longitude;
         this.registeredUsers = registeredUsers;
+        this.maxCapacity = maxCapacity;
     }
 
 
@@ -193,6 +201,12 @@ public class Tutorial {
      */
     public List<String> getRegisteredUsers() { return registeredUsers; }
 
+    /**
+     * Returns the max capacity
+     *
+     * @return the max capacity
+     */
+    public int getMaxCapacity() { return maxCapacity; }
 
     /**
      * Sets the Firebase push-key for this tutorial. Should be called
@@ -273,4 +287,12 @@ public class Tutorial {
      * @param registeredUsers list of UIDs; may be null
      */
     public void setRegisteredUsers(List<String> registeredUsers) { this.registeredUsers = registeredUsers; }
+
+    /**
+     * Sets the max capacity of students who can register for this tutorial
+     *
+     * @param capacity the max capacity
+     */
+    public void setCapacity(int capacity) { this.maxCapacity = capacity; }
+
 }

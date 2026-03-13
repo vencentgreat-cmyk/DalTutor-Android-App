@@ -1,5 +1,5 @@
 # GitLab CI/CD template for Android projects
-image: eclipse-temurin:21-jdk
+image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
 
 variables:
   ANDROID_COMPILE_SDK: "36"
