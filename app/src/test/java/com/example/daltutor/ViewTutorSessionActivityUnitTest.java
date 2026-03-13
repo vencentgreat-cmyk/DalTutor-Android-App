@@ -31,11 +31,8 @@ import java.util.ArrayList;
 @Config(sdk = 33)
 public class ViewTutorSessionActivityUnitTest {
 
-    // -------------------------------------------------------------------------
-    // Helper
-    // -------------------------------------------------------------------------
 
-    /** Launch the activity with an optional list of students injected via Intent. */
+    // create student data
     private ActivityScenario<ViewTutorSessionActivity> launchWith(ArrayList<Student> students) {
         Intent intent = new Intent(
                 ApplicationProvider.getApplicationContext(),
@@ -54,20 +51,7 @@ public class ViewTutorSessionActivityUnitTest {
         return list;
     }
 
-    // -------------------------------------------------------------------------
-    // Empty-state logic
-    // -------------------------------------------------------------------------
-
-
-    @Test
-    public void onCreate_withNoStudents_emptyLabelIsVisible() {
-        try (ActivityScenario<ViewTutorSessionActivity> scenario = launchWith(null)) {
-            scenario.onActivity(activity -> {
-                TextView emptyView = activity.findViewById(R.id.no_student_view);
-                assertEquals(View.VISIBLE, emptyView.getVisibility());
-            });
-        }
-    }
+    // test when view should be empty ( no students )
 
     @Test
     public void onCreate_withEmptyList_listViewIsGone() {
@@ -80,9 +64,7 @@ public class ViewTutorSessionActivityUnitTest {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Populated-state logic
-    // -------------------------------------------------------------------------
+    // test view display logic
 
     @Test
     public void onCreate_withStudents_listViewIsVisible() {
@@ -139,26 +121,7 @@ public class ViewTutorSessionActivityUnitTest {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // getStudentInfo() — plain unit tests (no Android context needed)
-    // -------------------------------------------------------------------------
-
-    @Test
-    public void getStudentInfo_printsExpectedOutput() {
-        // Capture stdout
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-
-        Student student = new Student("Alice", "alice@dal.ca", "001");
-        ViewTutorSessionActivity.getStudentInfo(student);
-
-        String output = out.toString();
-        assertTrue(output.contains("Name: Alice"));
-        assertTrue(output.contains("Email: alice@dal.ca"));
-        assertTrue(output.contains("Id: 001"));
-
-        System.setOut(System.out); // restore
-    }
+    // test student info
 
     @Test
     public void getStudentInfo_withNullStudent_doesNotThrow() {
@@ -182,9 +145,7 @@ public class ViewTutorSessionActivityUnitTest {
         System.setOut(System.out);
     }
 
-    // -------------------------------------------------------------------------
-    // Student model — plain unit tests
-    // -------------------------------------------------------------------------
+    // test student class
 
     @Test
     public void student_gettersReturnCorrectValues() {

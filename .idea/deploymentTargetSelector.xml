@@ -11,9 +11,6 @@
       <SelectionState runConfigName="whenStudentsExist_noStudentLabelIsHidden()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="whenStudentsExist_firstListItemIsClickable()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="SessionListUiTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
