@@ -31,19 +31,16 @@ public class GeocodingHelperTest {
     private static final double DELTA = 0.0001;
 
     @Test
-    @Ignore("Implementation pending")
     public void geocode_nullName_returnsNull() {
         assertNull(GeocodingHelper.geocode(mockContext, null));
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void geocode_emptyName_returnsNull() {
         assertNull(GeocodingHelper.geocode(mockContext, "  "));
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void geocode_geocoderAbsent_returnsNull() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class)) {
             gs.when(Geocoder::isPresent).thenReturn(false);
@@ -53,7 +50,6 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    @Ignore("Implementation pending")
     public void geocode_validLocation_returnsCoordinates() {
         Address addr = mock(Address.class);
         when(addr.getLatitude()).thenReturn(44.6);
@@ -75,7 +71,6 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    @Ignore("Implementation pending")
     public void geocode_noResults_returnsNull() throws IOException {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
@@ -89,7 +84,6 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    @Ignore("Implementation pending")
     public void geocode_ioException_returnsNull() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
@@ -103,7 +97,6 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    @Ignore("Implementation pending")
     public void geocodeInto_success_writesArrayAndReturnsTrue() {
         Address addr = mock(Address.class);
         when(addr.getLatitude()).thenReturn(44.6);
@@ -125,7 +118,6 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    @Ignore("Implementation pending")
     public void geocodeInto_failure_returnsFalseAndLeavesArrayUnchanged() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
