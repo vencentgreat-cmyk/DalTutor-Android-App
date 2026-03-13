@@ -186,6 +186,12 @@ public class CreateTutorialActivity extends AppCompatActivity {
             double lat = coords != null ? coords.latitude  : 0.0;
             double lng = coords != null ? coords.longitude : 0.0;
 
+            if (coords == null) {
+                runOnUiThread(() -> Toast.makeText(this,
+                        "Could not find \"" + building + "\" on the map. The tutorial will be saved without a map pin.",
+                        Toast.LENGTH_LONG).show());
+            }
+
             Tutorial tutorial = new Tutorial(
                     null, subject, number, title, description, selectedDateTime,
                     uid, locationName, lat, lng, null, finalCapacityValue);
