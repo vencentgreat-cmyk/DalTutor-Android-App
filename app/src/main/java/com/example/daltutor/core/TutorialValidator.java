@@ -85,6 +85,23 @@ public class TutorialValidator {
     }
 
     /**
+     * Validates the building name used for geocoding.
+     * Must be non-empty and at least 3 characters so the geocoder has something meaningful to work with.
+     *
+     * @param building the building name, e.g. "Goldberg Computer Science Building"
+     * @return a passing result, or a failure if the building name is blank or too short
+     */
+    public ValidationResult validateBuilding(String building) {
+        if (building == null || building.trim().isEmpty()) {
+            return ValidationResult.failure("Building must not be empty.");
+        }
+        if (building.trim().length() < 3) {
+            return ValidationResult.failure("Please enter a more specific building name.");
+        }
+        return ValidationResult.success();
+    }
+
+    /**
      * Validates that the date/time is a valid ISO-8601 string and is in the future relative to {@code now}.
      *
      * @param dateTimeIso the date and time as an ISO-8601 string, e.g. "2026-03-15T14:00:00-07:00"
@@ -115,6 +132,26 @@ public class TutorialValidator {
      */
     public ValidationResult validateDateTime(String dateTimeIso) {
         return validateDateTime(dateTimeIso, OffsetDateTime.now());
+    }
+
+    /**
+     * Validates that capacity is a numerical value
+     *
+     * @param capacity the capacity as a Number
+     * @return a passing result, or a failure is the capacity was null or not a whole number
+     */
+    public ValidationResult validateCapacity(Number capacity) {
+        if (capacity == null) {
+            return ValidationResult.failure("Capacity must not be null");
+        }
+
+        double value = capacity.doubleValue();
+
+        if (value != Math.floor(value) || Double.isInfinite(value)) {
+            return ValidationResult.failure("Capacity must be a whole number");
+        }
+
+        return ValidationResult.success();
     }
 
     /**
