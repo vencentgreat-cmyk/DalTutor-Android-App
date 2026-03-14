@@ -37,17 +37,5 @@ public class TutorialSearchActivity extends AppCompatActivity {
         btnSortDate = findViewById(R.id.btnSortDate);
         btnSortDistance = findViewById(R.id.btnSortDistance);
         rvTutorials = findViewById(R.id.rvTutorials);
-
-        btnSearch.setOnClickListener(v -> {
-            String subject = etSubjectCode.getText().toString();
-            String numeric = etNumericCode.getText().toString();
-            String keyword = etKeyword.getText().toString();
-        });
-
-        btnSortDate.setOnClickListener(v -> {
-        });
-
-        btnSortDistance.setOnClickListener(v -> {
-        });
     }
 }

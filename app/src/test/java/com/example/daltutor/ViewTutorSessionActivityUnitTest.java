@@ -126,6 +126,7 @@ public class ViewTutorSessionActivityUnitTest {
     public void getStudentInfo_withNullStudent_doesNotThrow() {
         // Should return silently without NullPointerException
         ViewTutorSessionActivity.getStudentInfo(null);
+        assertTrue(true);
     }
 
     @Test

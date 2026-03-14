@@ -19,7 +19,7 @@ public class TutorialSearchFilter {
     public List<Tutorial> filterByCourseCode(List<Tutorial> tutorials, String query) {
         if (query == null) return new ArrayList<>();
         String subject = query.replaceAll("[^a-zA-Z]", "");
-        String numeric = query.replaceAll("[^0-9]", "");
+        String numeric = query.replaceAll("[\\D]", "");
         return filterByCourseCode(tutorials, subject, numeric);
     }
 

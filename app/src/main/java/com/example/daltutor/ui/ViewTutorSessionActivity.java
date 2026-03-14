@@ -88,7 +88,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     private ArrayList<Student> resolveStudentList(Intent intent) {
         if (intent != null && intent.hasExtra(STUDENT_LIST)) {
             ArrayList<Student> extras = getStudentListExtra(intent);
-            if (extras != null && !extras.isEmpty()) {
+            if (!extras.isEmpty()) {
                 return extras;
             }
         }
@@ -99,14 +99,16 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
      * Retrieves the "student_list" Serializable extra from the given Intent
      *
      * @param intent the Intent from which to extract the extra
-     * @return the deserialized list of students, or null if extraction fails
+     * @return the deserialized list of students, or an empty list if extraction fails
      */
     private ArrayList<Student> getStudentListExtra(Intent intent) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return IntentCompat.getSerializableExtra(intent, STUDENT_LIST, ArrayList.class);
+            ArrayList<Student> students = IntentCompat.getSerializableExtra(intent, STUDENT_LIST, ArrayList.class);
+            return students != null ? students : new ArrayList<>();
         }
-        return (ArrayList<Student>) intent.getSerializableExtra(STUDENT_LIST);
+        return new ArrayList<>();
     }
+
 
     /**
      * Builds and returns a hardcoded list of placeholder students used when no

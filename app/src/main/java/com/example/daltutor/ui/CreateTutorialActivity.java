@@ -25,6 +25,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
@@ -53,9 +54,57 @@ public class CreateTutorialActivity extends AppCompatActivity {
 
     private TutorialValidator          validator;
     private FirebaseTutorialRepository repository;
+    private ExecutorService            executor;
 
     /** Holds the picker-selected date/time as an ISO-8601 string. */
     private String selectedDateTime = "";
+
+    /**
+     * Bundles the validated form values needed to build and save a Tutorial.
+     */
+    private static class TutorialFormData {
+        final String title;
+        final String subject;
+        final String number;
+        final String description;
+        final String building;
+        final String locationName;
+        final String uid;
+        final int    capacity;
+
+        private TutorialFormData(Builder builder) {
+            this.title        = builder.title;
+            this.subject      = builder.subject;
+            this.number       = builder.number;
+            this.description  = builder.description;
+            this.building     = builder.building;
+            this.locationName = builder.locationName;
+            this.uid          = builder.uid;
+            this.capacity     = builder.capacity;
+        }
+
+        static class Builder {
+            private String title;
+            private String subject;
+            private String number;
+            private String description;
+            private String building;
+            private String locationName;
+            private String uid;
+            private int    capacity;
+
+            Builder title(String val)        { title        = val; return this; }
+            Builder subject(String val)      { subject      = val; return this; }
+            Builder number(String val)       { number       = val; return this; }
+            Builder description(String val)  { description  = val; return this; }
+            Builder building(String val)     { building     = val; return this; }
+            Builder locationName(String val) { locationName = val; return this; }
+            Builder uid(String val)          { uid          = val; return this; }
+            Builder capacity(int val)        { capacity     = val; return this; }
+
+            TutorialFormData build() { return new TutorialFormData(this); }
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,12 +114,19 @@ public class CreateTutorialActivity extends AppCompatActivity {
         bindViews();
         validator  = new TutorialValidator();
         repository = new FirebaseTutorialRepository();
+        executor   = Executors.newSingleThreadExecutor();
 
         etDatetime.setFocusable(false);
         etDatetime.setOnClickListener(v -> openDatePicker());
         tilDatetime.setEndIconOnClickListener(v -> openDatePicker());
 
         btnCreate.setOnClickListener(v -> onSubmit());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 
     private void bindViews() {
@@ -107,18 +163,30 @@ public class CreateTutorialActivity extends AppCompatActivity {
 
     private void openTimePicker(int year, int month, int day) {
         Calendar now = Calendar.getInstance();
-        new TimePickerDialog(this, (view, hour, minute) -> {
-            ZoneOffset offset = OffsetDateTime.now().getOffset();
-            OffsetDateTime picked = OffsetDateTime.of(
-                    year, month + 1, day, hour, minute, 0, 0, offset);
+        new TimePickerDialog(this, (view, hour, minute) ->
+                onTimePicked(year, month, day, hour, minute),
+                now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show();
+    }
 
-            selectedDateTime = picked.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+    /**
+     * Stores the picked date/time as an ISO-8601 string and updates the display field.
+     *
+     * @param year   the selected year
+     * @param month  the selected month (0-based, as provided by the picker)
+     * @param day    the selected day of the month
+     * @param hour   the selected hour (24-hour)
+     * @param minute the selected minute
+     */
+    private void onTimePicked(int year, int month, int day, int hour, int minute) {
+        ZoneOffset offset = OffsetDateTime.now().getOffset();
+        OffsetDateTime picked = OffsetDateTime.of(
+                year, month + 1, day, hour, minute, 0, 0, offset);
 
-            String display = String.format("%04d-%02d-%02d %02d:%02d",
-                    year, month + 1, day, hour, minute);
-            etDatetime.setText(display);
+        selectedDateTime = picked.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
 
-        }, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show();
+        String display = String.format("%04d-%02d-%02d %02d:%02d",
+                year, month + 1, day, hour, minute);
+        etDatetime.setText(display);
     }
 
     private void onSubmit() {
@@ -132,18 +200,55 @@ public class CreateTutorialActivity extends AppCompatActivity {
         String room        = text(etRoom);
         String capacityStr = text(etCapacity);
 
+        int[] capacityHolder = { 0 };
+        boolean hasError = validateFields(title, subject, number, description, building, capacityStr, capacityHolder);
+
+        if (hasError) return;
+
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        String uid = currentUser != null ? currentUser.getUid() : "";
+
+        // combine building + room into the stored location name
+        String locationName = room.isEmpty() ? building : building + ", " + room;
+
+        TutorialFormData formData = new TutorialFormData.Builder()
+                .title(title)
+                .subject(subject)
+                .number(number)
+                .description(description)
+                .building(building)
+                .locationName(locationName)
+                .uid(uid)
+                .capacity(capacityHolder[0])
+                .build();
+
+        // geocode the building name on a background thread, then save
+        executor.execute(() -> buildAndSaveTutorial(formData));
+    }
+
+    /**
+     * Runs all field validators, sets inline errors on failure, and records
+     * the parsed capacity into the first element of capacityHolder.
+     *
+     * @param title          the tutorial title
+     * @param subject        the class subject code
+     * @param number         the class numeric code
+     * @param description    the tutorial description
+     * @param building       the building name
+     * @param capacityStr    the raw capacity string from the input field
+     * @param capacityHolder a single-element array used to return the parsed capacity value
+     * @return true if any field failed validation, false if all fields are valid
+     */
+    private boolean validateFields(String title, String subject, String number,
+                                   String description, String building,
+                                   String capacityStr, int[] capacityHolder) {
         boolean hasError = false;
 
         ValidationResult r1 = validator.validateTitle(title);
         if (!r1.isValid()) { tilTitle.setError(r1.getErrorMessage()); etTitle.setError(r1.getErrorMessage()); hasError = true; }
 
         ValidationResult r2 = validator.validateClass(subject, number);
-        if (!r2.isValid()) {
-            String msg = r2.getErrorMessage();
-            if (msg.contains("letters")) { tilSubject.setError(msg); etSubject.setError(msg); }
-            else                         { tilNumber.setError(msg);  etNumber.setError(msg); }
-            hasError = true;
-        }
+        if (!r2.isValid()) { applyClassError(r2.getErrorMessage()); hasError = true; }
 
         ValidationResult r3 = validator.validateDescription(description);
         if (!r3.isValid()) { tilDescription.setError(r3.getErrorMessage()); etDescription.setError(r3.getErrorMessage()); hasError = true; }
@@ -154,69 +259,97 @@ public class CreateTutorialActivity extends AppCompatActivity {
         ValidationResult r5 = validator.validateDateTime(selectedDateTime);
         if (!r5.isValid()) { tilDatetime.setError(r5.getErrorMessage()); etDatetime.setError(r5.getErrorMessage()); hasError = true; }
 
-        int capacityValue = 0;
+        if (parseCapacity(capacityStr, capacityHolder)) hasError = true;
+
+        return hasError;
+    }
+
+    /**
+     * Routes a class validation error to the subject or number field based on
+     * the error message content.
+     *
+     * @param msg the error message returned by the class validator
+     */
+    private void applyClassError(String msg) {
+        if (msg.contains("letters")) { tilSubject.setError(msg); etSubject.setError(msg); }
+        else                         { tilNumber.setError(msg);  etNumber.setError(msg); }
+    }
+
+    /**
+     * Parses and validates the raw capacity string, writing the result into
+     * the first element of capacityHolder on success.
+     *
+     * @param capacityStr    the raw string from the capacity input field
+     * @param capacityHolder a single-element array used to return the parsed capacity value
+     * @return true if validation or parsing failed, false if the value is valid
+     */
+    private boolean parseCapacity(String capacityStr, int[] capacityHolder) {
         if (capacityStr.isEmpty()) {
             tilCapacity.setError("Capacity must not be empty"); etCapacity.setError("Capacity must not be empty");
-            hasError = true;
-        } else {
-            try {
-                double parsedCapacity = Double.parseDouble(capacityStr);
-                capacityValue = (int) parsedCapacity;
-                ValidationResult r6 = validator.validateCapacity(parsedCapacity);
-                if (!r6.isValid()) { tilCapacity.setError(r6.getErrorMessage()); etCapacity.setError(r6.getErrorMessage()); hasError = true; }
+            return true;
+        }
+        try {
+            double parsedCapacity = Double.parseDouble(capacityStr);
+            capacityHolder[0] = (int) parsedCapacity;
+            ValidationResult r6 = validator.validateCapacity(parsedCapacity);
+            if (!r6.isValid()) { tilCapacity.setError(r6.getErrorMessage()); etCapacity.setError(r6.getErrorMessage()); return true; }
+        } catch (NumberFormatException e) {
+            tilCapacity.setError("Please enter a valid number"); etCapacity.setError("Please enter a valid number");
+            return true;
+        }
+        return false;
+    }
 
-            } catch (NumberFormatException e) {
-                tilCapacity.setError("Please enter a valid number"); etCapacity.setError("Please enter a valid number");
-                hasError = true;
-            }
+    /**
+     * Geocodes the building name, builds the Tutorial object, and persists it via
+     * the repository. Intended to run on the class-level executor thread.
+     *
+     * @param formData the validated form values needed to construct the tutorial
+     */
+    private void buildAndSaveTutorial(TutorialFormData formData) {
+        LatLng coords = GeocodingHelper.geocode(getApplicationContext(), formData.building);
+        double lat = coords != null ? coords.latitude  : 0.0;
+        double lng = coords != null ? coords.longitude : 0.0;
+
+        if (coords == null) {
+            runOnUiThread(() -> Toast.makeText(this,
+                    "Could not find \"" + formData.building + "\" on the map. The tutorial will be saved without a map pin.",
+                    Toast.LENGTH_LONG).show());
         }
 
-        if (hasError) return;
+        Tutorial tutorial = new Tutorial.Builder()
+                .classSubjectCode(formData.subject)
+                .classNumericCode(formData.number)
+                .title(formData.title)
+                .description(formData.description)
+                .dateTime(selectedDateTime)
+                .createdBy(formData.uid)
+                .locationName(formData.locationName)
+                .latitude(lat)
+                .longitude(lng)
+                .maxCapacity(formData.capacity)
+                .build();
 
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        String uid = currentUser != null ? currentUser.getUid() : "";
+        repository.saveTutorial(tutorial,
+                (error, ref) -> runOnUiThread(() -> handleSaveResult(error)));
+    }
 
-        // combine building + room into the stored location name
-        String locationName = room.isEmpty() ? building : building + ", " + room;
-
-        // geocode the building name on a background thread, then save
-        int finalCapacityValue = capacityValue;
-        Executors.newSingleThreadExecutor().execute(() -> {
-            LatLng coords = GeocodingHelper.geocode(getApplicationContext(), building);
-            double lat = coords != null ? coords.latitude  : 0.0;
-            double lng = coords != null ? coords.longitude : 0.0;
-
-            if (coords == null) {
-                runOnUiThread(() -> Toast.makeText(this,
-                        "Could not find \"" + building + "\" on the map. The tutorial will be saved without a map pin.",
-                        Toast.LENGTH_LONG).show());
-            }
-
-            Tutorial tutorial = new Tutorial.Builder()
-                    .classSubjectCode(subject)
-                    .classNumericCode(number)
-                    .title(title)
-                    .description(description)
-                    .dateTime(selectedDateTime)
-                    .createdBy(uid)
-                    .locationName(locationName)
-                    .latitude(lat)
-                    .longitude(lng)
-                    .maxCapacity(finalCapacityValue)
-                    .build();
-
-            repository.saveTutorial(tutorial, (error, ref) -> runOnUiThread(() -> {
-                if (error == null) {
-                    Toast.makeText(this, "Tutorial created successfully!", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(CreateTutorialActivity.this, TutorDashboardActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(intent);
-                    finish();
-                } else {
-                    Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
-                }
-            }));
-        });
+    /**
+     * Handles the Firebase save callback on the UI thread, showing a success toast
+     * and navigating to the tutor dashboard, or displaying the error message on failure.
+     *
+     * @param error the database error if the save failed, or null on success
+     */
+    private void handleSaveResult(com.google.firebase.database.DatabaseError error) {
+        if (error == null) {
+            Toast.makeText(this, "Tutorial created successfully!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(CreateTutorialActivity.this, TutorDashboardActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        } else {
+            Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
+        }
     }
 
     /** Test-only hook to inject a datetime value without going through the picker UI. */

@@ -10,7 +10,6 @@ import android.location.Geocoder;
 
 import com.google.android.gms.maps.model.LatLng;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
@@ -71,7 +70,7 @@ public class GeocodingHelperTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    public void geocode_noResults_returnsNull() throws IOException {
+    public void geocode_noResults_returnsNull() {
         try (MockedStatic<Geocoder> gs = mockStatic(Geocoder.class);
              MockedConstruction<Geocoder> gc = mockConstruction(Geocoder.class,
                      (m, ctx) -> when(m.getFromLocationName(anyString(), anyInt()))

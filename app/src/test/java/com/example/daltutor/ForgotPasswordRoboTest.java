@@ -1,5 +1,8 @@
 package com.example.daltutor;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import android.content.Context;
 import android.widget.Button;
 import android.widget.EditText;
@@ -49,6 +52,6 @@ public class ForgotPasswordRoboTest {
         Button submitButton = shadow.findViewById(R.id.submitButton);
         submitButton.performClick();
         TextView statusLabel = shadow.findViewById(R.id.statusLabel);
-        assert statusLabel.getText().equals(context.getString(R.string.INVALID_EMAIL_FORMAT));
+        assertEquals(statusLabel.getText(), context.getString(R.string.INVALID_EMAIL_FORMAT));
     }
 }

@@ -41,14 +41,6 @@ public class TutorSessionInfo extends BottomSheetDialogFragment {
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            SearchResult mResult = (SearchResult) getArguments().get(SEARCH_PARAM);
-        }
-    }
-
-    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_tutor_session_info, container, false);

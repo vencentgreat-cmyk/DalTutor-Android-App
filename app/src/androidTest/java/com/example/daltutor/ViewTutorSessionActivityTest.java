@@ -12,6 +12,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.hamcrest.Matchers.anything;
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.Assert.assertEquals;
 
 import android.content.Intent;
 import android.view.View;
@@ -83,7 +84,7 @@ public class ViewTutorSessionActivityTest {
             scenario.onActivity(activity -> {
                 ListView listView = activity.findViewById(R.id.registered_students);
                 int count = (listView.getAdapter() == null) ? 0 : listView.getAdapter().getCount();
-                assert count == 0 : "Expected an empty list but found " + count + " item(s)";
+                assertEquals(0, count);
             });
         }
     }
@@ -140,9 +141,8 @@ public class ViewTutorSessionActivityTest {
             TextView noStudentView = activity.findViewById(R.id.no_student_view);
 
             if (listView.getAdapter() != null && listView.getAdapter().getCount() > 0) {
-                assert noStudentView.getVisibility() == View.GONE
-                        || noStudentView.getVisibility() == View.INVISIBLE
-                        : "Expected no_student_view to be hidden when students are present";
+                assertEquals(View.GONE, noStudentView.getVisibility());
+                assertEquals(View.INVISIBLE, noStudentView.getVisibility());
             }
         });
     }
