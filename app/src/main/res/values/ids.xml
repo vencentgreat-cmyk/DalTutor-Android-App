@@ -32,5 +32,8 @@
     <item name="til_tutorial_location" type="id" />
     <item name="til_tutorial_datetime" type="id" />
     <item name="et_tutorial_capacity" type="id" />
-
+    <item name="til_tutorial_building" type="id" />
+    <item name="til_tutorial_room" type="id" />
+    <item name="et_tutorial_building" type="id" />
+    <item name="et_tutorial_room" type="id" />
 </resources>

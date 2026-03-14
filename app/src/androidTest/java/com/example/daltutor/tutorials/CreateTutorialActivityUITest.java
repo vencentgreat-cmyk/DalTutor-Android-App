@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.example.daltutor.R;
 import com.example.daltutor.ui.CreateTutorialActivity;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -32,13 +31,12 @@ public class CreateTutorialActivityUITest {
                 .perform(replaceText("2110"), closeSoftKeyboard());
         onView(withId(R.id.et_tutorial_description))
                 .perform(replaceText("A starter walkthrough."), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_location))
-                .perform(replaceText("Goldberg"), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_building))
+                .perform(replaceText("Goldberg Computer Science Building"), closeSoftKeyboard());
         onView(withId(R.id.et_tutorial_capacity))
                 .perform(replaceText("10"), closeSoftKeyboard());
     }
 
-    /** Sets selectedDateTime directly on the activity, bypassing the picker UI. */
     private void setDateTime(ActivityScenario<CreateTutorialActivity> scenario, String iso) {
         scenario.onActivity(activity -> activity.setSelectedDateTimeForTesting(iso));
     }
@@ -100,15 +98,28 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    public void emptyLocation_showsLocationError() {
+    public void emptyBuilding_showsBuildingError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
-            onView(withId(R.id.et_tutorial_location)).perform(clearText(), closeSoftKeyboard());
+            onView(withId(R.id.et_tutorial_building)).perform(clearText(), closeSoftKeyboard());
             clickSubmit();
-            onView(withId(R.id.et_tutorial_location))
+            onView(withId(R.id.et_tutorial_building))
                     .check(matches(hasErrorText(containsString("empty"))));
+        }
+    }
+
+    @Test
+    public void tooShortBuilding_showsBuildingError() {
+        try (ActivityScenario<CreateTutorialActivity> scenario =
+                     ActivityScenario.launch(CreateTutorialActivity.class)) {
+            fillNonDateFields();
+            setDateTime(scenario, "2027-01-01T10:00:00-04:00");
+            onView(withId(R.id.et_tutorial_building)).perform(replaceText("AB"), closeSoftKeyboard());
+            clickSubmit();
+            onView(withId(R.id.et_tutorial_building))
+                    .check(matches(hasErrorText(containsString("specific"))));
         }
     }
 
@@ -117,7 +128,6 @@ public class CreateTutorialActivityUITest {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
             fillNonDateFields();
-            // leave selectedDateTime as "" (default) — no picker interaction
             clickSubmit();
             onView(withId(R.id.et_tutorial_datetime))
                     .check(matches(hasErrorText(containsString("empty"))));
