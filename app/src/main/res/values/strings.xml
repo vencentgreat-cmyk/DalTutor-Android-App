@@ -37,4 +37,8 @@
     <string name="select_role_s">Select Role(s):</string>
     <string name="SELECT_DASHBOARD">Select your dashboard</string>
     <string name="logout">Logout</string>
+    <string name="tutorial_full">Tutorial Full</string>
+    <string name="tutorial_user_already_registered">Already Registered For This Tutorial!</string>
+    <string name="tutorial_registration_successful">Registration Successful!</string>
+    <string name="tutorial_not_found">Tutorial Not Found</string>
 </resources>
