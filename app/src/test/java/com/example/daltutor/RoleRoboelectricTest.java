@@ -11,8 +11,8 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 
 import androidx.test.core.app.ApplicationProvider;
 
@@ -76,8 +76,8 @@ public class RoleRoboelectricTest {
 
 
         int flags = intent.getFlags();
-        assertTrue((flags & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
-        assertTrue((flags & Intent.FLAG_ACTIVITY_CLEAR_TASK) != 0);
+        assertNotEquals(0, flags & Intent.FLAG_ACTIVITY_NEW_TASK);
+        assertNotEquals(0, flags & Intent.FLAG_ACTIVITY_CLEAR_TASK);
     }
 
 

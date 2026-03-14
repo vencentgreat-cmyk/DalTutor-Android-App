@@ -39,21 +39,4 @@ public class MapsActivityTest {
             assertNotNull(mapContainer);
         });
     }
-
-    //uncomment the tests when search bar is implemented for map
-
-    //@Test
-//    public void testSearchBarIsDisplayed() {
-//        onView(withId(R.id.searchBar)).check(matches(isDisplayed()));
-//    }
-
-//    @Test
-//    public void testSearchNavigatesToResults() {
-//        onView(withId(R.id.searchBar)).perform(click());
-//        try { Thread.sleep(1000); } catch (InterruptedException e) {}
-//        onView(withId(R.id.searchBar)).perform(typeText("Halifax"));
-//        onView(withId(R.id.searchBar)).perform(pressImeActionButton());
-//        try { Thread.sleep(2000); } catch (InterruptedException e) {}
-//        onView(withId(R.id.map)).check(matches(isDisplayed()));
-//    }
 }

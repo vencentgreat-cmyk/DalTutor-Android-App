@@ -1,4 +1,4 @@
-package com.example.daltutor.data;
+package com.example.daltutor.model;
 
 public class Session {
 

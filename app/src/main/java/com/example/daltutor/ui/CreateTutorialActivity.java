@@ -192,9 +192,18 @@ public class CreateTutorialActivity extends AppCompatActivity {
                         Toast.LENGTH_LONG).show());
             }
 
-            Tutorial tutorial = new Tutorial(
-                    null, subject, number, title, description, selectedDateTime,
-                    uid, locationName, lat, lng, null, finalCapacityValue);
+            Tutorial tutorial = new Tutorial.Builder()
+                    .classSubjectCode(subject)
+                    .classNumericCode(number)
+                    .title(title)
+                    .description(description)
+                    .dateTime(selectedDateTime)
+                    .createdBy(uid)
+                    .locationName(locationName)
+                    .latitude(lat)
+                    .longitude(lng)
+                    .maxCapacity(finalCapacityValue)
+                    .build();
 
             repository.saveTutorial(tutorial, (error, ref) -> runOnUiThread(() -> {
                 if (error == null) {

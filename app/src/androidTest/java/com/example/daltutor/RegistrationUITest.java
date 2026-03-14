@@ -73,11 +73,8 @@ public class RegistrationUITest {
         Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
         // wait for registration to complete
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // register user second time
         Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
@@ -98,11 +95,8 @@ public class RegistrationUITest {
         Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
         // wait for registration to fail
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                .check(ViewAssertions.matches(ViewMatchers.hasErrorText("Email is already registered")));
 
         // verify duplicate error was caught
         Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))

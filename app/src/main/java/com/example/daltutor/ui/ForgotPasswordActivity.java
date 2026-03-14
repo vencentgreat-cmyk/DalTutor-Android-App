@@ -20,7 +20,6 @@ import com.google.firebase.auth.FirebaseAuth;
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText emailField;
-    private Button submitButton;
     private TextView statusText;
 
     private FirebaseAuth auth;
@@ -36,8 +35,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             return insets;
         });
 
+        Button submitButton = findViewById(R.id.submitButton);
         emailField = findViewById(R.id.emailField);
-        submitButton = findViewById(R.id.submitButton);
         statusText = findViewById(R.id.statusLabel);
 
         auth = FirebaseAuth.getInstance();
@@ -55,9 +54,9 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         Task<Void> task = auth.sendPasswordResetEmail(email);
 
-        task.addOnFailureListener(e -> {
-            statusText.setText(getString(R.string.email_not_registered));
-        });
+        task.addOnFailureListener(e ->
+            statusText.setText(getString(R.string.email_not_registered))
+        );
 
         task.addOnSuccessListener(x -> {
             emailField.setText("");

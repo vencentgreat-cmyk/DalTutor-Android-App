@@ -20,6 +20,13 @@ public class CredentialValidator {
     );
 
     /**
+     * Private constructor for SonarQube compliance
+     */
+    private CredentialValidator() {
+        /* This utility class should not be instantiated */
+    }
+
+    /**
      * Checks whether the given email address is formatted correctly.
      * Leading and trailing whitespace is ignored before checking.
      *

@@ -7,9 +7,6 @@ import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 
-// TODO (UI Developer): Replace this import with the actual Tutorial Detail Activity class
-
-// TODO (UI Developer): Replace this import with the actual Student Dashboard Activity
 import com.example.daltutor.ui.StudentDashboardActivity;
 import com.example.daltutor.ui.TutorialDetailActivity;
 
@@ -20,21 +17,20 @@ import org.junit.Before;
 import org.junit.After;
 
 @RunWith(AndroidJUnit4.class)
-public class Sessiondetailsuitest {
+public class SessionDetailsUiTest {
 
     @Before
     public void setUp() {
-        TutorialDetailActivity.USE_FAKE_DATA_FOR_TESTS = true;
-        TutorialDetailActivity.FORCE_ERROR_MODE = false;
+        TutorialDetailActivity.setUseFakeDataForTests(true);
+        TutorialDetailActivity.setForceErrorMode(false);
     }
 
     @After
     public void tearDown() {
-        TutorialDetailActivity.USE_FAKE_DATA_FOR_TESTS = false;
-        TutorialDetailActivity.FORCE_ERROR_MODE = false;
+        TutorialDetailActivity.setUseFakeDataForTests(false);
+        TutorialDetailActivity.setForceErrorMode(false);
     }
 
-    // TODO (UI Developer): Replace StudentDashboardActivity with the correct
     // starting Activity once the tutorial list is implemented
     @Rule
     public ActivityScenarioRule<StudentDashboardActivity> activityRule =
@@ -47,12 +43,10 @@ public class Sessiondetailsuitest {
     @Test
     public void testNavigateFromListToDetailsScreen() {
         // Step 1: Tap a tutorial card in the session list
-        // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Step 2: Verify the detail screen root layout is displayed
-        // TODO (UI Developer): Replace PLACEHOLDER_detail_root_layout with real ID
         Espresso.onView(ViewMatchers.withId(R.id.activity_tutorial_detail_root))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
@@ -65,31 +59,26 @@ public class Sessiondetailsuitest {
     @Test
     public void testDetailsScreenDisplaysAllRequiredFields() {
         // Navigate to detail screen first
-        // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Verify tutorial title is displayed
         // Expected value from Firebase: "Intro to Linked Lists"
-        // TODO (UI Developer): Replace PLACEHOLDER_text_title with real ID
         Espresso.onView(ViewMatchers.withId(R.id.detail_text_title))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Intro to Linked Lists")));
 
         // Verify tutor name is displayed
-        // TODO (UI Developer): Replace PLACEHOLDER_text_tutor_name with real ID
         Espresso.onView(ViewMatchers.withId(R.id.detail_text_tutor_name))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // Verify date/time is displayed
         // Expected value from Firebase: "2026-03-15T14:00:00-07:00"
-        // TODO (UI Developer): Replace PLACEHOLDER_text_date_time with real ID
         Espresso.onView(ViewMatchers.withId(R.id.detail_text_date_time))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         // Verify location name is displayed
         // Expected value from Firebase: "Goldberg"
-        // TODO (UI Developer): Replace PLACEHOLDER_text_location with real ID
         Espresso.onView(ViewMatchers.withId(R.id.detail_text_location))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Goldberg")));
@@ -102,12 +91,10 @@ public class Sessiondetailsuitest {
     @Test
     public void testShowLoadingStateWhileFetchingDetails() {
         // Navigate to detail screen
-        // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Verify progress bar is shown while Firebase data is loading
-        // TODO (UI Developer): Replace PLACEHOLDER_progress_bar with real ID
         Espresso.onView(ViewMatchers.withId(R.id.detail_progress_bar))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
@@ -119,12 +106,10 @@ public class Sessiondetailsuitest {
     @Test
     public void testBackNavigationReturnsToListScreen() {
         // Step 1: Navigate to detail screen
-        // TODO (UI Developer): Replace PLACEHOLDER_session_list_item with real ID
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());
 
         // Step 2: Verify detail screen is showing
-        // TODO (UI Developer): Replace PLACEHOLDER_detail_root_layout with real ID
         Espresso.onView(ViewMatchers.withId(R.id.activity_tutorial_detail_root))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
@@ -132,7 +117,6 @@ public class Sessiondetailsuitest {
         Espresso.pressBack();
 
         // Step 4: Verify we returned to the student dashboard / session list
-        // TODO (UI Developer): Replace PLACEHOLDER_student_dashboard_layout with real ID
         Espresso.onView(ViewMatchers.withId(R.id.main))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
@@ -148,7 +132,7 @@ public class Sessiondetailsuitest {
      */
     @Test
     public void testShowErrorStateWhenDetailsFailToLoad() {
-        TutorialDetailActivity.FORCE_ERROR_MODE = true;
+        TutorialDetailActivity.setForceErrorMode(true);
 
         Espresso.onView(ViewMatchers.withId(R.id.session_card_item))
                 .perform(ViewActions.click());

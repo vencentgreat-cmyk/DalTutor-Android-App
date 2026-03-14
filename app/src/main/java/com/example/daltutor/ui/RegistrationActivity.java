@@ -33,7 +33,6 @@ public class RegistrationActivity extends AppCompatActivity {
     private Button registerButton;
     private FirebaseAuthRepository authRepository;
     private TextView roleErrorTextView;
-    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +54,7 @@ public class RegistrationActivity extends AppCompatActivity {
         registerButton = findViewById(R.id.buttonRegister);
         roleErrorTextView = findViewById(R.id.textViewRoleError);
 
-        registerButton.setOnClickListener(v -> onRegisterClick(v));
+        registerButton.setOnClickListener(v -> onRegisterClick());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -64,7 +63,7 @@ public class RegistrationActivity extends AppCompatActivity {
         });
     }
 
-    public void onRegisterClick(View v) {
+    public void onRegisterClick() {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
         boolean isTutor = checkBoxTutor.isChecked();
@@ -117,10 +116,8 @@ public class RegistrationActivity extends AppCompatActivity {
             @Override
             public void onFailure(String errorMessage) {
                 // displays errors possibly returned by FirebaseAuthRepository
-                if (errorMessage.equals(getString(R.string.EMAIL_ALREADY_IN_USE))) {
-                    emailField.setError(errorMessage);
-                    emailField.requestFocus();
-                } else if (errorMessage.equals(getString(R.string.INVALID_EMAIL_FORMAT)) ||
+                if (errorMessage.equals(getString(R.string.EMAIL_ALREADY_IN_USE)) ||
+                        errorMessage.equals(getString(R.string.INVALID_EMAIL_FORMAT)) ||
                         errorMessage.equals(getString(R.string.INVALID_EMAIL_EMPTY))) {
                     emailField.setError(errorMessage);
                     emailField.requestFocus();

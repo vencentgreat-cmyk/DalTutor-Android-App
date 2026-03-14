@@ -5,13 +5,13 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="ViewTutorSessionActivityTest">
+      <SelectionState runConfigName="testBackButtonSecurity()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="whenStudentsExist_noStudentLabelIsHidden()">
+      <SelectionState runConfigName="LogoutTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="SessionListUiTest">
+      <SelectionState runConfigName="RegistrationUITest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

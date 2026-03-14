@@ -113,9 +113,9 @@ public class FirebaseAuthRepository implements AuthRepository {
 
         // Write to database
         userRef.setValue(userData)
-                .addOnSuccessListener(aVoid -> {
-                    callback.onSuccess(userId);
-                })
+                .addOnSuccessListener(aVoid ->
+                    callback.onSuccess(userId)
+                )
                 .addOnFailureListener(e -> {
                     // Atomic rollback: delete the authenticated user since database write failed
                     FirebaseUser currentUser = mAuth.getCurrentUser();

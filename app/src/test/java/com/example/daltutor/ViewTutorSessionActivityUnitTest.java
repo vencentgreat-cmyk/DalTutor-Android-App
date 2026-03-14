@@ -14,8 +14,7 @@ import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 
-import com.example.daltutor.R;
-import com.example.daltutor.data.Student;
+import com.example.daltutor.model.Student;
 import com.example.daltutor.ui.ViewTutorSessionActivity;
 
 import org.junit.Test;

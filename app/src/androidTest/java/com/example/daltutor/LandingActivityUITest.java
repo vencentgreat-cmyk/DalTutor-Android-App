@@ -60,14 +60,4 @@ public class LandingActivityUITest {
 
         Intents.intended(IntentMatchers.hasComponent(RegistrationActivity.class.getName()));
     }
-
-    @Ignore
-    @Test
-    public void testSignupButtonNavigatesToLoginActivity() {
-        Espresso.onView(ViewMatchers.withId(R.id.login_button))
-                .perform(ViewActions.click());
-
-        // TODO: Make this test functional once the LoginActivity is on main
-        // Intents.intended(IntentMatchers.hasComponent(LoginActivity.class.getName()));
-    }
 }

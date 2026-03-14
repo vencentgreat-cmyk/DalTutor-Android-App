@@ -9,6 +9,8 @@ import androidx.test.espresso.matcher.ViewMatchers;
 
 // targeting a detail activity rather than MainActivity
 
+import com.example.daltutor.ui.TutorialDetailActivity;
+
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
