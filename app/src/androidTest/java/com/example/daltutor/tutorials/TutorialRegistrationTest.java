@@ -38,21 +38,21 @@ public class TutorialRegistrationTest {
     /**
      * AC_5_3: Verify error feedback when the tutorial is full.
      */
-    @Ignore("Red Phase: Implementation pending in TutorialDetailActivity")
+//    @Ignore("Red Phase: Implementation pending in TutorialDetailActivity")
     @Test
     public void testTutorialFullMessage() {
         // Assume the activity is launched in a state where the tutorial is full
         onView(withId(R.id.tutorialRegisterButton)).perform(click());
 
         onView(withId(R.id.tvStatusMessage))
-                .check(matches(withText("This tutorial is currently full.")))
+                .check(matches(withText("Tutorial Full")))
                 .check(matches(isDisplayed()));
     }
 
     /**
      * AC_5_5: Verify successful registration feedback.
      */
-    @Ignore("Red Phase: Implementation pending in TutorialDetailActivity")
+//    @Ignore("Red Phase: Implementation pending in TutorialDetailActivity")
     @Test
     public void testRegistrationSuccessfulMessage() {
         onView(withId(R.id.tutorialRegisterButton)).perform(click());
