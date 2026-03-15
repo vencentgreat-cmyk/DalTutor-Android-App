@@ -36,7 +36,7 @@ public class RoleManager {
 
     /**
      * Returns the role string that was passed in.
-     * <p>
+     *
      * This is a legacy method kept for backward compatibility with existing unit tests.
      *
      * @param role the role string to check (e.g. "Student" or "Tutor"), may be null
@@ -73,7 +73,7 @@ public class RoleManager {
 
     /**
      * Fetches the roles assigned to the currently logged-in user from Firebase.
-     * <p>
+     *
      *
      * @param callback the RoleCallback that will receive the roles or an error message
      */
@@ -122,7 +122,7 @@ public class RoleManager {
 
     /**
      * Checks whether the given role string represents a student.
-     * <p>
+     *
      * This is a legacy method kept for backward compatibility with existing unit tests.
      *
      * @param role the role string to check
@@ -144,7 +144,6 @@ public class RoleManager {
 
     /**
      * Checks whether the given role string represents a tutor.
-     * <p>
      * This is a legacy method kept for backward compatibility with existing unit tests.
      *
      * @param role the role string to check
@@ -176,7 +175,7 @@ public class RoleManager {
 
     /**
      * Returns the dashboard Activity class that corresponds to the given role string.
-     * <p>
+     *
      * This is a legacy method kept for backward compatibility with existing unit tests.
      * New code should use getAllDashboards(List) instead.
      *
@@ -196,7 +195,6 @@ public class RoleManager {
 
     /**
      * Returns a list of dashboard Activity classes for all roles the user holds.
-     * <p>
      *
      * @param roles the list of role strings assigned to a user; may be null or empty
      * @return a list of Activity classes for each role the user has; may be empty if

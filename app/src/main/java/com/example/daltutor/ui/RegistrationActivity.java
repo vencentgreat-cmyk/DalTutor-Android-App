@@ -25,6 +25,10 @@ import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.List;
 
+/**
+ * Handles new user registration. Validates email, password, and role selection
+ * before creating a Firebase account, then routes the user to the appropriate dashboard.
+ */
 public class RegistrationActivity extends AppCompatActivity {
     private EditText emailField;
     private EditText passwordField;
@@ -34,13 +38,17 @@ public class RegistrationActivity extends AppCompatActivity {
     private FirebaseAuthRepository authRepository;
     private TextView roleErrorTextView;
 
+    /**
+     * Initialises the Firebase auth repository, binds views, and wires up the register button.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_register);
 
-        // Initialize Firebase repository
         authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
@@ -63,17 +71,20 @@ public class RegistrationActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Validates all registration fields and, if valid, creates a new Firebase user.
+     * Inline field errors are shown for invalid email, weak password, or missing role selection.
+     * On success, navigates to the appropriate dashboard via navigateToDashboard.
+     */
     public void onRegisterClick() {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
         boolean isTutor = checkBoxTutor.isChecked();
         boolean isStudent = checkBoxStudent.isChecked();
 
-        // clear previous errors
         emailField.setError(null);
         passwordField.setError(null);
 
-        // validate all fields and collect errors
         boolean hasErrors = false;
 
         if (!CredentialValidator.isValidEmail(email)) {
@@ -86,7 +97,6 @@ public class RegistrationActivity extends AppCompatActivity {
             hasErrors = true;
         }
 
-        // check if at least one role is selected
         if (!isTutor && !isStudent) {
             roleErrorTextView.setText(getString(R.string.INVALID_ROLE_SELECTION));
             roleErrorTextView.setVisibility(View.VISIBLE);
@@ -101,21 +111,17 @@ public class RegistrationActivity extends AppCompatActivity {
 
         registerButton.setEnabled(false);
 
-        // create user with Firebase
         authRepository.createUser(email, password, isTutor, isStudent, new AuthCallback() {
             @Override
             public void onSuccess(String userId) {
                 Toast.makeText(RegistrationActivity.this,
                         getString(R.string.REGISTRATION_SUCCESSFUL), Toast.LENGTH_SHORT).show();
-
                 navigateToDashboard();
-
                 registerButton.setEnabled(true);
             }
 
             @Override
             public void onFailure(String errorMessage) {
-                // displays errors possibly returned by FirebaseAuthRepository
                 if (errorMessage.equals(getString(R.string.EMAIL_ALREADY_IN_USE)) ||
                         errorMessage.equals(getString(R.string.INVALID_EMAIL_FORMAT)) ||
                         errorMessage.equals(getString(R.string.INVALID_EMAIL_EMPTY))) {
@@ -129,17 +135,19 @@ public class RegistrationActivity extends AppCompatActivity {
                     roleErrorTextView.setText(errorMessage);
                     roleErrorTextView.setVisibility(View.VISIBLE);
                 } else {
-                    // catch rest of errors
                     Toast.makeText(RegistrationActivity.this,
                             getString(R.string.REGISTRATION_FAILED) + " " + errorMessage,
                             Toast.LENGTH_LONG).show();
                 }
-
                 registerButton.setEnabled(true);
             }
         });
     }
 
+    /**
+     * Fetches the newly registered user's roles and routes them to DashboardChoiceActivity
+     * if they hold both roles, or directly to their single assigned dashboard otherwise.
+     */
     private void navigateToDashboard() {
         RoleManager roleManager = new RoleManager();
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
@@ -163,5 +171,4 @@ public class RegistrationActivity extends AppCompatActivity {
             }
         });
     }
-
 }

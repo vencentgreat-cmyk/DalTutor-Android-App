@@ -6,22 +6,21 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Firebase implementation of TutorialRegistration.
- * Registers a user to a tutorial session stored in the Firebase Realtime Database.
+ * Firebase implementation of TutorialRegistration that registers a user for a tutorial
+ * by checking capacity against current enrollment before writing to the database.
  */
 public class FirebaseTutorialRegistration implements TutorialRegistration {
     private final DatabaseReference tutorialRef;
     private final String userID;
 
     /**
-     * @param database   the Firebase database instance
-     * @param tutorialID the ID of the tutorial to register for
-     * @param userID     the UID of the user registering
+     * @param database the FirebaseDatabase instance used to build the tutorial reference
+     * @param tutorialID the unique identifier of the tutorial node in the database
+     * @param userID the unique identifier of the user to register
      */
     public FirebaseTutorialRegistration(FirebaseDatabase database, String tutorialID, String userID) {
         if (tutorialID == null) throw new IllegalArgumentException("Tutorial ID required");
@@ -38,6 +37,8 @@ public class FirebaseTutorialRegistration implements TutorialRegistration {
     }
 
     /**
+     * Fetches the tutorial's capacity and current enrollment count from Firebase.
+     * If space is available, registers the user under the tutorial's registeredUsers node.
      * Reads the tutorial's maxCapacity and registeredUsers list, then registers
      * the user if the tutorial has capacity and they aren't already registered.
      */

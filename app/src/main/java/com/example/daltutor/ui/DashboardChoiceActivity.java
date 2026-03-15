@@ -9,8 +9,17 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.daltutor.R;
 
+/**
+ * Presents the user with a choice between the tutor and student dashboards.
+ * Back navigation is disabled to prevent returning to the login flow.
+ */
 public class DashboardChoiceActivity extends AppCompatActivity {
 
+    /**
+     * Sets up the tutor and student dashboard buttons and disables back navigation.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
