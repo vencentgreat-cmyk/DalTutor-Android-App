@@ -18,8 +18,19 @@ import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+/**
+ * Dashboard for students. Handles logout, blocks back navigation,
+ * and provides a placeholder session card for UI testing.
+ */
 public class StudentDashboardActivity extends AppCompatActivity {
 
+    /**
+     * Sets up logout behaviour, disables back navigation, and wires up the placeholder
+     * session card, which uses fake data to navigate to TutorialDetailActivity without
+     * a real Firebase fetch.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,7 +69,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
         Button dummySessionCard = findViewById(R.id.session_card_item);
         if (dummySessionCard != null) {
             dummySessionCard.setOnClickListener(v -> {
-                //fake data so it doesn't crash trying to fetch "tutorial_001"
                 TutorialDetailActivity.setUseFakeDataForTests(true);
 
                 Intent intent = new Intent(StudentDashboardActivity.this, TutorialDetailActivity.class);
