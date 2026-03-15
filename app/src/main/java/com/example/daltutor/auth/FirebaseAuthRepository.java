@@ -48,25 +48,9 @@ public class FirebaseAuthRepository implements AuthRepository {
      */
     @Override
     public void createUser(String email, String password, AuthCallback callback) {
-        // validate email with regex
-        if (email == null || email.trim().isEmpty()) {
-            callback.onFailure(context.getString(R.string.INVALID_EMAIL_EMPTY));
-            return;
-        }
-
-        if (!CredentialValidator.isValidEmail(email)) {
-            callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
-            return;
-        }
-
-        // validate password with regex
-        if (password == null || password.isEmpty()) {
-            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_EMPTY));
-            return;
-        }
-
-        if (!CredentialValidator.isValidPassword(password)) {
-            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
+        String validationError = validateCredentials(email, password);
+        if (validationError != null) {
+            callback.onFailure(validationError);
             return;
         }
 
@@ -74,12 +58,7 @@ public class FirebaseAuthRepository implements AuthRepository {
         mAuth.createUserWithEmailAndPassword(email.trim(), password)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        if (user != null) {
-                            callback.onSuccess(user.getUid());
-                        } else {
-                            callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
-                        }
+                        handleCreatedUser(callback);
                     } else {
                         String errorMessage = task.getException() != null
                                 ? task.getException().getMessage()
@@ -113,29 +92,10 @@ public class FirebaseAuthRepository implements AuthRepository {
 
         // Write to database
         userRef.setValue(userData)
-                .addOnSuccessListener(aVoid -> {
-                    callback.onSuccess(userId);
-                })
-                .addOnFailureListener(e -> {
-                    // Atomic rollback: delete the authenticated user since database write failed
-                    FirebaseUser currentUser = mAuth.getCurrentUser();
-                    if (currentUser != null && currentUser.getUid().equals(userId)) {
-                        currentUser.delete()
-                                .addOnCompleteListener(deleteTask -> {
-                                    // report the original database error regardless of delete success
-                                    String errorMessage = e.getMessage() != null
-                                            ? e.getMessage()
-                                            : context.getString(R.string.DATABASE_WRITE_FAIL);
-                                    callback.onFailure(errorMessage);
-                                });
-                    } else {
-                        // if user doesn't exist or mismatch, just report the database error
-                        String errorMessage = e.getMessage() != null
-                                ? e.getMessage()
-                                : context.getString(R.string.DATABASE_WRITE_FAIL);
-                        callback.onFailure(errorMessage);
-                    }
-                });
+                .addOnSuccessListener(aVoid ->
+                        callback.onSuccess(userId)
+                )
+                .addOnFailureListener(e -> handleDatabaseWriteFailure(userId, e, callback));
     }
 
     /**
@@ -158,25 +118,9 @@ public class FirebaseAuthRepository implements AuthRepository {
             return;
         }
 
-        // validate email with regex
-        if (email == null || email.trim().isEmpty()) {
-            callback.onFailure(context.getString(R.string.INVALID_EMAIL_EMPTY));
-            return;
-        }
-
-        if (!CredentialValidator.isValidEmail(email)) {
-            callback.onFailure(context.getString(R.string.INVALID_EMAIL_FORMAT));
-            return;
-        }
-
-        // validate password with regex
-        if (password == null || password.isEmpty()) {
-            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_EMPTY));
-            return;
-        }
-
-        if (!CredentialValidator.isValidPassword(password)) {
-            callback.onFailure(context.getString(R.string.INVALID_PASSWORD_STRENGTH));
+        String validationError = validateCredentials(email, password);
+        if (validationError != null) {
+            callback.onFailure(validationError);
             return;
         }
 
@@ -184,26 +128,9 @@ public class FirebaseAuthRepository implements AuthRepository {
         mAuth.createUserWithEmailAndPassword(email.trim(), password)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        if (user != null) {
-                            String userId = user.getUid();
-
-                            // create user entry in database
-                            createUserInDatabase(userId, email.trim(), isTutor, isStudent, callback);
-                        } else {
-                            callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
-                        }
+                        handleCreatedUserWithRoles(email, isTutor, isStudent, callback);
                     } else {
-                        // check for duplicate email error
-                        Exception exception = task.getException();
-                        if (exception instanceof FirebaseAuthUserCollisionException) {
-                            callback.onFailure(context.getString(R.string.EMAIL_ALREADY_IN_USE));
-                        } else {
-                            String errorMessage = exception != null
-                                    ? exception.getMessage()
-                                    : context.getString(R.string.UNKNOWN_ERROR);
-                            callback.onFailure(errorMessage);
-                        }
+                        handleCreateUserFailure(task.getException(), callback);
                     }
                 });
     }
@@ -235,12 +162,7 @@ public class FirebaseAuthRepository implements AuthRepository {
         mAuth.signInWithEmailAndPassword(email.trim(), password)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        FirebaseUser user = mAuth.getCurrentUser();
-                        if (user != null) {
-                            callback.onSuccess(user.getUid());
-                        } else {
-                            callback.onFailure(context.getString(R.string.LOGIN_UNKNOWN_ERROR));
-                        }
+                        handleSignedInUser(callback);
                     } else {
                         callback.onFailure(context.getString(R.string.LOGIN_INCORRECT_CREDENTIALS));
                     }
@@ -274,6 +196,123 @@ public class FirebaseAuthRepository implements AuthRepository {
     @Override
     public boolean isUserSignedIn() {
         return mAuth.getCurrentUser() != null;
+    }
+
+    /**
+     * Validates an email and password against format and strength rules.
+     *
+     * @param email    the email address to validate
+     * @param password the password to validate
+     * @return an error message string if validation fails, or null if both inputs are valid
+     */
+    private String validateCredentials(String email, String password) {
+        if (email == null || email.trim().isEmpty()) {
+            return context.getString(R.string.INVALID_EMAIL_EMPTY);
+        }
+        if (!CredentialValidator.isValidEmail(email)) {
+            return context.getString(R.string.INVALID_EMAIL_FORMAT);
+        }
+        if (password == null || password.isEmpty()) {
+            return context.getString(R.string.INVALID_PASSWORD_EMPTY);
+        }
+        if (!CredentialValidator.isValidPassword(password)) {
+            return context.getString(R.string.INVALID_PASSWORD_STRENGTH);
+        }
+        return null;
+    }
+
+    /**
+     * Resolves the current Firebase user after a successful account creation and reports
+     * success or failure to the callback.
+     *
+     * @param callback callback used to report success or failure
+     */
+    private void handleCreatedUser(AuthCallback callback) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user != null) {
+            callback.onSuccess(user.getUid());
+        } else {
+            callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
+        }
+    }
+
+    /**
+     * Resolves the current Firebase user after a successful account creation and
+     * proceeds to persist the user's role data in the database.
+     *
+     * @param email     the user's email address
+     * @param isTutor   true if the user should be assigned the tutor role
+     * @param isStudent true if the user should be assigned the student role
+     * @param callback  callback used to report success or failure
+     */
+    private void handleCreatedUserWithRoles(String email, boolean isTutor, boolean isStudent, AuthCallback callback) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user != null) {
+            createUserInDatabase(user.getUid(), email.trim(), isTutor, isStudent, callback);
+        } else {
+            callback.onFailure(context.getString(R.string.USER_CREATION_FAIL));
+        }
+    }
+
+    /**
+     * Maps a Firebase account creation exception to the appropriate error message
+     * and reports it to the callback.
+     *
+     * @param exception the exception thrown by the Firebase task, or null
+     * @param callback  callback used to report the failure
+     */
+    private void handleCreateUserFailure(Exception exception, AuthCallback callback) {
+        if (exception instanceof FirebaseAuthUserCollisionException) {
+            callback.onFailure(context.getString(R.string.EMAIL_ALREADY_IN_USE));
+        } else {
+            String errorMessage = exception != null
+                    ? exception.getMessage()
+                    : context.getString(R.string.UNKNOWN_ERROR);
+            callback.onFailure(errorMessage);
+        }
+    }
+
+    /**
+     * Resolves the current Firebase user after a successful sign-in and reports
+     * success or failure to the callback.
+     *
+     * @param callback callback used to report success or failure
+     */
+    private void handleSignedInUser(AuthCallback callback) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user != null) {
+            callback.onSuccess(user.getUid());
+        } else {
+            callback.onFailure(context.getString(R.string.LOGIN_UNKNOWN_ERROR));
+        }
+    }
+
+    /**
+     * Handles a database write failure by performing an atomic rollback of the
+     * Firebase Authentication account for the given user ID, then reporting the
+     * original database error to the callback.
+     *
+     * @param userId   the UID of the account to roll back
+     * @param e        the exception from the failed database write
+     * @param callback callback used to report the failure
+     */
+    private void handleDatabaseWriteFailure(String userId, Exception e, AuthCallback callback) {
+        // Atomic rollback: delete the authenticated user since database write failed
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        String errorMessage = e.getMessage() != null
+                ? e.getMessage()
+                : context.getString(R.string.DATABASE_WRITE_FAIL);
+
+        if (currentUser != null && currentUser.getUid().equals(userId)) {
+            currentUser.delete()
+                    .addOnCompleteListener(deleteTask ->
+                        // report the original database error regardless of delete success
+                        callback.onFailure(errorMessage)
+                    );
+        } else {
+            // if user doesn't exist or mismatch, just report the database error
+            callback.onFailure(errorMessage);
+        }
     }
 
 }

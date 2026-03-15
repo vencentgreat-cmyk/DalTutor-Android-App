@@ -22,13 +22,6 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.List;
 
 public class LoginActivity extends AppCompatActivity {
-    private EditText loginEmail;
-    private EditText loginPassword;
-    private Button loginButton;
-    private Button forgotPasswordButton;
-    private FirebaseAuthRepository authRepository;
-    private FirebaseAuth firebaseAuth;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,18 +33,18 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
-        loginEmail = findViewById(R.id.loginEmail);
-        loginPassword = findViewById(R.id.loginPassword);
-        loginButton = findViewById(R.id.loginButton);
-        forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
+        EditText loginEmail = findViewById(R.id.loginEmail);
+        EditText loginPassword = findViewById(R.id.loginPassword);
+        Button loginButton = findViewById(R.id.loginButton);
+        Button forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
 
-        authRepository = new FirebaseAuthRepository(
+        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
         if (authRepository.isUserSignedIn()) {
-            loginSuccessful(authRepository.getCurrentUserId());
+            loginSuccessful();
         }
 
         loginButton.setOnClickListener(v -> {
@@ -60,7 +53,7 @@ public class LoginActivity extends AppCompatActivity {
             authRepository.signIn(email, password, new AuthRepository.AuthCallback() {
                 @Override
                 public void onSuccess(String userId) {
-                    loginSuccessful(userId);
+                    loginSuccessful();
                 }
 
                 @Override
@@ -80,7 +73,7 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    protected void loginSuccessful(String userId) {
+    protected void loginSuccessful() {
         RoleManager roleManager = new RoleManager();
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
             @Override

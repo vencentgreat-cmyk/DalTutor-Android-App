@@ -124,18 +124,17 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     private Tutorial buildValidTutorial() {
-        return new Tutorial(
-                null,                            // id – assigned by repo
-                "CSCI",                             // classSubjectCode
-                "2110",                             // classNumericCode
-                "Intro to Linked Lists",            // title
-                "A beginner-friendly walkthrough.", // description
-                "2026-03-15T14:00:00-07:00",        // dateTime
-                "uid_tutor_001",                    // createdBy
-                "Goldberg",                         // locationName
-                44.6374,                            // latitude
-                -63.5872,                           // longitude
-                null                                // registeredUsers
-        );
+        return new Tutorial.Builder()
+                .classSubjectCode("CSCI")
+                .classNumericCode("2110")
+                .title("Intro to Linked Lists")
+                .description("A beginner-friendly walkthrough.")
+                .dateTime("2026-03-15T14:00:00-07:00")
+                .createdBy("uid_tutor_001")
+                .locationName("Goldberg")
+                .latitude(44.6374)
+                .longitude(-63.5872)
+                .maxCapacity(20)
+                .build();
     }
 }

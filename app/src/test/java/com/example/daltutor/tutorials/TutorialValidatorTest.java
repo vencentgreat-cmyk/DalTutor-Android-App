@@ -4,7 +4,6 @@ import com.example.daltutor.core.TutorialValidator;
 import com.example.daltutor.core.TutorialValidator.ValidationResult;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import java.time.OffsetDateTime;
@@ -31,14 +30,12 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void title_valid_returnsSuccess() {
         ValidationResult result = validator.validateTitle("Intro to Linked Lists");
         assertTrue(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void title_null_returnsFailure() {
         ValidationResult result = validator.validateTitle(null);
         assertFalse(result.isValid());
@@ -46,91 +43,78 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void title_empty_returnsFailure() {
         ValidationResult result = validator.validateTitle("");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void title_whitespaceOnly_returnsFailure() {
         ValidationResult result = validator.validateTitle("   ");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_validSubjectAndNumeric_returnsSuccess() {
         ValidationResult result = validator.validateClass("CSCI", "2110");
         assertTrue(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_nullSubject_returnsFailure() {
         ValidationResult result = validator.validateClass(null, "2110");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_emptySubject_returnsFailure() {
         ValidationResult result = validator.validateClass("", "2110");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_nullNumeric_returnsFailure() {
         ValidationResult result = validator.validateClass("CSCI", null);
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_emptyNumeric_returnsFailure() {
         ValidationResult result = validator.validateClass("CSCI", "");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_subjectTooShort_returnsFailure() {
         ValidationResult result = validator.validateClass("CS", "2110");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_subjectTooLong_returnsFailure() {
         ValidationResult result = validator.validateClass("CSCIX", "2110");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_subjectLowercase_returnsFailure() {
         ValidationResult result = validator.validateClass("csci", "2110");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_numericNotFourDigits_returnsFailure() {
         ValidationResult result = validator.validateClass("CSCI", "211");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_numericContainsLetters_returnsFailure() {
         ValidationResult result = validator.validateClass("CSCI", "21AB");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void class_subjectContainsDigits_returnsFailure() {
         ValidationResult result = validator.validateClass("CS1I", "2110");
         assertFalse(result.isValid());
@@ -144,28 +128,24 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void description_whitespaceOnly_returnsFailure() {
         ValidationResult result = validator.validateDescription("   ");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void location_valid_returnsSuccess() {
         ValidationResult result = validator.validateLocation("Goldberg");
         assertTrue(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void location_whitespaceOnly_returnsFailure() {
         ValidationResult result = validator.validateLocation("   ");
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void dateTime_validFutureDate_returnsSuccess() {
         ValidationResult result = validator.validateDateTime(
                 FUTURE.toString(), NOW);
@@ -173,21 +153,18 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void dateTime_invalidFormat_returnsFailure() {
         ValidationResult result = validator.validateDateTime("notadate", NOW);
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void dateTime_pastDate_returnsFailure() {
         ValidationResult result = validator.validateDateTime(PAST.toString(), NOW);
         assertFalse(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void dateTime_exactlyNow_returnsFailure() {
         // Must be strictly after now, not equal
         ValidationResult result = validator.validateDateTime(NOW.toString(), NOW);
@@ -195,10 +172,28 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void dateTime_errorMessageIncludesFuture() {
         ValidationResult result = validator.validateDateTime(PAST.toString(), NOW);
         assertFalse(result.isValid());
         assertTrue(result.getErrorMessage().toLowerCase().contains("future"));
+    }
+
+    @Test
+    public void capacity_wholeNumber_returnsSuccess() {
+        ValidationResult result = validator.validateCapacity(10);
+        assertTrue(result.isValid());
+    }
+
+    @Test
+    public void capacity_null_returnsFailure() {
+        ValidationResult result = validator.validateCapacity(null);
+        assertFalse(result.isValid());
+        assertNotNull(result.getErrorMessage());
+    }
+
+    @Test
+    public void capacity_decimalNumber_returnsFailure() {
+        ValidationResult result = validator.validateCapacity(3.5);
+        assertFalse(result.isValid());
     }
 }

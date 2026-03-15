@@ -3,6 +3,12 @@ package com.example.daltutor.data;
 import com.example.daltutor.model.Tutorial;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import androidx.annotation.NonNull;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Firebase Realtime Database implementation of TutorialRepository
@@ -30,7 +36,25 @@ public class FirebaseTutorialRepository implements TutorialRepository {
 
     @Override
     public void fetchAllTutorials(TutorialCallback callback) {
-        // TODO
+        tutorialsRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Tutorial> tutorials = new ArrayList<>();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    Tutorial tutorial = child.getValue(Tutorial.class);
+                    if (tutorial != null) {
+                        tutorial.setId(child.getKey());
+                        tutorials.add(tutorial);
+                    }
+                }
+                callback.onSuccess(tutorials);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onFailure(error.toException());
+            }
+        });
     }
 
     /**

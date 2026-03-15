@@ -14,8 +14,7 @@ import java.util.List;
 public class Tutorial {
 
     /**
-     * The Firebase push-key that uniquely identifies this tutorial,
-     * e.g. "-NxK8mQ2tLpVoR3cHjYw".
+     * The Firebase push-key that uniquely identifies this tutorial
      */
     private String id;
 
@@ -75,45 +74,200 @@ public class Tutorial {
     private List<String> registeredUsers;
 
     /**
+     * A max number for capacity.
+     */
+    private int maxCapacity;
+
+    /**
      * Required no-argument constructor for Firebase deserialisation.
-     * Do not use directly in application code - prefer the full constructor.
+     * Do not use directly in application code - prefer the Builder.
      */
     public Tutorial() { }
 
     /**
-     * Constructs a fully-populated Tutorial.
+     * Constructs a Tutorial from a Builder instance.
      *
-     * @param id               the Firebase push-key for this tutorial
-     * @param classSubjectCode the alphabetic course prefix, e.g. "CSCI"
-     * @param classNumericCode the numeric course suffix, e.g. "2110"
-     * @param title            a short display name for the session
-     * @param description      a detailed description of the session content
-     * @param dateTime         ISO-8601 start time with timezone offset
-     * @param createdBy        Firebase UID of the tutor who posted this tutorial
-     * @param locationName     human-readable name of the venue
-     * @param latitude         latitude of the venue in decimal degrees
-     * @param longitude        longitude of the venue in decimal degrees
-     * @param registeredUsers  list of Firebase UIDs of registered students;
-     *                         may be null if no students have registered
+     * @param builder the Builder containing all field values
      */
-    public Tutorial(String id, String classSubjectCode, String classNumericCode,
-                    String title, String description, String dateTime,
-                    String createdBy, String locationName,
-                    double latitude, double longitude,
-                    List<String> registeredUsers) {
-        this.id = id;
-        this.classSubjectCode = classSubjectCode;
-        this.classNumericCode = classNumericCode;
-        this.title = title;
-        this.description = description;
-        this.dateTime = dateTime;
-        this.createdBy = createdBy;
-        this.locationName = locationName;
-        this.latitude = latitude;
-        this.longitude = longitude;
-        this.registeredUsers = registeredUsers;
+    private Tutorial(Builder builder) {
+        this.id = builder.id;
+        this.classSubjectCode = builder.classSubjectCode;
+        this.classNumericCode = builder.classNumericCode;
+        this.title = builder.title;
+        this.description = builder.description;
+        this.dateTime = builder.dateTime;
+        this.createdBy = builder.createdBy;
+        this.locationName = builder.locationName;
+        this.latitude = builder.latitude;
+        this.longitude = builder.longitude;
+        this.registeredUsers = builder.registeredUsers;
+        this.maxCapacity = builder.maxCapacity;
     }
 
+    /**
+     * Builder for constructing Tutorial instances in application code.
+     * registeredUsers defaults to null if not set, matching Firebase behaviour
+     * when no students have registered yet.
+     */
+    public static class Builder {
+
+        private String id;
+        private String classSubjectCode;
+        private String classNumericCode;
+        private String title;
+        private String description;
+        private String dateTime;
+        private String createdBy;
+        private String locationName;
+        private double latitude;
+        private double longitude;
+        private List<String> registeredUsers;
+        private int maxCapacity;
+
+        /**
+         * Sets the Firebase push-key for this tutorial. Should be called
+         * immediately after Firebase deserialisation to inject the node key,
+         * which is not stored inside the node body.
+         *
+         * @param id the Firebase push-key
+         * @return this Builder
+         */
+        public Builder id(String id) {
+            this.id = id;
+            return this;
+        }
+
+        /**
+         * Sets the alphabetic course prefix.
+         *
+         * @param classSubjectCode the subject code, e.g. "CSCI"
+         * @return this Builder
+         */
+        public Builder classSubjectCode(String classSubjectCode) {
+            this.classSubjectCode = classSubjectCode;
+            return this;
+        }
+
+        /**
+         * Sets the numeric course suffix.
+         *
+         * @param classNumericCode the numeric code, e.g. "2110"
+         * @return this Builder
+         */
+        public Builder classNumericCode(String classNumericCode) {
+            this.classNumericCode = classNumericCode;
+            return this;
+        }
+
+        /**
+         * Sets the short display name of this tutorial session.
+         *
+         * @param title the tutorial title
+         * @return this Builder
+         */
+        public Builder title(String title) {
+            this.title = title;
+            return this;
+        }
+
+        /**
+         * Sets the detailed description of this tutorial session.
+         *
+         * @param description the tutorial description
+         * @return this Builder
+         */
+        public Builder description(String description) {
+            this.description = description;
+            return this;
+        }
+
+        /**
+         * Sets the scheduled start time.
+         *
+         * @param dateTime an ISO-8601 string with timezone offset,
+         *                 e.g. "2026-03-15T14:00:00-07:00"
+         * @return this Builder
+         */
+        public Builder dateTime(String dateTime) {
+            this.dateTime = dateTime;
+            return this;
+        }
+
+        /**
+         * Sets the Firebase UID of the tutor who created this tutorial.
+         *
+         * @param createdBy the creator's UID
+         * @return this Builder
+         */
+        public Builder createdBy(String createdBy) {
+            this.createdBy = createdBy;
+            return this;
+        }
+
+        /**
+         * Sets the human-readable name of the tutorial venue.
+         *
+         * @param locationName the location name, e.g. "Goldberg"
+         * @return this Builder
+         */
+        public Builder locationName(String locationName) {
+            this.locationName = locationName;
+            return this;
+        }
+
+        /**
+         * Sets the latitude of the tutorial venue in decimal degrees.
+         *
+         * @param latitude the latitude
+         * @return this Builder
+         */
+        public Builder latitude(double latitude) {
+            this.latitude = latitude;
+            return this;
+        }
+
+        /**
+         * Sets the longitude of the tutorial venue in decimal degrees.
+         *
+         * @param longitude the longitude
+         * @return this Builder
+         */
+        public Builder longitude(double longitude) {
+            this.longitude = longitude;
+            return this;
+        }
+
+        /**
+         * Sets the list of Firebase UIDs of students registered for this tutorial.
+         *
+         * @param registeredUsers list of UIDs; may be null
+         * @return this Builder
+         */
+        public Builder registeredUsers(List<String> registeredUsers) {
+            this.registeredUsers = registeredUsers;
+            return this;
+        }
+
+        /**
+         * Sets the max capacity of students who can register for this tutorial
+         *
+         * @param maxCapacity the max capacity
+         * @return this Builder
+         */
+        public Builder maxCapacity(int maxCapacity) {
+            this.maxCapacity = maxCapacity;
+            return this;
+        }
+
+        /**
+         * Constructs and returns the Tutorial with the values set on this Builder.
+         *
+         * @return a new Tutorial instance
+         */
+        public Tutorial build() {
+            return new Tutorial(this);
+        }
+    }
 
     /**
      * Returns the Firebase push-key for this tutorial.
@@ -193,6 +347,12 @@ public class Tutorial {
      */
     public List<String> getRegisteredUsers() { return registeredUsers; }
 
+    /**
+     * Returns the max capacity
+     *
+     * @return the max capacity
+     */
+    public int getMaxCapacity() { return maxCapacity; }
 
     /**
      * Sets the Firebase push-key for this tutorial. Should be called
@@ -273,4 +433,12 @@ public class Tutorial {
      * @param registeredUsers list of UIDs; may be null
      */
     public void setRegisteredUsers(List<String> registeredUsers) { this.registeredUsers = registeredUsers; }
+
+    /**
+     * Sets the max capacity of students who can register for this tutorial
+     *
+     * @param capacity the max capacity
+     */
+    public void setCapacity(int capacity) { this.maxCapacity = capacity; }
+
 }

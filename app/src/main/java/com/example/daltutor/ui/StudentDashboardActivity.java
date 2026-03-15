@@ -20,13 +20,12 @@ import com.google.firebase.database.FirebaseDatabase;
 
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    private AuthRepository authRepository;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_student_dashboard);
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -34,11 +33,13 @@ public class StudentDashboardActivity extends AppCompatActivity {
             return insets;
         });
 
-        authRepository = new FirebaseAuthRepository(
+
+        AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
+
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -47,8 +48,8 @@ public class StudentDashboardActivity extends AppCompatActivity {
             }
         });
 
-        Button logoutBtn = findViewById(R.id.btnLogout);
 
+        Button logoutBtn = findViewById(R.id.btnLogout);
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
 
@@ -57,5 +58,18 @@ public class StudentDashboardActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+
+
+        Button dummySessionCard = findViewById(R.id.session_card_item);
+        if (dummySessionCard != null) {
+            dummySessionCard.setOnClickListener(v -> {
+
+                Intent intent = new Intent(StudentDashboardActivity.this, TutorialDetailActivity.class);
+
+                intent.putExtra("SESSION_ID", "tutorial_001");
+
+                startActivity(intent);
+            });
+        }
     }
 }

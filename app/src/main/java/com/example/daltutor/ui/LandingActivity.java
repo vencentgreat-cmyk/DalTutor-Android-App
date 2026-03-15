@@ -3,7 +3,6 @@ package com.example.daltutor.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,9 +13,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.daltutor.R;
 
 public class LandingActivity extends AppCompatActivity {
-    private TextView welcomeMessage;
-    private Button signupButton;
-    private Button loginButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,9 +25,8 @@ public class LandingActivity extends AppCompatActivity {
             return insets;
         });
 
-        welcomeMessage = findViewById(R.id.welcome_message);
-        signupButton = findViewById(R.id.signup_button);
-        loginButton = findViewById(R.id.login_button);
+        Button signupButton = findViewById(R.id.signup_button);
+        Button loginButton = findViewById(R.id.login_button);
 
         loginButton.setOnClickListener(v -> {
             Intent intent = new Intent(LandingActivity.this, LoginActivity.class);

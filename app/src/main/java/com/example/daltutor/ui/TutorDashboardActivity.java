@@ -1,5 +1,7 @@
 package com.example.daltutor.ui;
 
+import static com.example.daltutor.R.*;
+
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
@@ -20,8 +22,6 @@ import com.google.firebase.database.FirebaseDatabase;
 
 public class TutorDashboardActivity extends AppCompatActivity {
 
-    private AuthRepository authRepository;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,7 +33,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
             return insets;
         });
 
-        authRepository = new FirebaseAuthRepository(
+        AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
@@ -50,11 +50,19 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
-
+            // Logout user
             Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
+        });
+
+        Button viewSessionsBtn = findViewById(R.id.btnViewSession);
+
+        viewSessionsBtn.setOnClickListener(v -> {
+            // Display the list of sessions owned by the tutor
+            Intent intent = new Intent(TutorDashboardActivity.this, SessionListActivity.class);
+            startActivity(intent);
         });
     }
 }

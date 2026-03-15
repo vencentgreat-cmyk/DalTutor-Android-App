@@ -47,6 +47,8 @@ dependencies {
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
+    implementation libs.play.services.location
+    implementation libs.recyclerview
     testImplementation libs.constraintlayout
     testImplementation libs.constraintlayout.core
     implementation libs.google.firebase.database
@@ -88,5 +90,6 @@ dependencies {
     testImplementation libs.arch.core.testing
     testImplementation libs.emoji2
     testImplementation libs.emoji2.views.helper
+    androidTestImplementation libs.awaitility
 
 }
