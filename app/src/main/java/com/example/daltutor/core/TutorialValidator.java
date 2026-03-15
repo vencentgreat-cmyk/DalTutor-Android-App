@@ -1,10 +1,7 @@
 package com.example.daltutor.core;
-    
+
 import java.time.OffsetDateTime;
 
-/**
- * Business logic for tutorial registration.
- */
 public class TutorialValidator {
     /**
      * Checks if a tutorial has reached its capacity.
@@ -13,7 +10,6 @@ public class TutorialValidator {
      * @return true if the tutorial is full, false otherwise.
      */
     public static boolean isFull(int current, int capacity) {
-        // Must be >= to satisfy the test case where 10/10 is full
         return current >= capacity;
     }
 
@@ -42,18 +38,29 @@ public class TutorialValidator {
     }
 
     public ValidationResult validateCapacity(int currentStudents, int maxCapacity) {
-        return null;
+        if (currentStudents >= maxCapacity) {
+            return ValidationResult.failure("Tutorial is at full capacity.");
+        }
+        return ValidationResult.success();
     }
 
-    public ValidationResult validateTutorialId(Object o) {
-        return null;
+    public ValidationResult validateTutorialId(Object tutorialId) {
+        if (tutorialId == null) {
+            return ValidationResult.failure("Tutorial ID cannot be null.");
+        }
+        if (tutorialId instanceof String && ((String) tutorialId).trim().isEmpty()) {
+            return ValidationResult.failure("Tutorial ID cannot be empty.");
+        }
+        return ValidationResult.success();
     }
 
-    public ValidationResult validateUserRole(String student) {
-        return null;
+    public ValidationResult validateUserRole(String role) {
+        if ("student".equalsIgnoreCase(role)) {
+            return ValidationResult.success();
+        }
+        return ValidationResult.failure("Only students can register for a tutorial.");
     }
 
-    // simple custom object for ValidationResult
     public static final class ValidationResult {
         private final boolean valid;
         private final String  errorMessage;
@@ -63,10 +70,20 @@ public class TutorialValidator {
             this.errorMessage = errorMessage;
         }
 
-        public static ValidationResult success()               { return new ValidationResult(true,  null); }
-        public static ValidationResult failure(String message) { return new ValidationResult(false, message); }
+        public static ValidationResult success() {
+            return new ValidationResult(true, null);
+        }
 
-        public boolean isValid()         { return valid; }
-        public String  getErrorMessage() { return errorMessage; }
+        public static ValidationResult failure(String message) {
+            return new ValidationResult(false, message);
+        }
+
+        public boolean isValid() {
+            return valid;
+        }
+
+        public String getErrorMessage() {
+            return errorMessage;
+        }
     }
 }

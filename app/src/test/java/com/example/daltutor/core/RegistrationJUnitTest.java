@@ -22,7 +22,7 @@ public class RegistrationJUnitTest {
         validator = new TutorialValidator();
     }
 
-    @Ignore("Red Phase: Implementation pending")
+    // @Ignore("Red Phase: Implementation pending")
     @Test
     public void testIsTutorialFull_atCapacity_returnsFailure() {
         int currentStudents = 15;
@@ -31,7 +31,7 @@ public class RegistrationJUnitTest {
         assertFalse(result.isValid());
     }
 
-    @Ignore("Red Phase: Implementation pending")
+    // @Ignore("Red Phase: Implementation pending")
     @Test
     public void testIsTutorialFull_belowCapacity_returnsSuccess() {
         int currentStudents = 5;
@@ -40,14 +40,14 @@ public class RegistrationJUnitTest {
         assertTrue(result.isValid());
     }
 
-    @Ignore("Red Phase: Implementation pending")
+    // @Ignore("Red Phase: Implementation pending")
     @Test
     public void testRegistration_invalidTutorialId_returnsFailure() {
         ValidationResult result = validator.validateTutorialId(null);
         assertFalse(result.isValid());
     }
 
-    @Ignore("Red Phase: Implementation pending")
+    // @Ignore("Red Phase: Implementation pending")
     @Test
     public void testRegistration_userRoleValidation() {
         assertTrue(validator.validateUserRole("student").isValid());
