@@ -49,6 +49,12 @@
             android:text="Sort Distance" />
     </LinearLayout>
 
+    <Button
+        android:id="@+id/btnShowMap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Show on Map" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTutorials"
         android:layout_width="match_parent"
