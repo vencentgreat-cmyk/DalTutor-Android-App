@@ -75,4 +75,12 @@ public class FirebaseTutorialRepository implements TutorialRepository {
             newRef.setValue(tutorial);
         }
     }
+
+    public void registerUserForTutorial(String tutorialId, String studentId) {
+        // TODO
+    }
+
+    public void getTutorial(String tutorialId) {
+        // TODO
+    }
 }

@@ -154,6 +154,30 @@ public class TutorialValidator {
         return ValidationResult.success();
     }
 
+    public ValidationResult validateCapacity(int currentStudents, int maxCapacity) {
+        if (currentStudents >= maxCapacity) {
+            return ValidationResult.failure("Tutorial is at full capacity.");
+        }
+        return ValidationResult.success();
+    }
+
+    public ValidationResult validateTutorialId(Object tutorialId) {
+        if (tutorialId == null) {
+            return ValidationResult.failure("Tutorial ID cannot be null.");
+        }
+        if (tutorialId instanceof String && ((String) tutorialId).trim().isEmpty()) {
+            return ValidationResult.failure("Tutorial ID cannot be empty.");
+        }
+        return ValidationResult.success();
+    }
+
+    public ValidationResult validateUserRole(String role) {
+        if ("student".equalsIgnoreCase(role)) {
+            return ValidationResult.success();
+        }
+        return ValidationResult.failure("Only students can register for a tutorial.");
+    }
+
     /**
      * Holds the result of a validation check.
      */

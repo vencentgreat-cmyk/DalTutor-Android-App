@@ -64,14 +64,14 @@
         <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true"/>
-
-        <activity android:name=".ui.TutorialDetailActivity" />
-
         <activity
             android:name=".ui.TutorialSearchActivity"
             android:exported="false" />
-        <activity android:name=".ui.CreateTutorialActivity" />
-
+        <activity 
+            android:name=".ui.CreateTutorialActivity" />
+        <activity 
+            android:name=".ui.TutorialDetailActivity" 
+            android:exported="false" />
     </application>
 
 </manifest>

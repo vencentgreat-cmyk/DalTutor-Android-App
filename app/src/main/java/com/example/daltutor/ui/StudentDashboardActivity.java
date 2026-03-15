@@ -26,13 +26,11 @@ public class StudentDashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_student_dashboard);
 
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
 
         AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
@@ -40,14 +38,12 @@ public class StudentDashboardActivity extends AppCompatActivity {
                 this
         );
 
-
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 // blocks back button
             }
         });
-
 
         Button logoutBtn = findViewById(R.id.btnLogout);
         logoutBtn.setOnClickListener(v -> {
@@ -59,15 +55,14 @@ public class StudentDashboardActivity extends AppCompatActivity {
             finish();
         });
 
-
         Button dummySessionCard = findViewById(R.id.session_card_item);
         if (dummySessionCard != null) {
             dummySessionCard.setOnClickListener(v -> {
+                //fake data so it doesn't crash trying to fetch "tutorial_001"
+                TutorialDetailActivity.setUseFakeDataForTests(true);
 
                 Intent intent = new Intent(StudentDashboardActivity.this, TutorialDetailActivity.class);
-
                 intent.putExtra("SESSION_ID", "tutorial_001");
-
                 startActivity(intent);
             });
         }
