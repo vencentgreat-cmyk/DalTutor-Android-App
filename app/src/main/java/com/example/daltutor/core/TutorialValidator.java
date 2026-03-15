@@ -41,6 +41,18 @@ public class TutorialValidator {
         return ValidationResult.success();
     }
 
+    public ValidationResult validateCapacity(int currentStudents, int maxCapacity) {
+        return null;
+    }
+
+    public ValidationResult validateTutorialId(Object o) {
+        return null;
+    }
+
+    public ValidationResult validateUserRole(String student) {
+        return null;
+    }
+
     // simple custom object for ValidationResult
     public static final class ValidationResult {
         private final boolean valid;
