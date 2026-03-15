@@ -10,16 +10,28 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Firebase implementation of TutorialRegistration.
+ * Registers a user to a tutorial session stored in the Firebase Realtime Database.
+ */
 public class FirebaseTutorialRegistration implements TutorialRegistration {
     private final DatabaseReference tutorialRef;
     private final String userID;
 
+    /**
+     * @param database   the Firebase database instance
+     * @param tutorialID the ID of the tutorial to register for
+     * @param userID     the UID of the user registering
+     */
     public FirebaseTutorialRegistration(FirebaseDatabase database, String tutorialID, String userID) {
         if (tutorialID == null) throw new IllegalArgumentException("Tutorial ID required");
         this.tutorialRef = database.getReference().child("tutorials").child(tutorialID);
         this.userID = userID;
     }
 
+    /**
+     * Initiates registration by checking tutorial capacity.
+     */
     @Override
     public void register() {
         getTutorialCapacity();
