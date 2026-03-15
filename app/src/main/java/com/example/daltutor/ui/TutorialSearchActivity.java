@@ -2,6 +2,7 @@ package com.example.daltutor.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -14,8 +15,10 @@ import com.example.daltutor.R;
 import com.example.daltutor.core.TutorialSearchFilter;
 import com.example.daltutor.data.FirebaseTutorialRepository;
 import com.example.daltutor.data.TutorialRepository;
+import com.example.daltutor.model.SearchResult;
 import com.example.daltutor.model.Tutorial;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +34,7 @@ public class TutorialSearchActivity extends AppCompatActivity {
     Button btnSearch;
     Button btnSortDate;
     Button btnSortDistance;
+    Button btnShowMap;
     RecyclerView rvTutorials;
 
     private TutorialSearchViewModel viewModel;
@@ -54,6 +58,7 @@ public class TutorialSearchActivity extends AppCompatActivity {
         btnSearch       = findViewById(R.id.btnSearch);
         btnSortDate     = findViewById(R.id.btnSortDate);
         btnSortDistance = findViewById(R.id.btnSortDistance);
+        btnShowMap      = findViewById(R.id.btnShowMap);
         rvTutorials     = findViewById(R.id.rvTutorials);
 
         setupRecyclerView();
@@ -120,6 +125,26 @@ public class TutorialSearchActivity extends AppCompatActivity {
             double lat = 0.0;
             double lng = 0.0;
             viewModel.sortByDistance(currentTutorials, lat, lng);
+        });
+
+        btnShowMap.setOnClickListener(v -> {
+            List<SearchResult> results = new ArrayList<>();
+
+            for (Tutorial t : currentTutorials) {
+                SearchResult sr = new SearchResult(
+                        t.getId(),
+                        t.getTitle(),
+                        t.getLocationName(),
+                        t.getDescription(),
+                        t.getLatitude(),
+                        t.getLongitude()
+                );
+                results.add(sr);
+            }
+
+            Intent intent = new Intent(TutorialSearchActivity.this, MapsActivity.class);
+            intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, (Serializable) results);
+            startActivity(intent);
         });
     }
 }

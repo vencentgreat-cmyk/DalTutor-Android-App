@@ -15,6 +15,7 @@ import android.os.Parcelable;
 
 import com.example.daltutor.R;
 import com.example.daltutor.model.SearchResult;
+import com.google.android.gms.location.CurrentLocationRequest;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -115,11 +116,12 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
                     PERMISSIONS_REQUEST_CODE);
             return;
         }
+
         fusedLocationClient.getLastLocation()
                 .addOnSuccessListener(this, location -> {
                     if (location != null) {
                         LatLng currentLocation = new LatLng(location.getLatitude(), location.getLongitude());
-                        mMap.moveCamera(CameraUpdateFactory.newLatLng(currentLocation));
+                        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLocation, 10.0f));
                     }
                 });
     }
@@ -153,14 +155,5 @@ public class MapsActivity extends FragmentActivity implements OnMapReadyCallback
                 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             centerMapLocation();
         }
-    }
-
-    /**
-     * Launches this activity with a list of search results to display on the map.
-     */
-    public void startActivity(Context context, List<SearchResult> results) {
-        Intent intent = new Intent(context, MapsActivity.class);
-        intent.putExtra(MapsActivity.EXTRA_SEARCH_RESULTS, (Parcelable) results);
-        startActivity(intent);
     }
 }
