@@ -105,24 +105,6 @@ public class FirebaseTutorialRepositoryTest {
         verify(mockPushRef).setValue(any(), any(DatabaseReference.CompletionListener.class));
     }
 
-    @Ignore("Red Phase: Implementation pending")
-    @Test
-    public void registerUserForTutorial_updatesCorrectFirebasePath() {
-        String tutorialId = "TUT_999";
-        String studentId = "STUDENT_123";
-        repository.registerUserForTutorial(tutorialId, studentId);
-        verify(mockTutorialsRef).child(tutorialId);
-        verify(mockSpecificUserRef).setValue(true);
-    }
-
-    @Ignore("Red Phase: Implementation pending")
-    @Test
-    public void getTutorial_targetsCorrectNode() {
-        String tutorialId = "TUT_FETCH_1";
-        repository.getTutorial(tutorialId);
-        verify(mockTutorialsRef).child(tutorialId);
-    }
-
     private Tutorial buildValidTutorial() {
         return new Tutorial.Builder()
                 .classSubjectCode("CSCI")

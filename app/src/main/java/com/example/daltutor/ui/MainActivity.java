@@ -12,9 +12,15 @@ import com.google.firebase.database.FirebaseDatabase;
 
 import com.example.daltutor.R;
 
+/**
+ * Root activity. Currently serves as the initial launch point for the app.
+ */
 public class MainActivity extends AppCompatActivity {
     FirebaseDatabase database = null;
 
+    /**
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
