@@ -1,8 +1,6 @@
 package com.example.daltutor.data;
 
 import androidx.annotation.NonNull;
-
-import com.example.daltutor.core.TutorialValidator;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -12,37 +10,37 @@ import com.google.firebase.database.ValueEventListener;
 public class FirebaseTutorialRegistration implements TutorialRegistration {
     private final DatabaseReference tutorialRef;
     private final String userID;
-    private int registrationCapacity;
-    private int registrationCurrent;
-
-    public FirebaseTutorialRegistration(String tutorialID, String userID) {
-        this(FirebaseDatabase.getInstance(), tutorialID, userID);
-    }
 
     public FirebaseTutorialRegistration(FirebaseDatabase database, String tutorialID, String userID) {
+        if (tutorialID == null) throw new IllegalArgumentException("Tutorial ID required");
         this.tutorialRef = database.getReference().child("tutorials").child(tutorialID);
         this.userID = userID;
     }
 
+    @Override
     public void register() {
         getTutorialCapacity();
-        if (registrationCurrent < registrationCapacity) {
-            // TODO: Add user to the tutorial on Firebase
-        }
     }
 
+    /**
+     * Implements the required interface method.
+     * Fetches capacity and current enrollment to determine if registration can proceed.
+     */
+    @Override
     public void getTutorialCapacity() {
-        registrationCapacity = Integer.parseInt(tutorialRef.child("capacity").toString());
-        tutorialRef.child("registeredUsers").addListenerForSingleValueEvent(new ValueEventListener() {
+        tutorialRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onDataChange(DataSnapshot dataSnapshot) {
-                registrationCurrent = (int)dataSnapshot.getChildrenCount();
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Integer capacity = snapshot.child("capacity").getValue(Integer.class);
+                long currentCount = snapshot.child("registeredUsers").getChildrenCount();
+
+                if (capacity != null && currentCount < capacity) {
+                    tutorialRef.child("registeredUsers").child(userID).setValue(true);
+                }
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-                // TODO: Handle error
-            }
+            public void onCancelled(@NonNull DatabaseError error) {}
         });
     }
 }
