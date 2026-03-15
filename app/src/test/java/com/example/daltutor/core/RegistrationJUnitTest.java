@@ -1,40 +1,56 @@
 package com.example.daltutor.core;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import com.example.daltutor.core.TutorialValidator.ValidationResult;
+import org.junit.Before;
+import org.junit.Ignore; // Added import
 import org.junit.Test;
 
 /**
- * Unit tests for tutorial registration business logic.
- * This satisfies the requirement for unit-level testing (JUnit) before
- * implementation code is written.
+ * Unit tests for tutorial registration business logic (Story 5).
  */
 public class RegistrationJUnitTest {
 
-    /**
-     * Verifies that a tutorial is considered full when current enrollment
-     * meets or exceeds capacity (AC3).
-     */
-    @Test
-    public void testIsTutorialFull() {
-        // AC3: If current students >= capacity, it should be full
-        int currentStudents = 10;
-        int capacity = 10;
+    private TutorialValidator validator;
 
-        assertTrue("Tutorial should be full when current equals capacity",
-                TutorialValidator.isFull(currentStudents, capacity));
+    @Before
+    public void setUp() {
+        validator = new TutorialValidator();
     }
 
-    /**
-     * Verifies that a tutorial is not full when enrollment is below capacity.
-     * This ensures the logic doesn't prematurely block registrations.
-     */
+    // @Ignore("Red Phase: Implementation pending")
     @Test
-    public void testIsTutorialNotFull() {
-        int currentStudents = 5;
-        int capacity = 10;
+    public void testIsTutorialFull_atCapacity_returnsFailure() {
+        int currentStudents = 15;
+        int maxCapacity = 15;
+        ValidationResult result = validator.validateCapacity(currentStudents, maxCapacity);
+        assertFalse(result.isValid());
+    }
 
-        assertFalse("Tutorial should not be full when below capacity",
-                TutorialValidator.isFull(currentStudents, capacity));
+    // @Ignore("Red Phase: Implementation pending")
+    @Test
+    public void testIsTutorialFull_belowCapacity_returnsSuccess() {
+        int currentStudents = 5;
+        int maxCapacity = 10;
+        ValidationResult result = validator.validateCapacity(currentStudents, maxCapacity);
+        assertTrue(result.isValid());
+    }
+
+    // @Ignore("Red Phase: Implementation pending")
+    @Test
+    public void testRegistration_invalidTutorialId_returnsFailure() {
+        ValidationResult result = validator.validateTutorialId(null);
+        assertFalse(result.isValid());
+    }
+
+    // @Ignore("Red Phase: Implementation pending")
+    @Test
+    public void testRegistration_userRoleValidation() {
+        assertTrue(validator.validateUserRole("student").isValid());
+        assertFalse(validator.validateUserRole("tutor").isValid());
     }
 }
