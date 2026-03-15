@@ -12,16 +12,20 @@ import com.example.daltutor.R;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.core.TutorialSession;
 import com.example.daltutor.data.FirebaseTutorialRegistration;
-import com.example.daltutor.data.TutorialFetcher;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
+
 /**
- * Displays the details of a single tutorial session fetched from Firebase.
+ * Displays the details of a single tutorial session.
+ * Detail data is passed via intent extras from TutorialSearchActivity,
+ * avoiding a redundant Firebase fetch for data already loaded in the list.
  */
 public class TutorialDetailActivity extends AppCompatActivity {
 
-    private String tutorialID = "TUT_001"; // Temp ID for testing until Story 2 is merged
+    private String tutorialID = "TUT_001";
     private Button registerButton;
     private TextView tvStatusMessage;
     private FirebaseAuthRepository authRepository;
@@ -32,9 +36,13 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private TextView textError;
     private TextView textTitle;
-    private TextView textTutorName;
+    private TextView textCourseCode;
+    private TextView textDescription;
     private TextView textDateTime;
     private TextView textLocation;
+
+    private static final DateTimeFormatter DISPLAY_FORMAT =
+            DateTimeFormatter.ofPattern("MMM d, yyyy  h:mm a");
 
     /**
      * Inflates the layout, wires up the register button, and fetches tutorial details
@@ -52,7 +60,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         bindViews();
         showLoading();
 
-        registerButton = findViewById(R.id.tutorialRegisterButton);
+        registerButton  = findViewById(R.id.tutorialRegisterButton);
         tvStatusMessage = findViewById(R.id.tvStatusMessage);
 
         authRepository = new FirebaseAuthRepository(
@@ -64,37 +72,33 @@ public class TutorialDetailActivity extends AppCompatActivity {
         registerButton.setOnClickListener(v -> {
             String scenario = getIntent().getStringExtra("TEST_SCENARIO");
 
-            // Handle specific UI test scenarios to bypass Auth requirements
             if ("NOT_FOUND".equals(scenario)) {
-                tvStatusMessage.setText("Tutorial Not Found");
+                tvStatusMessage.setText(R.string.tutorial_not_found);
             } else if ("FULL".equals(scenario)) {
-                tvStatusMessage.setText("Tutorial Full");
+                tvStatusMessage.setText(R.string.tutorial_full);
             } else if ("SUCCESS".equals(scenario)) {
-                tvStatusMessage.setText("Registration Successful!");
+                tvStatusMessage.setText(R.string.registration_successful);
             } else {
-                // Standard production behavior
                 String uid = authRepository.getCurrentUserId();
                 if (uid != null) {
                     FirebaseTutorialRegistration registration =
                             new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
                     registration.register();
-                    tvStatusMessage.setText("Registration Successful!");
+                    tvStatusMessage.setText(R.string.registration_successful);
                 } else {
-                    tvStatusMessage.setText("Error: Not signed in");
+                    tvStatusMessage.setText(R.string.error_not_signed_in);
                 }
             }
             tvStatusMessage.setVisibility(View.VISIBLE);
         });
 
-        // --- Teammate's Data Fetching Logic ---
         String sessionId = getIntent().getStringExtra("SESSION_ID");
 
         if (sessionId == null || sessionId.trim().isEmpty()) {
             showError("Error: Missing Tutorial ID.");
             return;
         }
-        
-        // Update your temporary tutorialID to use the real one if it exists
+
         tutorialID = sessionId;
 
         if (forceErrorMode) {
@@ -115,32 +119,69 @@ public class TutorialDetailActivity extends AppCompatActivity {
             return;
         }
 
-        TutorialFetcher fetcher = new TutorialFetcher();
-        fetcher.fetchTutorialDetails(sessionId, new TutorialFetcher.FetchCallback() {
-            @Override
-            public void onSuccess(TutorialSession session) {
-                if (isFinishing() || isDestroyed()) return;
-                showSession(session);
-            }
-
-            @Override
-            public void onError(String errorMessage) {
-                if (isFinishing() || isDestroyed()) return;
-                showError(errorMessage);
-            }
-        });
+        showFromIntent();
     }
 
     /**
      * Binds all view references from the layout to their corresponding fields.
      */
     private void bindViews() {
-        progressBar = findViewById(R.id.detail_progress_bar);
-        textError = findViewById(R.id.detail_text_error);
-        textTitle = findViewById(R.id.detail_text_title);
-        textTutorName = findViewById(R.id.detail_text_tutor_name);
-        textDateTime = findViewById(R.id.detail_text_date_time);
-        textLocation = findViewById(R.id.detail_text_location);
+        progressBar     = findViewById(R.id.detail_progress_bar);
+        textError       = findViewById(R.id.detail_text_error);
+        textCourseCode  = findViewById(R.id.detail_text_course_code);
+        textDescription = findViewById(R.id.detail_text_description);
+        textDateTime    = findViewById(R.id.detail_text_date_time);
+        textLocation    = findViewById(R.id.detail_text_location);
+        textTitle = findViewById(R.id.detail_tutorial_title);
+    }
+
+    /**
+     * Populates the detail views from intent extras passed by TutorialSearchActivity.
+     */
+    private void showFromIntent() {
+        String title        = getIntent().getStringExtra("TITLE");
+        String courseCode   = getIntent().getStringExtra("COURSE_CODE");
+        String description  = getIntent().getStringExtra("DESCRIPTION");
+        String rawDateTime  = getIntent().getStringExtra("DATE_TIME");
+        String locationName = getIntent().getStringExtra("LOCATION_NAME");
+
+        progressBar.setVisibility(View.GONE);
+        textError.setVisibility(View.GONE);
+
+        textTitle.setVisibility(View.VISIBLE);
+        textCourseCode.setVisibility(View.VISIBLE);
+        textDescription.setVisibility(View.VISIBLE);
+        textDateTime.setVisibility(View.VISIBLE);
+        textLocation.setVisibility(View.VISIBLE);
+
+        textTitle.setText(title);
+        textCourseCode.setText(courseCode);
+        textDescription.setText(description);
+        textDateTime.setText(parseDateTime(rawDateTime));
+        textLocation.setText(locationName);
+    }
+
+    /**
+     * Populates the detail views from a TutorialSession.
+     * Used by the fake data test path only.
+     *
+     * @param session the TutorialSession whose details should be displayed
+     */
+    private void showSession(TutorialSession session) {
+        progressBar.setVisibility(View.GONE);
+        textError.setVisibility(View.GONE);
+
+        textTitle.setVisibility(View.VISIBLE);
+        textCourseCode.setVisibility(View.VISIBLE);
+        textDescription.setVisibility(View.VISIBLE);
+        textDateTime.setVisibility(View.VISIBLE);
+        textLocation.setVisibility(View.VISIBLE);
+
+        textTitle.setText(session.getTitle());
+        textCourseCode.setText(session.getTitle());
+        textDescription.setText(session.getTutorName());
+        textDateTime.setText(parseDateTime(session.getDateTime()));
+        textLocation.setText(session.getLocationName());
     }
 
     /**
@@ -150,37 +191,14 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private void showLoading() {
         progressBar.setVisibility(View.VISIBLE);
         textError.setVisibility(View.GONE);
-        textTitle.setVisibility(View.GONE);
-        textTutorName.setVisibility(View.GONE);
+        textCourseCode.setVisibility(View.GONE);
+        textDescription.setVisibility(View.GONE);
         textDateTime.setVisibility(View.GONE);
         textLocation.setVisibility(View.GONE);
     }
 
     /**
-     * Populates and displays the tutorial detail views with data from the
-     * given session, hiding the progress bar and any error message.
-     *
-     * @param session the TutorialSession whose details should be displayed
-     */
-    private void showSession(TutorialSession session) {
-        progressBar.setVisibility(View.GONE);
-        textError.setVisibility(View.GONE);
-
-        textTitle.setVisibility(View.VISIBLE);
-        textTutorName.setVisibility(View.VISIBLE);
-        textDateTime.setVisibility(View.VISIBLE);
-        textLocation.setVisibility(View.VISIBLE);
-
-        textTitle.setText(session.getTitle());
-        // Updated to use getCreatedBy() from the new TutorialSession model
-        textTutorName.setText("Tutor: " + session.getTutorName());
-        textDateTime.setText(session.getDateTime());
-        textLocation.setText(session.getLocationName());
-    }
-
-    /**
-     * Displays an error message to the user, hiding the progress bar and
-     * all content views.
+     * Displays an error message, hiding the progress bar and all content views.
      *
      * @param message the error message to display
      */
@@ -189,26 +207,27 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textError.setVisibility(View.VISIBLE);
         textError.setText(message);
 
-        textTitle.setVisibility(View.GONE);
-        textTutorName.setVisibility(View.GONE);
+        textCourseCode.setVisibility(View.GONE);
+        textDescription.setVisibility(View.GONE);
         textDateTime.setVisibility(View.GONE);
         textLocation.setVisibility(View.GONE);
     }
 
-    /**
-     * Returns whether the activity is currently configured to use fake data
-     * instead of fetching from Firebase.
-     *
-     * @return true if fake data mode is enabled
-     */
-    public static boolean isUseFakeDataForTests() {
-        return useFakeDataForTests;
+    private String parseDateTime(String isoString) {
+        if (isoString == null || isoString.isEmpty()) return "";
+        try {
+            return OffsetDateTime.parse(isoString).format(DISPLAY_FORMAT);
+        } catch (Exception e) {
+            return isoString;
+        }
     }
 
     /**
-     * Sets whether the activity should use fake data instead of fetching
-     * from Firebase. Intended for use in instrumented tests only.
-     *
+     * @return true if fake data mode is enabled
+     */
+    public static boolean isUseFakeDataForTests() { return useFakeDataForTests; }
+
+    /**
      * @param useFakeDataForTests true to enable fake data mode
      */
     public static void setUseFakeDataForTests(boolean useFakeDataForTests) {
@@ -216,20 +235,11 @@ public class TutorialDetailActivity extends AppCompatActivity {
     }
 
     /**
-     * Returns whether the activity is currently configured to simulate a
-     * Firebase fetch error.
-     *
      * @return true if error mode is enabled
      */
-    public static boolean isForceErrorMode() {
-        return forceErrorMode;
-    }
+    public static boolean isForceErrorMode() { return forceErrorMode; }
 
     /**
-     * Sets whether the activity should simulate a Firebase fetch error
-     * instead of attempting a real network request. Intended for use in
-     * instrumented tests only.
-     *
      * @param forceErrorMode true to enable forced error mode
      */
     public static void setForceErrorMode(boolean forceErrorMode) {

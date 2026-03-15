@@ -6,6 +6,8 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Firebase implementation of TutorialRegistration that registers a user for a tutorial
@@ -27,7 +29,7 @@ public class FirebaseTutorialRegistration implements TutorialRegistration {
     }
 
     /**
-     * Initiates the registration process for the user by checking tutorial capacity.
+     * Initiates registration by checking tutorial capacity.
      */
     @Override
     public void register() {
@@ -37,17 +39,29 @@ public class FirebaseTutorialRegistration implements TutorialRegistration {
     /**
      * Fetches the tutorial's capacity and current enrollment count from Firebase.
      * If space is available, registers the user under the tutorial's registeredUsers node.
+     * Reads the tutorial's maxCapacity and registeredUsers list, then registers
+     * the user if the tutorial has capacity and they aren't already registered.
      */
     @Override
     public void getTutorialCapacity() {
         tutorialRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                Integer capacity = snapshot.child("capacity").getValue(Integer.class);
-                long currentCount = snapshot.child("registeredUsers").getChildrenCount();
+                Integer maxCapacity = snapshot.child("maxCapacity").getValue(Integer.class);
+                DataSnapshot registeredSnapshot = snapshot.child("registeredUsers");
 
-                if (capacity != null && currentCount < capacity) {
-                    tutorialRef.child("registeredUsers").child(userID).setValue(true);
+                List<String> registeredUsers = new ArrayList<>();
+                for (DataSnapshot userSnapshot : registeredSnapshot.getChildren()) {
+                    String uid = userSnapshot.getValue(String.class);
+                    if (uid != null) registeredUsers.add(uid);
+                }
+
+                boolean isFull = maxCapacity != null && registeredUsers.size() >= maxCapacity;
+                boolean alreadyRegistered = registeredUsers.contains(userID);
+
+                if (!isFull && !alreadyRegistered) {
+                    registeredUsers.add(userID);
+                    tutorialRef.child("registeredUsers").setValue(registeredUsers);
                 }
             }
 

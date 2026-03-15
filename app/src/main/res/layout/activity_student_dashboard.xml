@@ -18,8 +18,10 @@
         android:text="@string/STUDENT_DASHBOARD_ROLE"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.403"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
 
     <Button
         android:id="@+id/btnLogout"
@@ -29,13 +31,25 @@
         tools:ignore="MissingConstraints" />
 
     <Button
-        android:id="@+id/session_card_item"
+        android:id="@+id/search_tutorials_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Dummy Session Card (For Test)"
-        app:layout_constraintTop_toBottomOf="@+id/btnLogout"
+        android:layout_marginStart="116dp"
+        android:layout_marginTop="32dp"
+        android:text="@string/search_tutorials"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="50dp"
-        android:layout_marginStart="50dp" />
+        app:layout_constraintTop_toBottomOf="@+id/studentDashboardTitle" />
+
+    <!--    <Button-->
+<!--        android:id="@+id/session_card_item"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Dummy Session Card (For Test)"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/btnLogout"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        android:layout_marginTop="50dp"-->
+<!--        android:layout_marginStart="50dp" />-->
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

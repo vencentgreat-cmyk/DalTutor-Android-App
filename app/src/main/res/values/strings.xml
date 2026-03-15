@@ -58,5 +58,8 @@
     <string name="no_student_text">No Students</string>
     <string name="view_sessions">View My Sessions</string>
     <string name="display_session_header">My Upcoming Sessions</string>
+    <string name="search_tutorials">Search for Tutorials</string>
+    <string name="error_not_signed_in">Error: Not signed in</string>
+    <string name="registration_successful">Registration Successful!</string>
     <string name="no_tutorials">No tutorials</string>
 </resources>
