@@ -36,4 +36,10 @@
     <item name="til_tutorial_room" type="id" />
     <item name="et_tutorial_building" type="id" />
     <item name="et_tutorial_room" type="id" />
+    <item name="search_tutorials_btn" type="id" />
+    <item name="tvCourseCode" type="id" />
+    <item name="tvSubjectMatter" type="id" />
+    <item name="tvDateTime" type="id" />
+    <item name="tvDistance" type="id" />
+    <item name="tvLocationName" type="id" />
 </resources>

@@ -55,16 +55,23 @@ public class StudentDashboardActivity extends AppCompatActivity {
             finish();
         });
 
-        Button dummySessionCard = findViewById(R.id.session_card_item);
-        if (dummySessionCard != null) {
-            dummySessionCard.setOnClickListener(v -> {
-                //fake data so it doesn't crash trying to fetch "tutorial_001"
-                TutorialDetailActivity.setUseFakeDataForTests(true);
+        Button navigateToTutorialSearch = findViewById(R.id.search_tutorials_btn);
+        navigateToTutorialSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(StudentDashboardActivity.this, TutorialSearchActivity.class);
+            startActivity(intent);
+        });
 
-                Intent intent = new Intent(StudentDashboardActivity.this, TutorialDetailActivity.class);
-                intent.putExtra("SESSION_ID", "tutorial_001");
-                startActivity(intent);
-            });
-        }
+
+//        Button dummySessionCard = findViewById(R.id.session_card_item);
+//        if (dummySessionCard != null) {
+//            dummySessionCard.setOnClickListener(v -> {
+//                //fake data so it doesn't crash trying to fetch "tutorial_001"
+//                TutorialDetailActivity.setUseFakeDataForTests(true);
+//
+//                Intent intent = new Intent(StudentDashboardActivity.this, TutorialDetailActivity.class);
+//                intent.putExtra("SESSION_ID", "tutorial_001");
+//                startActivity(intent);
+//            });
+//        }
     }
 }

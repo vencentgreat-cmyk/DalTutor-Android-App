@@ -3,9 +3,20 @@ package com.example.daltutor.ui;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.daltutor.R;
+import com.example.daltutor.core.TutorialSearchFilter;
+import com.example.daltutor.data.FirebaseTutorialRepository;
+import com.example.daltutor.data.TutorialRepository;
+import com.example.daltutor.model.Tutorial;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Interface for searching and sorting available tutorials.
@@ -21,8 +32,14 @@ public class TutorialSearchActivity extends AppCompatActivity {
     Button btnSortDistance;
     RecyclerView rvTutorials;
 
+    private TutorialSearchViewModel viewModel;
+    private TutorialAdapter adapter;
+
+    // Cached list so sort buttons have something to work with
+    private List<Tutorial> currentTutorials = new ArrayList<>();
+
     /**
-     * Initializes the activity, binds UI elements, and sets listeners.
+     * Initializes the activity, binds UI elements, wires the ViewModel, and sets listeners.
      * @param savedInstanceState the previous state of the activity.
      */
     @Override
@@ -30,12 +47,65 @@ public class TutorialSearchActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tutorial_search);
 
-        etSubjectCode = findViewById(R.id.etSubjectCode);
-        etNumericCode = findViewById(R.id.etNumericCode);
-        etKeyword = findViewById(R.id.etKeyword);
-        btnSearch = findViewById(R.id.btnSearch);
-        btnSortDate = findViewById(R.id.btnSortDate);
+        etSubjectCode   = findViewById(R.id.etSubjectCode);
+        etNumericCode   = findViewById(R.id.etNumericCode);
+        etKeyword       = findViewById(R.id.etKeyword);
+        btnSearch       = findViewById(R.id.btnSearch);
+        btnSortDate     = findViewById(R.id.btnSortDate);
         btnSortDistance = findViewById(R.id.btnSortDistance);
-        rvTutorials = findViewById(R.id.rvTutorials);
+        rvTutorials     = findViewById(R.id.rvTutorials);
+
+        setupRecyclerView();
+        setupViewModel();
+        setupListeners();
+
+        viewModel.loadTutorials();
+    }
+
+    private void setupRecyclerView() {
+        adapter = new TutorialAdapter(new ArrayList<>());
+        rvTutorials.setLayoutManager(new LinearLayoutManager(this));
+        rvTutorials.setAdapter(adapter);
+    }
+
+    private void setupViewModel() {
+        TutorialRepository repository = new FirebaseTutorialRepository();
+        TutorialSearchFilter filter   = new TutorialSearchFilter();
+
+        viewModel = new ViewModelProvider(this,
+                new TutorialSearchViewModelFactory(repository, filter))
+                .get(TutorialSearchViewModel.class);
+
+        viewModel.getTutorials().observe(this, tutorials -> {
+            currentTutorials = tutorials;
+            adapter.setTutorials(tutorials);
+        });
+
+        viewModel.getError().observe(this, error ->
+                Toast.makeText(this, error, Toast.LENGTH_SHORT).show());
+    }
+
+    private void setupListeners() {
+        btnSearch.setOnClickListener(v -> {
+            String subject = etSubjectCode.getText().toString().trim();
+            String numeric = etNumericCode.getText().toString().trim();
+            String keyword = etKeyword.getText().toString().trim();
+
+            if (!subject.isEmpty() || !numeric.isEmpty()) {
+                viewModel.searchByCourseCode(currentTutorials, subject, numeric);
+            } else if (!keyword.isEmpty()) {
+                viewModel.searchBySubjectMatter(currentTutorials, keyword);
+            }
+        });
+
+        btnSortDate.setOnClickListener(v ->
+                viewModel.sortByDateTime(currentTutorials));
+
+        btnSortDistance.setOnClickListener(v -> {
+            // TODO: replace with real device location from LocationManager/FusedLocationClient
+            double lat = 0.0;
+            double lng = 0.0;
+            viewModel.sortByDistance(currentTutorials, lat, lng);
+        });
     }
 }
