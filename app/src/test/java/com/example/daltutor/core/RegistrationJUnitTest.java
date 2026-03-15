@@ -1,13 +1,10 @@
 package com.example.daltutor.core;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import com.example.daltutor.core.TutorialValidator.ValidationResult;
 import org.junit.Before;
-import org.junit.Ignore; // Added import
 import org.junit.Test;
 
 /**

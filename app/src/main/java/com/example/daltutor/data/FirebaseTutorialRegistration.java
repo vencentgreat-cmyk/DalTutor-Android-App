@@ -66,7 +66,9 @@ public class FirebaseTutorialRegistration implements TutorialRegistration {
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {}
+            public void onCancelled(@NonNull DatabaseError error) {
+                /* do nothing */
+            }
         });
     }
 }
