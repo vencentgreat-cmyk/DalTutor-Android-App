@@ -1,5 +1,6 @@
 package com.example.daltutor.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -66,6 +67,18 @@ public class TutorialSearchActivity extends AppCompatActivity {
         adapter = new TutorialAdapter(new ArrayList<>());
         rvTutorials.setLayoutManager(new LinearLayoutManager(this));
         rvTutorials.setAdapter(adapter);
+
+        // when a user clicks on a session, send them to the session details
+        // pass it on to story 2
+        adapter.setOnTutorialClickListener(tutorial -> {
+            Intent intent = new Intent(this, TutorialDetailActivity.class);
+            intent.putExtra("SESSION_ID", tutorial.getId());
+            intent.putExtra("COURSE_CODE", tutorial.getClassSubjectCode() + " " + tutorial.getClassNumericCode());
+            intent.putExtra("DESCRIPTION", tutorial.getDescription());
+            intent.putExtra("DATE_TIME", tutorial.getDateTime());
+            intent.putExtra("LOCATION_NAME", tutorial.getLocationName());
+            startActivity(intent);
+        });
     }
 
     private void setupViewModel() {
