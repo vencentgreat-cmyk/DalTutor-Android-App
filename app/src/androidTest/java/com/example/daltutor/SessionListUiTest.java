@@ -61,14 +61,20 @@ public class SessionListUiTest {
             }
 
             @Override
-            public void fetchAllTutorials(TutorialCallback callback) { }
+            public void fetchAllTutorials(TutorialCallback callback) {
+                /* Overwritten in testing */
+            }
 
             @Override
-            public void fetchStudentsForTutorial(String tutorialId, StudentCallback callback) { }
+            public void fetchStudentsForTutorial(String tutorialId, StudentCallback callback) {
+                /* Overwritten in testing */
+            }
 
             @Override
             public void saveTutorial(Tutorial tutorial,
-                                     com.google.firebase.database.DatabaseReference.CompletionListener listener) { }
+                                     com.google.firebase.database.DatabaseReference.CompletionListener listener) {
+                /* Overwritten in testing */
+            }
         };
     }
 
@@ -80,9 +86,8 @@ public class SessionListUiTest {
         );
         ActivityScenario<SessionListActivity> scenario = ActivityScenario.launch(intent);
         scenario.onActivity(activity -> {
-            // Inject fake repository and trigger a reload
-            activity.repository = fakeRepository();
-            activity.currentUid = "fake_uid";
+            activity.setRepository(fakeRepository());
+            activity.setCurrentUid("fake_uid");
             activity.runOnUiThread(activity::loadSessions);
         });
     }

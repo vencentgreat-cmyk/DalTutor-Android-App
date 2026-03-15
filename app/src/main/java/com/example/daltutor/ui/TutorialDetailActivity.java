@@ -26,9 +26,6 @@ import java.time.format.DateTimeFormatter;
 public class TutorialDetailActivity extends AppCompatActivity {
 
     private String tutorialID = "TUT_001";
-    private Button registerButton;
-    private TextView tvStatusMessage;
-    private FirebaseAuthRepository authRepository;
 
     private static boolean useFakeDataForTests = false;
     private static boolean forceErrorMode = false;
@@ -60,10 +57,10 @@ public class TutorialDetailActivity extends AppCompatActivity {
         bindViews();
         showLoading();
 
-        registerButton  = findViewById(R.id.tutorialRegisterButton);
-        tvStatusMessage = findViewById(R.id.tvStatusMessage);
+        Button registerButton  = findViewById(R.id.tutorialRegisterButton);
+        TextView tvStatusMessage = findViewById(R.id.tvStatusMessage);
 
-        authRepository = new FirebaseAuthRepository(
+        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this

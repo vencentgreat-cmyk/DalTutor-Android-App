@@ -12,11 +12,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.daltutor.R;
+import com.example.daltutor.core.MapManager;
 import com.example.daltutor.core.TutorialSearchFilter;
 import com.example.daltutor.data.FirebaseTutorialRepository;
 import com.example.daltutor.data.TutorialRepository;
 import com.example.daltutor.model.SearchResult;
 import com.example.daltutor.model.Tutorial;
+import com.google.android.gms.location.LocationServices;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -121,10 +123,13 @@ public class TutorialSearchActivity extends AppCompatActivity {
                 viewModel.sortByDateTime(currentTutorials));
 
         btnSortDistance.setOnClickListener(v -> {
-            // TODO: replace with real device location from LocationManager/FusedLocationClient
-            double lat = 0.0;
-            double lng = 0.0;
-            viewModel.sortByDistance(currentTutorials, lat, lng);
+            MapManager mapManager = new MapManager(this,
+                    LocationServices.getFusedLocationProviderClient(this));
+            mapManager.getUserLocation(this, latLng -> {
+                double lat = latLng != null ? latLng.latitude : 0.0;
+                double lng = latLng != null ? latLng.longitude : 0.0;
+                viewModel.sortByDistance(currentTutorials, lat, lng);
+            });
         });
 
         btnShowMap.setOnClickListener(v -> {
