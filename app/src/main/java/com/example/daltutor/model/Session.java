@@ -9,6 +9,8 @@ public class Session {
     private final String date;
     private final String time;
     private final String location;
+    private final int registeredCount;
+    private final int maxCapacity;
 
     /**
      * @param name     the session name or title
@@ -21,6 +23,26 @@ public class Session {
         this.date = date;
         this.time = time;
         this.location = location;
+        this.registeredCount = 0;
+        this.maxCapacity = 100;
+    }
+
+    /**
+     * @param name     the session name or title
+     * @param date     the date of the session
+     * @param time     the time of the session
+     * @param location the location where the session takes place
+     * @param registeredCount the amount of students registered for the session
+     * @param maxCapacity the maximum capacity of students who can register
+     */
+    public Session(String name, String date, String time, String location,
+                   int registeredCount, int maxCapacity) {
+        this.name = name;
+        this.date = date;
+        this.time = time;
+        this.location = location;
+        this.registeredCount = registeredCount;
+        this.maxCapacity = maxCapacity;
     }
 
     /**
@@ -28,7 +50,10 @@ public class Session {
      */
     @Override
     public String toString() {
-        return name + "\n" + date + "\n" + time + "\n" + location;
+        String capacityStr = maxCapacity > 0
+                ? registeredCount + "/" + maxCapacity
+                : registeredCount + " registered";
+        return name + "\n" + date + " " + time + "\n" + location + "\n" + capacityStr;
     }
 
     /**

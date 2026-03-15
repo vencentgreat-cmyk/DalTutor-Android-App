@@ -55,7 +55,8 @@
     <string name="room_optional_e_g_room_307">Room (optional, e.g. Room 307)</string>
     <string name="building_e_g_goldberg_computer_science_building">Building (e.g. Goldberg Computer Science Building)</string>
     <string name="view_tutor_session">My Tutor Sessions</string>
-    <string name="no_student_text">No Student</string>
+    <string name="no_student_text">No Students</string>
     <string name="view_sessions">View My Sessions</string>
     <string name="display_session_header">My Upcoming Sessions</string>
+    <string name="no_tutorials">No tutorials</string>
 </resources>

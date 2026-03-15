@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.daltutor.R;
@@ -110,6 +111,16 @@ public class CreateTutorialActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_tutorial);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(CreateTutorialActivity.this, TutorDashboardActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            }
+        });
 
         bindViews();
         validator  = new TutorialValidator();
@@ -333,6 +344,8 @@ public class CreateTutorialActivity extends AppCompatActivity {
         repository.saveTutorial(tutorial,
                 (error, ref) -> runOnUiThread(() -> handleSaveResult(error)));
     }
+
+
 
     /**
      * Handles the Firebase save callback on the UI thread, showing a success toast
