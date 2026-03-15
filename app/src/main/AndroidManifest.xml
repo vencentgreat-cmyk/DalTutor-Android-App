@@ -72,8 +72,6 @@
         <activity 
             android:name=".ui.TutorialDetailActivity" 
             android:exported="false" />
-
->>>>>>> app/src/main/AndroidManifest.xml
     </application>
 
 </manifest>
