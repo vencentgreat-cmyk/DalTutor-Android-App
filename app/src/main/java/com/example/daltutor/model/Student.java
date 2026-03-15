@@ -5,69 +5,55 @@ import androidx.annotation.NonNull;
 import java.io.Serializable;
 
 /**
- * Class provides Student information.
- * Used to provide student information to the tutor.
+ * Represents a student registered in a tutor session.
+ * Name is derived from the user's email (local part before '@').
  */
 public class Student implements Serializable {
 
-    /** The student's name. */
+    /** The student's display name, derived from their email address. */
     private String name;
 
     /** The student's email address. */
     private String email;
 
-    /** The student's unique identifier. */
+    /** The student's Firebase user ID. */
     private String id;
+
+    /**
+     * Constructs a Student with all details except an id.
+     *
+     * @param name  the student's display name (derived from email)
+     * @param email the student's email address
+     */
+    public Student(String name, String email) {
+        this.name  = name;
+        this.email = email;
+    }
 
     /**
      * Constructs a Student with all required details.
      *
-     * @param name  the student's name
+     * @param name  the student's display name (derived from email)
      * @param email the student's email address
-     * @param id    the student's unique identifier
+     * @param id    the student's Firebase user ID
      */
     public Student(String name, String email, String id) {
-        this.name = name;
+        this.name  = name;
         this.email = email;
-        this.id = id;
+        this.id    = id;
     }
 
-    /**
-     * Returns the student's name.
-     *
-     * @return the student's name string
-     */
+    /** Returns the student's display name. */
     @NonNull
     @Override
-    public String toString() {
-        return name;
-    }
+    public String toString() { return name; }
 
-    /**
-     * Returns the student's name.
-     *
-     * @return the name string
-     */
-    public String getName() {
-        return this.name;
-    }
+    /** Returns the student's display name. */
+    public String getName()  { return name; }
 
-    /**
-     * Returns the student's email address.
-     *
-     * @return the email string
-     */
-    public String getEmail() {
-        return this.email;
-    }
+    /** Returns the student's email address. */
+    public String getEmail() { return email; }
 
-    /**
-     * Returns the student's unique identifier.
-     *
-     * @return the ID string
-     */
-    public String getId() {
-        return this.id;
-    }
-
+    /** Returns the student's Firebase user ID. */
+    public String getId()    { return id; }
 }

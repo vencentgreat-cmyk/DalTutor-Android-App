@@ -50,8 +50,18 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
-            // Logout user
+            // logout user
             Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
+
+        Button createTutorialBtn = findViewById(R.id.create_tutorial_button);
+
+        // navigate to the tutorial creation screen
+        createTutorialBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(TutorDashboardActivity.this, CreateTutorialActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
