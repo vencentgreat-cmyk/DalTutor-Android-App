@@ -161,7 +161,7 @@ public class FirebaseTutorialRepository implements TutorialRepository {
 
     /**
      * Strips everything from the '@' character onward to produce a display name.
-     * e.g. "sleepyjoe@sleep.com" → "sleepyjoe"
+     * e.g. "jimmy@dal.ca" → "jimmy"
      *
      * @param email the full email address
      * @return the local part of the email, or the full email if no '@' is present
