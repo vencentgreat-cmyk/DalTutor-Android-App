@@ -90,5 +90,6 @@ dependencies {
     testImplementation libs.arch.core.testing
     testImplementation libs.emoji2
     testImplementation libs.emoji2.views.helper
+    androidTestImplementation libs.awaitility
 
 }

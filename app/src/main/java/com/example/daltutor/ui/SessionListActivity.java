@@ -2,8 +2,6 @@ package com.example.daltutor.ui;
 
 import android.os.Bundle;
 import android.content.Intent;
-import android.os.Bundle;
-import android.util.AndroidException;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
@@ -14,15 +12,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
-import com.example.daltutor.data.Session;
-
-import com.example.daltutor.R;
+import com.example.daltutor.model.Session;
 
 import java.util.ArrayList;
 
 public class SessionListActivity extends AppCompatActivity {
-
-    private ListView listView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +28,7 @@ public class SessionListActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        listView = findViewById(R.id.session_list);
+        ListView listView = findViewById(R.id.session_list);
 
 
         // Fake data for test

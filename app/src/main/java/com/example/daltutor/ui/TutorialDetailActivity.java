@@ -11,10 +11,13 @@ import com.example.daltutor.R;
 import com.example.daltutor.core.TutorialSession;
 import com.example.daltutor.data.TutorialFetcher;
 
+/**
+ * Displays the details of a single tutorial session fetched from Firebase.
+ */
 public class TutorialDetailActivity extends AppCompatActivity {
 
-    public static boolean USE_FAKE_DATA_FOR_TESTS = false;
-    public static boolean FORCE_ERROR_MODE = false;
+    private static boolean useFakeDataForTests = false;
+    private static boolean forceErrorMode = false;
 
     private ProgressBar progressBar;
     private TextView textError;
@@ -38,12 +41,12 @@ public class TutorialDetailActivity extends AppCompatActivity {
             return;
         }
 
-        if (FORCE_ERROR_MODE) {
+        if (forceErrorMode) {
             showError("Failed to load tutorial data from Firebase.");
             return;
         }
 
-        if (USE_FAKE_DATA_FOR_TESTS) {
+        if (useFakeDataForTests) {
             TutorialSession fake = new TutorialSession(
                     sessionId,
                     "Intro to Linked Lists",
@@ -72,6 +75,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Binds all view references from the layout to their corresponding fields.
+     */
     private void bindViews() {
         progressBar = findViewById(R.id.detail_progress_bar);
         textError = findViewById(R.id.detail_text_error);
@@ -81,6 +87,10 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textLocation = findViewById(R.id.detail_text_location);
     }
 
+    /**
+     * Transitions the UI into a loading state, showing the progress bar
+     * and hiding all content and error views.
+     */
     private void showLoading() {
         progressBar.setVisibility(View.VISIBLE);
         textError.setVisibility(View.GONE);
@@ -90,6 +100,12 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textLocation.setVisibility(View.GONE);
     }
 
+    /**
+     * Populates and displays the tutorial detail views with data from the
+     * given session, hiding the progress bar and any error message.
+     *
+     * @param session the TutorialSession whose details should be displayed
+     */
     private void showSession(TutorialSession session) {
         progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.GONE);
@@ -106,6 +122,12 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textLocation.setText(session.getLocationName());
     }
 
+    /**
+     * Displays an error message to the user, hiding the progress bar and
+     * all content views.
+     *
+     * @param message the error message to display
+     */
     private void showError(String message) {
         progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.VISIBLE);
@@ -115,5 +137,46 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textTutorName.setVisibility(View.GONE);
         textDateTime.setVisibility(View.GONE);
         textLocation.setVisibility(View.GONE);
+    }
+
+    /**
+     * Returns whether the activity is currently configured to use fake data
+     * instead of fetching from Firebase.
+     *
+     * @return true if fake data mode is enabled
+     */
+    public static boolean isUseFakeDataForTests() {
+        return useFakeDataForTests;
+    }
+
+    /**
+     * Sets whether the activity should use fake data instead of fetching
+     * from Firebase. Intended for use in instrumented tests only.
+     *
+     * @param useFakeDataForTests true to enable fake data mode
+     */
+    public static void setUseFakeDataForTests(boolean useFakeDataForTests) {
+        TutorialDetailActivity.useFakeDataForTests = useFakeDataForTests;
+    }
+
+    /**
+     * Returns whether the activity is currently configured to simulate a
+     * Firebase fetch error.
+     *
+     * @return true if error mode is enabled
+     */
+    public static boolean isForceErrorMode() {
+        return forceErrorMode;
+    }
+
+    /**
+     * Sets whether the activity should simulate a Firebase fetch error
+     * instead of attempting a real network request. Intended for use in
+     * instrumented tests only.
+     *
+     * @param forceErrorMode true to enable forced error mode
+     */
+    public static void setForceErrorMode(boolean forceErrorMode) {
+        TutorialDetailActivity.forceErrorMode = forceErrorMode;
     }
 }

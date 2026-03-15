@@ -6,7 +6,6 @@ import com.example.daltutor.model.Tutorial;
 import com.example.daltutor.core.TutorialSearchFilter;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.Arrays;
@@ -50,7 +49,6 @@ public class ProximitySortTest {
 
     // AC5: Unordered tutorials are sorted nearest → farthest
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_unorderedList_returnsSortedAscending() {
         // t_close  ~0.1 km from ref, t_mid ~2 km, t_far ~200 km
         List<Tutorial> tutorials = Arrays.asList(
@@ -68,7 +66,6 @@ public class ProximitySortTest {
 
     // AC5: Tutorial at reference location has near-zero distance
     @Test
-    @Ignore("Implementation pending")
     public void haversineKm_samePoint_isZero() {
         double distance = filter.haversineKm(REF_LAT, REF_LNG, REF_LAT, REF_LNG);
 
@@ -77,7 +74,6 @@ public class ProximitySortTest {
 
     // AC5: Known geodesic distance is computed within tolerance
     @Test
-    @Ignore("Implementation pending")
     public void haversineKm_knownDistance_withinTolerance() {
         // Halifax (44.6488, -63.5752) to Dartmouth (44.6658, -63.5668) ≈ 1.97 km
         double distance = filter.haversineKm(44.6488, -63.5752, 44.6658, -63.5668);
@@ -87,7 +83,6 @@ public class ProximitySortTest {
 
     // AC5: Distance is symmetric (A→B == B→A)
     @Test
-    @Ignore("Implementation pending")
     public void haversineKm_isSymmetric() {
         double ab = filter.haversineKm(44.637, -63.587, 46.250, -63.130);
         double ba = filter.haversineKm(46.250, -63.130, 44.637, -63.587);
@@ -97,7 +92,6 @@ public class ProximitySortTest {
 
     // AC5: Single-element list is returned without crash
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_singleElement_returnsIt() {
         List<Tutorial> tutorials = Collections.singletonList(
                 makeTutorial("only", 44.637, -63.587));
@@ -110,7 +104,6 @@ public class ProximitySortTest {
 
     // AC5: Empty list returns empty result (no exception)
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_emptyList_returnsEmpty() {
         List<Tutorial> sorted = filter.sortByDistance(
                 Collections.emptyList(), REF_LAT, REF_LNG);
@@ -121,7 +114,6 @@ public class ProximitySortTest {
 
     // AC5: Sort does not mutate the original list
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_doesNotMutateSource() {
         List<Tutorial> tutorials = Arrays.asList(
                 makeTutorial("t_far",   46.250, -63.130),
@@ -136,7 +128,6 @@ public class ProximitySortTest {
 
     // AC5: Distances in sorted result are non-decreasing
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_resultDistancesNonDecreasing() {
         List<Tutorial> tutorials = Arrays.asList(
                 makeTutorial("t1", 46.250, -63.130),
@@ -157,7 +148,6 @@ public class ProximitySortTest {
 
     // AC5: Result size equals source size
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_resultSizeMatchesSource() {
         List<Tutorial> tutorials = Arrays.asList(
                 makeTutorial("t1", 44.637, -63.587),
@@ -172,7 +162,6 @@ public class ProximitySortTest {
 
     // AC5: Tutorial with null-island coordinates (0,0) sorts correctly
     @Test
-    @Ignore("Implementation pending")
     public void sortByDistance_zeroCoordinates_sortedAsVeryFar() {
         // (0, 0) is off the coast of Africa – very far from Halifax
         List<Tutorial> tutorials = Arrays.asList(

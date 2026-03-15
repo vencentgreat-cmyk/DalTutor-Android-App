@@ -3,15 +3,13 @@ package com.example.daltutor.ui;
 import android.os.Build;
 import android.os.Bundle;
 
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.example.daltutor.R;
-import com.example.daltutor.data.SearchResult;
+import com.example.daltutor.model.SearchResult;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 /**
@@ -22,10 +20,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 public class TutorSessionInfo extends BottomSheetDialogFragment {
 
     private static final String SEARCH_PARAM = "search_result";
-
-    private SearchResult mResult;
-
-    private TextView text;
 
     public TutorSessionInfo() {
         // Required empty public constructor
@@ -44,14 +38,6 @@ public class TutorSessionInfo extends BottomSheetDialogFragment {
         args.putSerializable(SEARCH_PARAM, searchResult);
         fragment.setArguments(args);
         return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mResult = (SearchResult) getArguments().get(SEARCH_PARAM);
-        }
     }
 
     @Override
@@ -78,9 +64,9 @@ public class TutorSessionInfo extends BottomSheetDialogFragment {
         TextView location = view.findViewById(R.id.location);
         TextView description = view.findViewById(R.id.description);
 
-        title.setText(result.sessionName);
-        location.setText(result.locationName);
-        description.setText(result.description);
+        title.setText(result.getSessionName());
+        location.setText(result.getLocationName());
+        description.setText(result.getDescription());
     }
 
 }

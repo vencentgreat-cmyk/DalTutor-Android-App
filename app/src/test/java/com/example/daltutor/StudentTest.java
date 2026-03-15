@@ -1,9 +1,8 @@
 package com.example.daltutor;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
-import com.example.daltutor.data.Student;
+import com.example.daltutor.model.Student;
 
 import org.junit.Test;
 

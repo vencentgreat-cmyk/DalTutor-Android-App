@@ -4,7 +4,6 @@ import com.example.daltutor.core.TutorialValidator;
 import com.example.daltutor.core.TutorialValidator.ValidationResult;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import java.time.OffsetDateTime;
@@ -180,14 +179,12 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void capacity_wholeNumber_returnsSuccess() {
         ValidationResult result = validator.validateCapacity(10);
         assertTrue(result.isValid());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void capacity_null_returnsFailure() {
         ValidationResult result = validator.validateCapacity(null);
         assertFalse(result.isValid());
@@ -195,7 +192,6 @@ public class TutorialValidatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void capacity_decimalNumber_returnsFailure() {
         ValidationResult result = validator.validateCapacity(3.5);
         assertFalse(result.isValid());

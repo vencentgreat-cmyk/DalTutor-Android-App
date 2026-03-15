@@ -20,8 +20,6 @@ import com.google.firebase.database.FirebaseDatabase;
 
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    private AuthRepository authRepository;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,7 +34,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
         });
 
 
-        authRepository = new FirebaseAuthRepository(
+        AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this

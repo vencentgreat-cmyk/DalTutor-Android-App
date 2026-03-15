@@ -29,13 +29,14 @@ public class ForgotPasswordUIAutomatorTest {
     private static final int TIMEOUT = 5000; // 5 seconds
 
     @Before
-    public void setUp() throws UiObjectNotFoundException {
+    public void setUp() {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
         device.pressHome();
 
         // Launch App
         Context context = ApplicationProvider.getApplicationContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage("com.example.daltutor");
+        assertNotNull(intent);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 

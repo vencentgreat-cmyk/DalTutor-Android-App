@@ -115,7 +115,7 @@ public class FirebaseLoginTest {
     }
 
     @Test
-    public void ac2_invalidEmailOrPassword_showsAuthenticationFailed() throws InterruptedException {
+    public void ac2_invalidEmailOrPassword_showsAuthenticationFailed() {
         String email = "wrong@example.com";
         String password = "wrongPass";
         when(mockContext.getString(anyInt())).thenReturn(AUTH_FAILED);
