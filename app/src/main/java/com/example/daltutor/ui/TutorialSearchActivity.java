@@ -1,12 +1,17 @@
 package com.example.daltutor.ui;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,7 +34,7 @@ import java.util.List;
  * Handles user interactions for Story 1.
  */
 public class TutorialSearchActivity extends AppCompatActivity {
-
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1001;
     EditText etSubjectCode;
     EditText etNumericCode;
     EditText etKeyword;
@@ -44,6 +49,74 @@ public class TutorialSearchActivity extends AppCompatActivity {
 
     // Cached list so sort buttons have something to work with
     private List<Tutorial> currentTutorials = new ArrayList<>();
+
+    /**
+     * Requests location permission if not already granted, then sorts by distance.
+     * If permission is already granted, sorts immediately.
+     */
+    private void requestLocationAndSort() {
+        MapManager mapManager = new MapManager(this,
+                LocationServices.getFusedLocationProviderClient(this));
+
+        if (mapManager.hasLocationPermission()) {
+            mapManager.getUserLocation(this, latLng -> {
+                if (latLng == null) {
+                    Toast.makeText(this, "Could not get location.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                adapter.setUserLocation(latLng.latitude, latLng.longitude);
+                viewModel.sortByDistance(currentTutorials, latLng.latitude, latLng.longitude);
+            });
+            return;
+        }
+
+        if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION)) {
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Location Permission Needed")
+                    .setMessage("Location is required to sort tutorials by distance.")
+                    .setPositiveButton("Grant", (d, w) -> requestPermissions())
+                    .setNegativeButton("Cancel", null)
+                    .show();
+            return;
+        }
+
+        requestPermissions();
+    }
+
+    /**
+     * Prompts the user for fine and coarse location permissions.
+     */
+    private void requestPermissions() {
+        ActivityCompat.requestPermissions(this,
+                new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
+                LOCATION_PERMISSION_REQUEST_CODE);
+    }
+
+    /**
+     * Handles the result of the location permission request.
+     * Proceeds with distance sort if granted, shows a message if denied.
+     * @param requestCode the request code passed to requestPermissions
+     * @param permissions the requested permissions
+     * @param grantResults the grant results for each permission
+     * @deprecated
+     */
+    @Override
+    @Deprecated(since="2", forRemoval = false)
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                requestLocationAndSort();
+            } else {
+                Toast.makeText(this,
+                        "Location permission is required to sort by distance.",
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
 
     /**
      * Initializes the activity, binds UI elements, wires the ViewModel, and sets listeners.
@@ -122,15 +195,7 @@ public class TutorialSearchActivity extends AppCompatActivity {
         btnSortDate.setOnClickListener(v ->
                 viewModel.sortByDateTime(currentTutorials));
 
-        btnSortDistance.setOnClickListener(v -> {
-            MapManager mapManager = new MapManager(this,
-                    LocationServices.getFusedLocationProviderClient(this));
-            mapManager.getUserLocation(this, latLng -> {
-                double lat = latLng != null ? latLng.latitude : 0.0;
-                double lng = latLng != null ? latLng.longitude : 0.0;
-                viewModel.sortByDistance(currentTutorials, lat, lng);
-            });
-        });
+        btnSortDistance.setOnClickListener(v -> requestLocationAndSort());
 
         btnShowMap.setOnClickListener(v -> {
             List<SearchResult> results = new ArrayList<>();

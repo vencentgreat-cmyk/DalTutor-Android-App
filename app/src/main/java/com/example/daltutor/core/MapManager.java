@@ -75,7 +75,8 @@ public class MapManager {
 
     /**
      * Resolves the device's last known location and delivers it via callback.
-     * Delivers null if permission is not granted or no location is cached.
+     * Falls back to getCurrentLocation() if no cached location exists.
+     * Delivers null if permission is not granted or location is unavailable.
      * The caller is responsible for requesting permissions beforehand.
      *
      * @param activity the activity used as the task listener context
@@ -88,10 +89,40 @@ public class MapManager {
         }
         try {
             fusedLocationClient.getLastLocation()
+                    .addOnSuccessListener(activity, location -> {
+                        if (location != null) {
+                            callback.onLocationResolved(
+                                    new LatLng(location.getLatitude(), location.getLongitude()));
+                        } else {
+                            // No cached location — request a fresh one
+                            fetchCurrentLocation(activity, callback);
+                        }
+                    })
+                    .addOnFailureListener(activity, e -> callback.onLocationResolved(null));
+        } catch (SecurityException e) {
+            callback.onLocationResolved(null);
+        }
+    }
+
+    /**
+     * Requests a fresh location fix when no cached location is available.
+     *
+     * @param activity the activity used as the task listener context
+     * @param callback receives the resolved LatLng, or null
+     */
+    private void fetchCurrentLocation(Activity activity, LocationCallback callback) {
+        com.google.android.gms.location.CurrentLocationRequest request =
+                new com.google.android.gms.location.CurrentLocationRequest.Builder()
+                        .setDurationMillis(3000)
+                        .setMaxUpdateAgeMillis(0)
+                        .build();
+        try {
+            fusedLocationClient.getCurrentLocation(request, null)
                     .addOnSuccessListener(activity, location -> callback.onLocationResolved(
                             location != null
                                     ? new LatLng(location.getLatitude(), location.getLongitude())
-                                    : null));
+                                    : null))
+                    .addOnFailureListener(activity, e -> callback.onLocationResolved(null));
         } catch (SecurityException e) {
             callback.onLocationResolved(null);
         }
