@@ -12,8 +12,16 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
 
+/**
+ * Entry point of the app. Presents login and sign-up options to the user.
+ */
 public class LandingActivity extends AppCompatActivity {
 
+    /**
+     * Sets up navigation buttons to LoginActivity and RegistrationActivity.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

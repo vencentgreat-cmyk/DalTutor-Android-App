@@ -36,6 +36,14 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private TextView textDateTime;
     private TextView textLocation;
 
+    /**
+     * Inflates the layout, wires up the register button, and fetches tutorial details
+     * using the SESSION_ID intent extra. Supports TEST_SCENARIO extras on the register
+     * button to bypass Firebase Auth in UI tests. Falls back to fake data or a forced
+     * error state if the corresponding static flags are set.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -20,8 +20,18 @@ import com.example.daltutor.auth.AuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+/**
+ * Dashboard for tutors. Handles logout, blocks back navigation,
+ * and provides navigation to the tutor's session list.
+ */
 public class TutorDashboardActivity extends AppCompatActivity {
 
+    /**
+     * Sets up logout behaviour, disables back navigation, and wires up
+     * the view sessions button to navigate to SessionListActivity.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,7 +57,6 @@ public class TutorDashboardActivity extends AppCompatActivity {
         });
 
         Button logoutBtn = findViewById(R.id.btnLogout);
-
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
             // logout user
@@ -68,9 +77,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
         });
 
         Button viewSessionsBtn = findViewById(R.id.btnViewSession);
-
         viewSessionsBtn.setOnClickListener(v -> {
-            // Display the list of sessions owned by the tutor
             Intent intent = new Intent(TutorDashboardActivity.this, SessionListActivity.class);
             startActivity(intent);
         });
