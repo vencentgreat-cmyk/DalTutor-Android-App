@@ -73,6 +73,7 @@ public class TutorialSearchActivity extends AppCompatActivity {
         adapter.setOnTutorialClickListener(tutorial -> {
             Intent intent = new Intent(this, TutorialDetailActivity.class);
             intent.putExtra("SESSION_ID", tutorial.getId());
+            intent.putExtra("TITLE", tutorial.getTitle());
             intent.putExtra("COURSE_CODE", tutorial.getClassSubjectCode() + " " + tutorial.getClassNumericCode());
             intent.putExtra("DESCRIPTION", tutorial.getDescription());
             intent.putExtra("DATE_TIME", tutorial.getDateTime());

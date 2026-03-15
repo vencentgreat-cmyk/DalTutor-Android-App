@@ -23,11 +23,18 @@
         android:visibility="gone" />
 
     <TextView
-        android:id="@+id/detail_text_course_code"
+        android:id="@+id/detail_tutorial_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="24sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/detail_text_course_code"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginTop="8dp" />
 
     <TextView
         android:id="@+id/detail_text_description"

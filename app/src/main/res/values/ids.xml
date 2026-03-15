@@ -43,4 +43,5 @@
     <item name="tvDistance" type="id" />
     <item name="tvLocationName" type="id" />
     <item name="detail_text_description" type="id" />
+    <item name="detail_tutorial_title" type="id" />
 </resources>

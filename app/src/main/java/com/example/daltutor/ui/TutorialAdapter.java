@@ -93,7 +93,7 @@ public class TutorialAdapter extends RecyclerView.Adapter<TutorialAdapter.Tutori
     static class TutorialViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView tvCourseCode;
-        private final TextView tvSubjectMatter;
+        private final TextView tvTitle;
         private final TextView tvDateTime;
         private final TextView tvDistance;
         private final TextView tvLocationName;
@@ -101,7 +101,7 @@ public class TutorialAdapter extends RecyclerView.Adapter<TutorialAdapter.Tutori
         TutorialViewHolder(@NonNull View itemView) {
             super(itemView);
             tvCourseCode    = itemView.findViewById(R.id.tvCourseCode);
-            tvSubjectMatter = itemView.findViewById(R.id.tvSubjectMatter);
+            tvTitle = itemView.findViewById(R.id.tvSubjectMatter);
             tvDateTime      = itemView.findViewById(R.id.tvDateTime);
             tvLocationName  = itemView.findViewById(R.id.tvLocationName);
             tvDistance      = itemView.findViewById(R.id.tvDistance);
@@ -109,7 +109,7 @@ public class TutorialAdapter extends RecyclerView.Adapter<TutorialAdapter.Tutori
 
         void bind(Tutorial tutorial, double userLat, double userLng, OnTutorialClickListener listener) {
             tvCourseCode.setText(tutorial.getClassSubjectCode() + " " + tutorial.getClassNumericCode());
-            tvSubjectMatter.setText(tutorial.getDescription());
+            tvTitle.setText(tutorial.getTitle());
             tvDateTime.setText(parseDateTime(tutorial.getDateTime()));
             tvLocationName.setText(tutorial.getLocationName());
             tvDistance.setText(formatDistance(userLat, userLng, tutorial.getLatitude(), tutorial.getLongitude()));

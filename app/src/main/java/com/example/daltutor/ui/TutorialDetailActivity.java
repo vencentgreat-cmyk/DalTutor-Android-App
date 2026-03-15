@@ -35,6 +35,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
 
     private ProgressBar progressBar;
     private TextView textError;
+    private TextView textTitle;
     private TextView textCourseCode;
     private TextView textDescription;
     private TextView textDateTime;
@@ -64,20 +65,20 @@ public class TutorialDetailActivity extends AppCompatActivity {
             String scenario = getIntent().getStringExtra("TEST_SCENARIO");
 
             if ("NOT_FOUND".equals(scenario)) {
-                tvStatusMessage.setText("Tutorial Not Found");
+                tvStatusMessage.setText(R.string.tutorial_not_found);
             } else if ("FULL".equals(scenario)) {
-                tvStatusMessage.setText("Tutorial Full");
+                tvStatusMessage.setText(R.string.tutorial_full);
             } else if ("SUCCESS".equals(scenario)) {
-                tvStatusMessage.setText("Registration Successful!");
+                tvStatusMessage.setText(R.string.registration_successful);
             } else {
                 String uid = authRepository.getCurrentUserId();
                 if (uid != null) {
                     FirebaseTutorialRegistration registration =
                             new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
                     registration.register();
-                    tvStatusMessage.setText("Registration Successful!");
+                    tvStatusMessage.setText(R.string.registration_successful);
                 } else {
-                    tvStatusMessage.setText("Error: Not signed in");
+                    tvStatusMessage.setText(R.string.error_not_signed_in);
                 }
             }
             tvStatusMessage.setVisibility(View.VISIBLE);
@@ -123,12 +124,14 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textDescription = findViewById(R.id.detail_text_description);
         textDateTime    = findViewById(R.id.detail_text_date_time);
         textLocation    = findViewById(R.id.detail_text_location);
+        textTitle = findViewById(R.id.detail_tutorial_title);
     }
 
     /**
      * Populates the detail views from intent extras passed by TutorialSearchActivity.
      */
     private void showFromIntent() {
+        String title        = getIntent().getStringExtra("TITLE");
         String courseCode   = getIntent().getStringExtra("COURSE_CODE");
         String description  = getIntent().getStringExtra("DESCRIPTION");
         String rawDateTime  = getIntent().getStringExtra("DATE_TIME");
@@ -137,11 +140,13 @@ public class TutorialDetailActivity extends AppCompatActivity {
         progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.GONE);
 
+        textTitle.setVisibility(View.VISIBLE);
         textCourseCode.setVisibility(View.VISIBLE);
         textDescription.setVisibility(View.VISIBLE);
         textDateTime.setVisibility(View.VISIBLE);
         textLocation.setVisibility(View.VISIBLE);
 
+        textTitle.setText(title);
         textCourseCode.setText(courseCode);
         textDescription.setText(description);
         textDateTime.setText(parseDateTime(rawDateTime));
@@ -158,11 +163,13 @@ public class TutorialDetailActivity extends AppCompatActivity {
         progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.GONE);
 
+        textTitle.setVisibility(View.VISIBLE);
         textCourseCode.setVisibility(View.VISIBLE);
         textDescription.setVisibility(View.VISIBLE);
         textDateTime.setVisibility(View.VISIBLE);
         textLocation.setVisibility(View.VISIBLE);
 
+        textTitle.setText(session.getTitle());
         textCourseCode.setText(session.getTitle());
         textDescription.setText(session.getTutorName());
         textDateTime.setText(parseDateTime(session.getDateTime()));
