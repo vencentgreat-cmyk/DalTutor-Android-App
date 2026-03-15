@@ -58,7 +58,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Keyword in title returns matching tutorials
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_keywordInTitle_returnsMatch() {
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "Calculus");
 
@@ -68,7 +67,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Keyword in description returns matching tutorials
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_keywordInDescription_returnsMatch() {
         // "shortest-path" appears only in t4's description
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "shortest-path");
@@ -79,7 +77,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Keyword matching is case-insensitive
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_caseInsensitive() {
         List<Tutorial> upper  = filter.filterBySubjectMatter(allTutorials, "LINKED");
         List<Tutorial> lower  = filter.filterBySubjectMatter(allTutorials, "linked");
@@ -93,7 +90,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Partial keyword match (substring) returns results
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_partialKeyword_returnsResults() {
         // "sort" is a substring of "Sorting" and "quicksort"
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "sort");
@@ -105,7 +101,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: No match returns empty list (not null)
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_noMatch_returnsEmptyList() {
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "Quantum Physics");
 
@@ -115,7 +110,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Whitespace-only keyword returns no results
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_whitespaceKeyword_returnsEmpty() {
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "   ");
 
@@ -125,7 +119,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Multiple tutorials match when keyword spans several results
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_multipleMatches_allReturned() {
         // "algorithm" appears in t2 (description), t4 (title), t5 (title+description)
         List<Tutorial> result = filter.filterBySubjectMatter(allTutorials, "algorithm");
@@ -135,7 +128,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Empty source list returns empty result without crash
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_emptySourceList_returnsEmpty() {
         List<Tutorial> result = filter.filterBySubjectMatter(Collections.emptyList(), "linked");
 
@@ -145,7 +137,6 @@ public class SubjectMatterFilterTest {
 
     // AC3: Filter does not mutate the original list
     @Test
-    @Ignore("Implementation pending")
     public void filterBySubjectMatter_doesNotMutateSource() {
         int original = allTutorials.size();
         filter.filterBySubjectMatter(allTutorials, "Calculus");

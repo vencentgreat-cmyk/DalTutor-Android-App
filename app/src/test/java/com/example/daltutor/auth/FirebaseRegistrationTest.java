@@ -74,6 +74,20 @@ public class FirebaseRegistrationTest {
 
         lenient().when(mockDatabase.getReference("users")).thenReturn(mockUsersRef);
         lenient().when(mockUsersRef.child(testUserId)).thenReturn(mockUserRef);
+
+        // stub all string resources used by validateCredentials and related helpers
+        // so tests that exercise the validation path do not receive null from the mock context
+        lenient().when(mockContext.getString(R.string.INVALID_EMAIL_EMPTY)).thenReturn("Email must not be empty");
+        lenient().when(mockContext.getString(R.string.INVALID_EMAIL_FORMAT)).thenReturn("Invalid email format");
+        lenient().when(mockContext.getString(R.string.INVALID_PASSWORD_EMPTY)).thenReturn("Password must not be empty");
+        lenient().when(mockContext.getString(R.string.INVALID_PASSWORD_STRENGTH)).thenReturn("Password is too weak");
+        lenient().when(mockContext.getString(R.string.EMAIL_ALREADY_IN_USE)).thenReturn("Email is already registered");
+        lenient().when(mockContext.getString(R.string.USER_CREATION_FAIL)).thenReturn("User creation failed");
+        lenient().when(mockContext.getString(R.string.DATABASE_WRITE_FAIL)).thenReturn("Database write failed");
+        lenient().when(mockContext.getString(R.string.UNKNOWN_ERROR)).thenReturn("Unknown error");
+        lenient().when(mockContext.getString(R.string.LOGIN_EMPTY_EMAIL_PASSWORD)).thenReturn("Email and password must not be empty");
+        lenient().when(mockContext.getString(R.string.LOGIN_INCORRECT_CREDENTIALS)).thenReturn("Incorrect credentials");
+        lenient().when(mockContext.getString(R.string.LOGIN_UNKNOWN_ERROR)).thenReturn("Unknown login error");
     }
 
     @After
@@ -216,9 +230,6 @@ public class FirebaseRegistrationTest {
             listener.onComplete(mockAuthTask);
             return mockAuthTask;
         }).when(mockAuthTask).addOnCompleteListener(any());
-
-        // mock the string resource
-        when(mockContext.getString(R.string.EMAIL_ALREADY_IN_USE)).thenReturn("Email is already registered");
 
         repository.createUser(testEmail, testPassword, true, false, new AuthRepository.AuthCallback() {
             @Override

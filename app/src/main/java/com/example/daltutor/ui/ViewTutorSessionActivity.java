@@ -8,7 +8,6 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-import java.util.logging.Logger;
 import androidx.core.content.IntentCompat;
 
 import androidx.activity.EdgeToEdge;
@@ -31,7 +30,6 @@ import java.util.ArrayList;
  */
 public class ViewTutorSessionActivity extends AppCompatActivity {
 
-    static Logger logger = Logger.getLogger(ViewTutorSessionActivity.class.getName());
     private static final String STUDENT_LIST = "student_list";
 
     /**
@@ -80,17 +78,14 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     /**
      * Resolves the student list to display, preferring the "student_list" extra
      * from the given Intent. Falls back to a hardcoded list of placeholder students
-     * if the extra is absent or empty.
+     * only when the extra is absent entirely.
      *
      * @param intent the Intent that launched this activity
      * @return the list of students to display, never null
      */
     private ArrayList<Student> resolveStudentList(Intent intent) {
         if (intent != null && intent.hasExtra(STUDENT_LIST)) {
-            ArrayList<Student> extras = getStudentListExtra(intent);
-            if (!extras.isEmpty()) {
-                return extras;
-            }
+            return getStudentListExtra(intent);
         }
         return buildPlaceholderStudents();
     }
@@ -109,7 +104,6 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         return new ArrayList<>();
     }
 
-
     /**
      * Builds and returns a hardcoded list of placeholder students used when no
      * real student data is supplied via the Intent.
@@ -125,16 +119,16 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     }
 
     /**
-     * Logs a student's name, email, and ID at INFO level.
+     * Prints a student's name, email, and ID to standard output.
      * Does nothing if the provided student is null.
      *
-     * @param student the Student whose information should be logged
+     * @param student the Student whose information should be printed
      */
     public static void getStudentInfo(Student student) {
         if (student == null) return;
-        logger.info("Name: " + student.getName() +
+        System.out.println("Name: "  + student.getName()  +
                 ", Email: " + student.getEmail() +
-                ", Id: " + student.getId());
+                ", Id: "    + student.getId());
     }
 
     /**
