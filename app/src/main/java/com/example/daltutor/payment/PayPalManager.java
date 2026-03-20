@@ -27,14 +27,17 @@ public class PayPalManager {
 
     private static final String TAG = PayPalManager.class.getName();
 
-    private PaymentCallback callback;
+    private final PaymentCallback callback;
     private ActivityResultLauncher<Intent> activityResultLauncher;
     private PayPalConfiguration payPalConfig;
+    private final AppCompatActivity activity;
 
     public PayPalManager(AppCompatActivity activity, PaymentCallback callback) {
         this.callback = callback;
+        this.activity = activity;
+
         configPayPal();
-        initActivityLauncher(activity);
+        initActivityLauncher();
     }
 
     private void configPayPal() {
@@ -44,7 +47,7 @@ public class PayPalManager {
                 .clientId(PAYPAL_CLIENT_ID);
     }
 
-    private void initActivityLauncher(AppCompatActivity activity) {
+    private void initActivityLauncher() {
         activityResultLauncher = activity.registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -99,15 +102,15 @@ public class PayPalManager {
     }
 
 
-    public void processPayment(Context packageContext, BigDecimal amount) {
+    public void processPayment(BigDecimal amount) {
         final PayPalPayment payPalPayment = new PayPalPayment(
                 amount, "CAD", "Purchase Goods", PayPalPayment.PAYMENT_INTENT_SALE);
 
-        // Create Paypal Payment activity intent
-        final Intent intent = new Intent(packageContext, PaymentActivity.class);
-        // Adding paypal configuration to the intent
+        // Create PayPal Payment activity intent
+        final Intent intent = new Intent(activity, PaymentActivity.class);
+        // Adding PayPal configuration to the intent
         intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfig);
-        // Adding paypal payment to the intent
+        // Adding PayPal payment to the intent
         intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payPalPayment);
         // Starting Activity Request launcher
         activityResultLauncher.launch(intent);
