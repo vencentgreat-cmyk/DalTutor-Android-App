@@ -92,4 +92,6 @@ dependencies {
     testImplementation libs.emoji2.views.helper
     androidTestImplementation libs.awaitility
 
+    // PayPal
+    implementation libs.paypal.android.sdk
 }

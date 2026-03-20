@@ -5,6 +5,7 @@ core = "1.7.0"
 androidxTestRunner = "1.7.0"
 androidxTestRules = "1.7.0"
 firebaseBom = "34.9.0"
+paypalAndroidSdk = "2.16.0"
 play-services-auth = "21.2.0"
 mockito = "5.12.0"
 mockito-inline = "5.2.0"
@@ -27,6 +28,7 @@ recyclerview = "1.4.0"
 playServicesLocation = "21.3.0"
 
 [libraries]
+paypal-android-sdk = { module = "com.paypal.sdk:paypal-android-sdk", version.ref = "paypalAndroidSdk" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 core = { module = "androidx.test:core", version.ref = "core" }
