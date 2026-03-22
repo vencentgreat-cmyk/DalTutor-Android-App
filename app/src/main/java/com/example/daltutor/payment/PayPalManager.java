@@ -23,6 +23,11 @@ import org.json.JSONObject;
 
 import java.math.BigDecimal;
 
+/**
+ * Handles PayPal payment integration for the app.
+ * Responsible for configuring the PayPal SDK, launching the payment flow,
+ * and returning results through a callback.
+ */
 public class PayPalManager {
 
     private static final String TAG = PayPalManager.class.getName();
@@ -101,7 +106,11 @@ public class PayPalManager {
         );
     }
 
-
+    /**
+     * Starts a PayPal payment with the specified amount in CAD.
+     *
+     * @param amount the payment amount to charge
+     */
     public void processPayment(BigDecimal amount) {
         final PayPalPayment payPalPayment = new PayPalPayment(
                 amount, "CAD", "Purchase Goods", PayPalPayment.PAYMENT_INTENT_SALE);
