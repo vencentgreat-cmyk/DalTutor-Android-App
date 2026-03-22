@@ -102,7 +102,7 @@ public class TutorialValidator {
     }
 
     /**
-     * Validates that the date/time is a valid ISO-8601 string and is in the future relative to {@code now}.
+     * Validates that the date/time is a valid ISO-8601 string and is in the future relative to now.
      *
      * @param dateTimeIso the date and time as an ISO-8601 string, e.g. "2026-03-15T14:00:00-07:00"
      * @param now         the current time to compare against
@@ -135,10 +135,10 @@ public class TutorialValidator {
     }
 
     /**
-     * Validates that capacity is a numerical value
+     * Validates that capacity is a whole number and not null.
      *
      * @param capacity the capacity as a Number
-     * @return a passing result, or a failure is the capacity was null or not a whole number
+     * @return a passing result, or a failure if the capacity is null or not a whole number
      */
     public ValidationResult validateCapacity(Number capacity) {
         if (capacity == null) {
@@ -154,6 +154,13 @@ public class TutorialValidator {
         return ValidationResult.success();
     }
 
+    /**
+     * Validates that the current student count has not reached the maximum capacity.
+     *
+     * @param currentStudents the number of students currently registered
+     * @param maxCapacity     the maximum number of students allowed
+     * @return a passing result, or a failure if the tutorial is at full capacity
+     */
     public ValidationResult validateCapacity(int currentStudents, int maxCapacity) {
         if (currentStudents >= maxCapacity) {
             return ValidationResult.failure("Tutorial is at full capacity.");
@@ -161,6 +168,12 @@ public class TutorialValidator {
         return ValidationResult.success();
     }
 
+    /**
+     * Validates that the tutorial ID is non-null and, if a String, non-empty.
+     *
+     * @param tutorialId the tutorial identifier to validate
+     * @return a passing result, or a failure if the ID is null or blank
+     */
     public ValidationResult validateTutorialId(Object tutorialId) {
         if (tutorialId == null) {
             return ValidationResult.failure("Tutorial ID cannot be null.");
@@ -171,11 +184,28 @@ public class TutorialValidator {
         return ValidationResult.success();
     }
 
+    /**
+     * Validates that the given role is "student", as only students may register for tutorials.
+     *
+     * @param role the user's role string
+     * @return a passing result, or a failure if the role is not "student"
+     */
     public ValidationResult validateUserRole(String role) {
         if ("student".equalsIgnoreCase(role)) {
             return ValidationResult.success();
         }
         return ValidationResult.failure("Only students can register for a tutorial.");
+    }
+
+    /**
+     * Validates that the price is not negative. Zero is allowed and means free.
+     *
+     * @param price the price in dollars
+     * @return a passing result, or a failure if the price is negative
+     */
+    public ValidationResult validatePrice(double price) {
+        if (price < 0) return ValidationResult.failure("Price cannot be negative");
+        return ValidationResult.success();
     }
 
     /**
