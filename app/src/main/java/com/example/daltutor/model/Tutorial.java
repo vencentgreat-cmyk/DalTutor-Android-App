@@ -81,7 +81,7 @@ public class Tutorial {
     /**
      * The price to attend this tutorial in dollars. 0.0 means free.
      */
-    private double price;
+    private double priceCAD;
 
     /**
      * Required no-argument constructor for Firebase deserialisation.
@@ -107,7 +107,7 @@ public class Tutorial {
         this.longitude        = builder.longitude;
         this.registeredUsers  = builder.registeredUsers;
         this.maxCapacity      = builder.maxCapacity;
-        this.price            = builder.price;
+        this.priceCAD = builder.priceCAD;
     }
 
     /**
@@ -129,7 +129,7 @@ public class Tutorial {
         private double longitude;
         private List<String> registeredUsers;
         private int    maxCapacity;
-        private double price;
+        private double priceCAD;
 
         /**
          * Sets the Firebase push-key for this tutorial. Should be called
@@ -273,7 +273,7 @@ public class Tutorial {
          * @return this Builder
          */
         public Builder price(double price) {
-            this.price = price;
+            this.priceCAD = price;
             return this;
         }
 
@@ -377,7 +377,7 @@ public class Tutorial {
      *
      * @return the price
      */
-    public double getPrice() { return price; }
+    public double getPriceCAD() { return priceCAD; }
 
     /**
      * Sets the Firebase push-key for this tutorial. Should be called
@@ -469,8 +469,8 @@ public class Tutorial {
     /**
      * Sets the price to attend this tutorial in dollars. Use 0.0 for free.
      *
-     * @param price the price; must be >= 0
+     * @param priceCAD the price; must be >= 0
      */
-    public void setPrice(double price) { this.price = price; }
+    public void setPriceCAD(double priceCAD) { this.priceCAD = priceCAD; }
 
 }
