@@ -50,7 +50,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyTitle_showsTitleError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -64,7 +63,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void invalidSubjectCode_showsClassError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -78,7 +76,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void invalidNumericCode_showsClassError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -92,7 +89,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyDescription_showsDescriptionError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -106,7 +102,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyBuilding_showsBuildingError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -120,7 +115,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void tooShortBuilding_showsBuildingError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -134,7 +128,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyDateTime_showsDateTimeError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -146,7 +139,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void pastDateTime_showsFutureError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -159,7 +151,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyCapacity_showsCapacityError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -173,7 +164,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void decimalCapacity_showsWholeNumberError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -187,7 +177,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void emptyPrice_isFreeAndSubmits() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -201,7 +190,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void zeroPriceAccepted_isFree() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -215,7 +203,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void negativePriceShowsPriceError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
@@ -229,7 +216,6 @@ public class CreateTutorialActivityUITest {
     }
 
     @Test
-    @Ignore("Implementation of tutorial price pending, all tests currently broken")
     public void validPriceAccepted() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
