@@ -42,6 +42,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private TextView textDateTime;
     private TextView textLocation;
     private TextView textPrice;
+    private TextView tvStatusMessage;
+
+    private FirebaseAuthRepository authRepository;
 
     private static final DateTimeFormatter DISPLAY_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy  h:mm a");
@@ -63,9 +66,8 @@ public class TutorialDetailActivity extends AppCompatActivity {
         showLoading();
 
         Button registerButton  = findViewById(R.id.tutorialRegisterButton);
-        TextView tvStatusMessage = findViewById(R.id.tvStatusMessage);
 
-        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
+        authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
@@ -74,15 +76,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         PayPalManager paypal = new PayPalManager(this, new PaymentCallback() {
             @Override
             public void onSuccess(String paymentId, String state) {
-                String uid = authRepository.getCurrentUserId();
-                if (uid != null) {
-                    FirebaseTutorialRegistration registration =
-                            new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
-                    registration.register();
-                    tvStatusMessage.setText(R.string.registration_successful);
-                } else {
-                    tvStatusMessage.setText(R.string.error_not_signed_in);
-                }
+                registerForTutorial();
             }
 
             @Override
@@ -109,7 +103,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
             } else {
                 if (price > 0f) {
                     // TODO: Check if student can register before allowing payment
-                    paypal.processPayment(new BigDecimal(price));
+                    paypal.processPayment(BigDecimal.valueOf(price));
+                } else {
+                    registerForTutorial();
                 }
             }
             tvStatusMessage.setVisibility(View.VISIBLE);
@@ -145,6 +141,18 @@ public class TutorialDetailActivity extends AppCompatActivity {
         showFromIntent();
     }
 
+    private void registerForTutorial() {
+        String uid = authRepository.getCurrentUserId();
+        if (uid != null) {
+            FirebaseTutorialRegistration registration =
+                    new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
+            registration.register();
+            tvStatusMessage.setText(R.string.registration_successful);
+        } else {
+            tvStatusMessage.setText(R.string.error_not_signed_in);
+        }
+    }
+
     /**
      * Binds all view references from the layout to their corresponding fields.
      */
@@ -157,6 +165,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textLocation    = findViewById(R.id.detail_text_location);
         textTitle       = findViewById(R.id.detail_tutorial_title);
         textPrice       = findViewById(R.id.detail_text_price);
+        tvStatusMessage = findViewById(R.id.tvStatusMessage);
     }
 
     /**
@@ -184,7 +193,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textDescription.setText(description);
         textDateTime.setText(parseDateTime(rawDateTime));
         textLocation.setText(locationName);
-        textPrice.setText(price <= 0f ? "Free" : "$" + Double.valueOf(price).toString());
+        textPrice.setText(price <= 0f ? "Free" : "$" + price);
     }
 
     /**
