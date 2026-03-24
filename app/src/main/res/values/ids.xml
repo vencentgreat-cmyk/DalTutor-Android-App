@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <item name="PLACEHOLDER_session_list_item" type="id"/>
+    <item name="PLACEHOLDER_detail_root_layout" type="id"/>
+    <item name="PLACEHOLDER_text_title" type="id"/>
+    <item name="PLACEHOLDER_text_tutor_name" type="id"/>
+    <item name="PLACEHOLDER_text_date_time" type="id"/>
+    <item name="PLACEHOLDER_text_location" type="id"/>
+    <item name="PLACEHOLDER_progress_bar" type="id"/>
+    <item name="PLACEHOLDER_text_error" type="id"/>
+    <item name="PLACEHOLDER_student_dashboard_layout" type="id"/>
+
     <item name="etSubjectCode" type="id" />
     <item name="etNumericCode" type="id" />
     <item name="btnSearch" type="id" />
@@ -22,4 +32,17 @@
     <item name="til_tutorial_location" type="id" />
     <item name="til_tutorial_datetime" type="id" />
     <item name="et_tutorial_capacity" type="id" />
+    <item name="til_tutorial_building" type="id" />
+    <item name="til_tutorial_room" type="id" />
+    <item name="et_tutorial_building" type="id" />
+    <item name="et_tutorial_room" type="id" />
+    <item name="search_tutorials_btn" type="id" />
+    <item name="tvCourseCode" type="id" />
+    <item name="tvSubjectMatter" type="id" />
+    <item name="tvDateTime" type="id" />
+    <item name="tvDistance" type="id" />
+    <item name="tvLocationName" type="id" />
+    <item name="detail_text_description" type="id" />
+    <item name="detail_tutorial_title" type="id" />
+    <item name="et_tutorial_price" type="id" />
 </resources>

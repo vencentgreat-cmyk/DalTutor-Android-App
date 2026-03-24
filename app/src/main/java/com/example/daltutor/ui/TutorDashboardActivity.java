@@ -21,21 +21,19 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
 /**
- * Dashboard activity for authenticated tutors.
- * Provides navigation to create a tutorial session and the ability to log out.
- * The back button is disabled to prevent unauthenticated users from navigating back.
+ * Dashboard for tutors. Handles logout, blocks back navigation,
+ * and provides navigation to the tutor's session list.
  */
 public class TutorDashboardActivity extends AppCompatActivity {
 
     /**
-     * Sets up the dashboard layout, disables the back button, and wires up
-     * the logout and create tutorial buttons.
+     * Sets up logout behaviour, disables back navigation, and wires up
+     * the view sessions button to navigate to SessionListActivity.
      *
-     * @param savedInstanceState saved state bundle from a previous instance, if any
+     * @param savedInstanceState the previously saved instance state, or null if none
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        AuthRepository authRepository;
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tutor_dashboard);
@@ -45,13 +43,12 @@ public class TutorDashboardActivity extends AppCompatActivity {
             return insets;
         });
 
-        authRepository = new FirebaseAuthRepository(
+        AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
 
-        // Disable the back button so tutors cannot navigate back to the login screen
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -60,11 +57,9 @@ public class TutorDashboardActivity extends AppCompatActivity {
         });
 
         Button logoutBtn = findViewById(R.id.btnLogout);
-
-        // Sign out and return to the landing screen, clearing the back stack
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
-
+            // logout user
             Intent intent = new Intent(TutorDashboardActivity.this, LandingActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -73,12 +68,18 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         Button createTutorialBtn = findViewById(R.id.create_tutorial_button);
 
-        // Navigate to the tutorial creation screen, clearing the back stack
+        // navigate to the tutorial creation screen
         createTutorialBtn.setOnClickListener(v -> {
             Intent intent = new Intent(TutorDashboardActivity.this, CreateTutorialActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
+        });
+
+        Button viewSessionsBtn = findViewById(R.id.btnViewSession);
+        viewSessionsBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(TutorDashboardActivity.this, SessionListActivity.class);
+            startActivity(intent);
         });
     }
 }

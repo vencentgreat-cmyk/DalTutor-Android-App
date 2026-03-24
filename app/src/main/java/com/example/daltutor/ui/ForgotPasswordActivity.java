@@ -17,14 +17,18 @@ import com.example.daltutor.data.FirebaseCRUD;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * Handles password reset requests by sending a reset email via Firebase Auth.
+ */
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText emailField;
-    private Button submitButton;
     private TextView statusText;
-
     private FirebaseAuth auth;
 
+    /**
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,8 +40,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             return insets;
         });
 
+        Button submitButton = findViewById(R.id.submitButton);
         emailField = findViewById(R.id.emailField);
-        submitButton = findViewById(R.id.submitButton);
         statusText = findViewById(R.id.statusLabel);
 
         auth = FirebaseAuth.getInstance();
@@ -45,6 +49,10 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         submitButton.setOnClickListener(view -> submitEmail());
     }
 
+    /**
+     * Validates the entered email and sends a Firebase password reset email.
+     * Updates statusText to reflect success, invalid format, or unregistered email.
+     */
     private void submitEmail() {
         String email = emailField.getText().toString();
 
@@ -55,9 +63,9 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         Task<Void> task = auth.sendPasswordResetEmail(email);
 
-        task.addOnFailureListener(e -> {
-            statusText.setText(getString(R.string.email_not_registered));
-        });
+        task.addOnFailureListener(e ->
+                statusText.setText(getString(R.string.email_not_registered))
+        );
 
         task.addOnSuccessListener(x -> {
             emailField.setText("");

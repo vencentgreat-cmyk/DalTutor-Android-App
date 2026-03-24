@@ -29,15 +29,27 @@
         tools:ignore="MissingConstraints" />
 
     <Button
+        android:id="@+id/btnViewSession"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="122dp"
+        android:layout_marginTop="34dp"
+        android:layout_marginEnd="123dp"
+        android:layout_marginBottom="334dp"
+        android:text="@string/view_tutor_session"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/create_tutorial_button" />
+
+    <Button
         android:id="@+id/create_tutorial_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="134dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="135dp"
-        android:layout_marginBottom="445dp"
-        android:text="@string/create_tutorial"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="107dp"
+        android:layout_marginTop="60dp"
+        android:layout_marginEnd="107dp"
+        android:text="@string/create_tutorial_session"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tutorDashboardTitle" />

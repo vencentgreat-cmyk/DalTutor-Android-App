@@ -15,6 +15,15 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
+        <activity
+            android:name=".ui.SessionListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.DisplayStudentInfo"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ViewTutorSessionActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ui.MapsActivity"
@@ -57,8 +66,13 @@
             android:exported="true"/>
         <activity
             android:name=".ui.TutorialSearchActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.StudentDashboardActivity"/>
+        <activity 
+            android:name=".ui.CreateTutorialActivity" />
+        <activity 
+            android:name=".ui.TutorialDetailActivity" 
             android:exported="false" />
-        <activity android:name=".ui.CreateTutorialActivity" />
     </application>
 
 </manifest>

@@ -17,6 +17,7 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -30,6 +31,10 @@ public class FirebaseTutorialRepositoryTest {
     @Mock private DatabaseReference mockTutorialsRef;
     @Mock private DatabaseReference mockPushRef;
 
+    @Mock private DatabaseReference mockSpecificTutorialRef;
+    @Mock private DatabaseReference mockRegisteredUsersRef;
+    @Mock private DatabaseReference mockSpecificUserRef;
+
     private FirebaseTutorialRepository repository;
 
     @Before
@@ -42,6 +47,10 @@ public class FirebaseTutorialRepositoryTest {
         when(mockPushRef.getKey())               .thenReturn("generated-push-key-123");
         when(mockPushRef.setValue(any()))        .thenReturn(null);
         doNothing().when(mockPushRef).setValue(any(), any());
+
+        when(mockTutorialsRef.child(anyString())).thenReturn(mockSpecificTutorialRef);
+        when(mockSpecificTutorialRef.child("registeredUsers")).thenReturn(mockRegisteredUsersRef);
+        when(mockRegisteredUsersRef.child(anyString())).thenReturn(mockSpecificUserRef);
 
         repository = new FirebaseTutorialRepository(mockDatabase);
     }
@@ -96,19 +105,17 @@ public class FirebaseTutorialRepositoryTest {
     }
 
     private Tutorial buildValidTutorial() {
-        return new Tutorial(
-                null,                            // id – assigned by repo
-                "CSCI",                             // classSubjectCode
-                "2110",                             // classNumericCode
-                "Intro to Linked Lists",            // title
-                "A beginner-friendly walkthrough.", // description
-                "2026-03-15T14:00:00-07:00",        // dateTime
-                "uid_tutor_001",                    // createdBy
-                "Goldberg",                         // locationName
-                44.6374,                            // latitude
-                -63.5872,                           // longitude
-                null,                               // registeredUsers
-                20                                  // max capacity
-        );
+        return new Tutorial.Builder()
+                .classSubjectCode("CSCI")
+                .classNumericCode("2110")
+                .title("Intro to Linked Lists")
+                .description("A beginner-friendly walkthrough.")
+                .dateTime("2026-03-15T14:00:00-07:00")
+                .createdBy("uid_tutor_001")
+                .locationName("Goldberg")
+                .latitude(44.6374)
+                .longitude(-63.5872)
+                .maxCapacity(20)
+                .build();
     }
 }

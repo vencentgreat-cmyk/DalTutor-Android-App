@@ -1,9 +1,11 @@
 [versions]
+awaitility = "4.2.0"
 agp = "8.13.1"
 core = "1.7.0"
 androidxTestRunner = "1.7.0"
 androidxTestRules = "1.7.0"
 firebaseBom = "34.9.0"
+paypalAndroidSdk = "2.16.0"
 play-services-auth = "21.2.0"
 mockito = "5.12.0"
 mockito-inline = "5.2.0"
@@ -22,9 +24,11 @@ conscrypt = "2.5.2"
 uiautomator = "2.3.0"
 archCore = "2.2.0"
 emoji2 = "1.4.0"
+recyclerview = "1.4.0"
 playServicesLocation = "21.3.0"
 
 [libraries]
+paypal-android-sdk = { module = "com.paypal.sdk:paypal-android-sdk", version.ref = "paypalAndroidSdk" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 core = { module = "androidx.test:core", version.ref = "core" }
@@ -52,7 +56,9 @@ arch-core-runtime = { group = "androidx.arch.core", name = "core-runtime", versi
 arch-core-testing = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCore" }
 emoji2 = { group = "androidx.emoji2", name = "emoji2", version.ref = "emoji2" }
 emoji2-views-helper = { group = "androidx.emoji2", name = "emoji2-views-helper", version.ref = "emoji2" }
+recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
+awaitility = { group = "org.awaitility", name = "awaitility", version.ref = "awaitility" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

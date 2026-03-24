@@ -18,10 +18,19 @@ import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+/**
+ * Dashboard for students. Handles logout, blocks back navigation,
+ * and provides a placeholder session card for UI testing.
+ */
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    private AuthRepository authRepository;
-
+    /**
+     * Sets up logout behaviour, disables back navigation, and wires up the placeholder
+     * session card, which uses fake data to navigate to TutorialDetailActivity without
+     * a real Firebase fetch.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,13 +43,13 @@ public class StudentDashboardActivity extends AppCompatActivity {
             return insets;
         });
 
-        authRepository = new FirebaseAuthRepository(
+        AuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 // blocks back button
@@ -48,7 +57,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
         });
 
         Button logoutBtn = findViewById(R.id.btnLogout);
-
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
 
@@ -56,6 +64,12 @@ public class StudentDashboardActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
+        });
+
+        Button navigateToTutorialSearch = findViewById(R.id.search_tutorials_btn);
+        navigateToTutorialSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(StudentDashboardActivity.this, TutorialSearchActivity.class);
+            startActivity(intent);
         });
     }
 }

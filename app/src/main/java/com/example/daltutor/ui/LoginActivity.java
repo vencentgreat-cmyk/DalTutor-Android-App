@@ -21,14 +21,18 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.List;
 
+/**
+ * Handles user login via Firebase Auth and routes the user to the correct dashboard
+ * based on their role. Skips login if the user is already signed in.
+ */
 public class LoginActivity extends AppCompatActivity {
-    private EditText loginEmail;
-    private EditText loginPassword;
-    private Button loginButton;
-    private Button forgotPasswordButton;
-    private FirebaseAuthRepository authRepository;
-    private FirebaseAuth firebaseAuth;
 
+    /**
+     * Sets up the login form, checks for an existing session, and wires up
+     * the login and forgot password buttons.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,18 +44,18 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
-        loginEmail = findViewById(R.id.loginEmail);
-        loginPassword = findViewById(R.id.loginPassword);
-        loginButton = findViewById(R.id.loginButton);
-        forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
+        EditText loginEmail = findViewById(R.id.loginEmail);
+        EditText loginPassword = findViewById(R.id.loginPassword);
+        Button loginButton = findViewById(R.id.loginButton);
+        Button forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
 
-        authRepository = new FirebaseAuthRepository(
+        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
         if (authRepository.isUserSignedIn()) {
-            loginSuccessful(authRepository.getCurrentUserId());
+            loginSuccessful();
         }
 
         loginButton.setOnClickListener(v -> {
@@ -60,7 +64,7 @@ public class LoginActivity extends AppCompatActivity {
             authRepository.signIn(email, password, new AuthRepository.AuthCallback() {
                 @Override
                 public void onSuccess(String userId) {
-                    loginSuccessful(userId);
+                    loginSuccessful();
                 }
 
                 @Override
@@ -77,21 +81,22 @@ public class LoginActivity extends AppCompatActivity {
             Intent forgotPasswordPage = new Intent(this, ForgotPasswordActivity.class);
             startActivity(forgotPasswordPage);
         });
-
     }
 
-    protected void loginSuccessful(String userId) {
+    /**
+     * Fetches the current user's roles and navigates to DashboardChoiceActivity if they
+     * hold both roles, or directly to their single assigned dashboard otherwise.
+     */
+    protected void loginSuccessful() {
         RoleManager roleManager = new RoleManager();
         roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
             @Override
             public void onRolesFetched(List<String> roles) {
                 if (roleManager.hasBothRoles(roles)) {
-                    // navigate to the dashboard selector
                     Intent intent = new Intent(LoginActivity.this, DashboardChoiceActivity.class);
                     startActivity(intent);
                     finish();
                 } else {
-                    // navigate to the dashboard they have
                     Class<?> dashboard = roleManager.getDashboardActivity(roles.get(0));
                     Intent intent = new Intent(LoginActivity.this, dashboard);
                     startActivity(intent);
@@ -105,6 +110,4 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
     }
-
-
 }
