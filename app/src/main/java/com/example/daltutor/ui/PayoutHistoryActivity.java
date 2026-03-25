@@ -33,13 +33,13 @@ public class PayoutHistoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment_history);
 
-        RecyclerView recyclerView = findViewById(R.id.rv_payment_history);
-        progressBar = findViewById(R.id.progress_bar);
-        tvEmpty = findViewById(R.id.tv_empty);
+        // RecyclerView recyclerView = findViewById(R.id.rv_payment_history);
+        // progressBar = findViewById(R.id.progress_bar);
+        // tvEmpty = findViewById(R.id.tv_empty);
 
         adapter = new PayoutHistoryAdapter();
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(adapter);
+        // recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        // recyclerView.setAdapter(adapter);
 
         FirebaseAuthRepository authRepo = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
