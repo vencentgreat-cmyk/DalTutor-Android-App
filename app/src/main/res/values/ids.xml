@@ -52,4 +52,5 @@
     <item name="tv_payment_amount" type="id" />
     <item name="tv_payment_status" type="id" />
     <item name="tv_session_count" type="id" />
+    <item name="payout_activity_button" type="id" />
 </resources>

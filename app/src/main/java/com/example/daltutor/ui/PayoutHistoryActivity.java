@@ -1,6 +1,7 @@
 package com.example.daltutor.ui;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -12,7 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.daltutor.R;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.payment.FirebasePayoutRepository;
-import com.example.daltutor.payment.PayoutHistoryViewModelFactory;
+import com.example.daltutor.ui.PayoutHistoryAdapter;
+import com.example.daltutor.ui.PayoutHistoryViewModel;
+import com.example.daltutor.ui.PayoutHistoryViewModelFactory;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -23,23 +26,23 @@ public class PayoutHistoryActivity extends AppCompatActivity {
 
     static final String EXTRA_TUTOR_ID = "extra_tutor_id";
 
-    private PayoutHistoryViewModel viewModel;
-    private PayoutHistoryAdapter adapter;
-    private ProgressBar progressBar;
-    private TextView tvEmpty;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        PayoutHistoryViewModel viewModel;
+        PayoutHistoryAdapter adapter;
+        TextView tvEmpty;
+        ProgressBar progressBar;
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment_history);
 
-        // RecyclerView recyclerView = findViewById(R.id.rv_payment_history);
-        // progressBar = findViewById(R.id.progress_bar);
-        // tvEmpty = findViewById(R.id.tv_empty);
+        RecyclerView recyclerView = findViewById(R.id.rv_payment_history);
+        progressBar = findViewById(R.id.progress_bar);
+        tvEmpty = findViewById(R.id.tv_empty);
 
         adapter = new PayoutHistoryAdapter();
-        // recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        // recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapter);
 
         FirebaseAuthRepository authRepo = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
@@ -52,18 +55,35 @@ public class PayoutHistoryActivity extends AppCompatActivity {
                 new PayoutHistoryViewModelFactory(new FirebasePayoutRepository()))
                 .get(PayoutHistoryViewModel.class);
 
-        viewModel.getPayments().observe(this, payments -> {
-            // TODO: wire up adapter
+
+
+        viewModel.getPayouts().observe(this, payouts -> {
+            if (payouts == null || payouts.isEmpty()) {
+                tvEmpty.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+            } else {
+                tvEmpty.setVisibility(View.GONE);
+                recyclerView.setVisibility(View.VISIBLE);
+                adapter.setPayouts(payouts);
+            }
         });
 
         viewModel.getError().observe(this, msg -> {
-            // TODO: show error
+            if (msg != null) {
+                tvEmpty.setText(msg);
+                tvEmpty.setVisibility(View.VISIBLE);
+            }
         });
 
-        viewModel.getLoading().observe(this, isLoading -> {
-            // TODO: show/hide progress
-        });
+        viewModel.getLoading().observe(this, isLoading ->
+            progressBar.setVisibility(isLoading != null && isLoading ? View.VISIBLE : View.GONE)
+        );
 
-        viewModel.loadPayments(tutorId);
+        if (tutorId != null) {
+            viewModel.loadPayments(tutorId);
+        } else {
+            tvEmpty.setText(R.string.please_sign_in_to_view_payment_history);
+            tvEmpty.setVisibility(View.VISIBLE);
+        }
     }
 }

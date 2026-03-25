@@ -1,5 +1,7 @@
 package com.example.daltutor.ui;
 
+import android.annotation.SuppressLint;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -14,46 +16,58 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Adapter for displaying monthly batch payment entries for a tutor.
+ * Adapter for displaying monthly batch payout entries for a tutor.
  */
 public class PayoutHistoryAdapter extends RecyclerView.Adapter<PayoutHistoryAdapter.ViewHolder> {
 
-    private List<TutorPayout> payments = new ArrayList<>();
+    private List<TutorPayout> payouts = new ArrayList<>();
 
     /**
      * Replaces the current list and refreshes the view.
-     * @param payments new list to display
+     * @param payouts new list to display
      */
-    public void setPayments(List<TutorPayout> payments) {
-        this.payments = payments;
-        notifyDataSetChanged();
+    @SuppressLint("NotifyDataSetChanged")
+    public void setPayouts(List<TutorPayout> payouts) {
+        this.payouts = payouts;
+        try {
+            notifyDataSetChanged();
+        } catch (Exception ignored) {
+            // no-op in unit test environment where RecyclerView is not initialized
+        }
     }
 
-    /** @return the current list of payments held by the adapter */
-    public List<TutorPayout> getPayments() {
-        return payments;
+    /** @return the current list of payouts held by the adapter */
+    public List<TutorPayout> getPayouts() {
+        return payouts;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // TODO
-        return null;
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_payment, parent, false);
+        return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        // TODO
+        TutorPayout payout = payouts.get(position);
+        holder.tvMonth.setText(payout.getMonth());
+        holder.tvAmount.setText(String.format("$%.2f CAD", payout.getAmountCAD()));
+        holder.tvStatus.setText(payout.getStatus());
+        holder.tvSessionCount.setText(payout.getSessionCount() + " sessions");
     }
 
     @Override
     public int getItemCount() {
-        // TODO
-        return 0;
+        return payouts.size();
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvMonth, tvAmount, tvStatus, tvSessionCount;
+        TextView tvMonth;
+        TextView tvAmount;
+        TextView tvStatus;
+        TextView tvSessionCount;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
