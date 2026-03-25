@@ -102,8 +102,28 @@ public class TutorialDetailActivity extends AppCompatActivity {
                 tvStatusMessage.setText(R.string.registration_successful);
             } else {
                 if (price > 0f) {
-                    // TODO: Check if student can register before allowing payment
-                    paypal.processPayment(BigDecimal.valueOf(price));
+                    String uid = authRepository.getCurrentUserId();
+                    if (uid == null) {
+                        tvStatusMessage.setText(R.string.error_not_signed_in);
+                        return;
+                    }
+
+                    new FirebaseTutorialRegistration(
+                            FirebaseDatabase.getInstance(),
+                            tutorialID,
+                            uid,
+                            result -> {
+                                if (result == FirebaseTutorialRegistration.Result.CAN_REGISTER) {
+                                    paypal.processPayment(BigDecimal.valueOf(price));
+                                } else if (result == FirebaseTutorialRegistration.Result.ALREADY_REGISTERED) {
+                                    tvStatusMessage.setText(R.string.tutorial_user_already_registered);
+                                } else if (result == FirebaseTutorialRegistration.Result.TUTORIAL_FULL) {
+                                    tvStatusMessage.setText(R.string.tutorial_full);
+                                } else {
+                                    tvStatusMessage.setText(R.string.error_registration_failed);
+                                }
+                            }
+                    ).canRegister();
                 } else {
                     registerForTutorial();
                 }
@@ -143,14 +163,34 @@ public class TutorialDetailActivity extends AppCompatActivity {
 
     private void registerForTutorial() {
         String uid = authRepository.getCurrentUserId();
-        if (uid != null) {
-            FirebaseTutorialRegistration registration =
-                    new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
-            registration.register();
-            tvStatusMessage.setText(R.string.registration_successful);
-        } else {
+        if (uid == null) {
             tvStatusMessage.setText(R.string.error_not_signed_in);
+            return;
         }
+
+        FirebaseTutorialRegistration registration = new FirebaseTutorialRegistration(
+                FirebaseDatabase.getInstance(),
+                tutorialID,
+                uid,
+                result -> {
+                    switch (result) {
+                        case SUCCESS:
+                            tvStatusMessage.setText(R.string.registration_successful);
+                            break;
+                        case ALREADY_REGISTERED:
+                            tvStatusMessage.setText(R.string.tutorial_user_already_registered);
+                            break;
+                        case TUTORIAL_FULL:
+                            tvStatusMessage.setText(R.string.tutorial_full);
+                            break;
+                        case ERROR:
+                            tvStatusMessage.setText(R.string.error_registration_failed);
+                            break;
+                    }
+                }
+        );
+
+        registration.register();
     }
 
     /**

@@ -10,48 +10,103 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Firebase implementation of TutorialRegistration that registers a user for a tutorial
- * by checking capacity against current enrollment before writing to the database.
+ * Firebase implementation of TutorialRegistration.
+ * Checks capacity and existing enrollment before writing to the database.
  */
 public class FirebaseTutorialRegistration implements TutorialRegistration {
+
+    public enum Result { SUCCESS, CAN_REGISTER, ALREADY_REGISTERED, TUTORIAL_FULL, ERROR }
+
+    public interface Callback {
+        void onResult(Result result);
+    }
+
     private final DatabaseReference tutorialRef;
     private final String userID;
+    private final Callback callback;
 
     /**
-     * @param database the FirebaseDatabase instance used to build the tutorial reference
-     * @param tutorialID the unique identifier of the tutorial node in the database
-     * @param userID the unique identifier of the user to register
+     * @param database   FirebaseDatabase instance used to build the tutorial reference
+     * @param tutorialID unique identifier of the tutorial node in the database
+     * @param userID     unique identifier of the user to register
+     * @param callback   receives the outcome of the registration attempt
      */
-    public FirebaseTutorialRegistration(FirebaseDatabase database, String tutorialID, String userID) {
-        if (tutorialID == null) throw new IllegalArgumentException("Tutorial ID required");
+    public FirebaseTutorialRegistration(
+            @NonNull FirebaseDatabase database,
+            @NonNull String tutorialID,
+            @NonNull String userID,
+            @NonNull Callback callback) {
+        if (tutorialID.isEmpty()) throw new IllegalArgumentException("Tutorial ID must not be empty");
+        if (userID.isEmpty()) throw new IllegalArgumentException("User ID must not be empty");
+
         this.tutorialRef = database.getReference().child("tutorials").child(tutorialID);
         this.userID = userID;
+        this.callback = callback;
     }
 
     /**
-     * Initiates registration by checking tutorial capacity.
+     * Reads current enrollment and capacity, then registers the user if space is available.
      */
     @Override
     public void register() {
-        getTutorialCapacity();
+        fetchEnrollment(snapshot -> {
+            if (snapshot.alreadyRegistered) {
+                callback.onResult(Result.ALREADY_REGISTERED);
+                return;
+            }
+            if (snapshot.isFull) {
+                callback.onResult(Result.TUTORIAL_FULL);
+                return;
+            }
+            snapshot.registeredUsers.add(userID);
+            tutorialRef.child("registeredUsers").setValue(snapshot.registeredUsers)
+                    .addOnSuccessListener(unused -> callback.onResult(Result.SUCCESS))
+                    .addOnFailureListener(e -> callback.onResult(Result.ERROR));
+        });
     }
 
     /**
-     * Fetches the tutorial's capacity and current enrollment count from Firebase.
-     * If space is available, registers the user under the tutorial's registeredUsers node.
-     * Reads the tutorial's maxCapacity and registeredUsers list, then registers
-     * the user if the tutorial has capacity and they aren't already registered.
+     * Checks whether the user can register without writing to the database.
      */
     @Override
-    public void getTutorialCapacity() {
+    public void canRegister() {
+        fetchEnrollment(snapshot -> {
+            if (snapshot.alreadyRegistered) {
+                callback.onResult(Result.ALREADY_REGISTERED);
+            } else if (snapshot.isFull) {
+                callback.onResult(Result.TUTORIAL_FULL);
+            } else {
+                callback.onResult(Result.CAN_REGISTER);
+            }
+        });
+    }
+
+    // --- Private helpers ---
+
+    private interface EnrollmentCallback {
+        void onFetched(EnrollmentSnapshot snapshot);
+    }
+
+    private static class EnrollmentSnapshot {
+        final List<String> registeredUsers;
+        final boolean isFull;
+        final boolean alreadyRegistered;
+
+        EnrollmentSnapshot(List<String> registeredUsers, boolean isFull, boolean alreadyRegistered) {
+            this.registeredUsers = registeredUsers;
+            this.isFull = isFull;
+            this.alreadyRegistered = alreadyRegistered;
+        }
+    }
+
+    private void fetchEnrollment(EnrollmentCallback enrollmentCallback) {
         tutorialRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 Integer maxCapacity = snapshot.child("maxCapacity").getValue(Integer.class);
-                DataSnapshot registeredSnapshot = snapshot.child("registeredUsers");
 
                 List<String> registeredUsers = new ArrayList<>();
-                for (DataSnapshot userSnapshot : registeredSnapshot.getChildren()) {
+                for (DataSnapshot userSnapshot : snapshot.child("registeredUsers").getChildren()) {
                     String uid = userSnapshot.getValue(String.class);
                     if (uid != null) registeredUsers.add(uid);
                 }
@@ -59,15 +114,12 @@ public class FirebaseTutorialRegistration implements TutorialRegistration {
                 boolean isFull = maxCapacity != null && registeredUsers.size() >= maxCapacity;
                 boolean alreadyRegistered = registeredUsers.contains(userID);
 
-                if (!isFull && !alreadyRegistered) {
-                    registeredUsers.add(userID);
-                    tutorialRef.child("registeredUsers").setValue(registeredUsers);
-                }
+                enrollmentCallback.onFetched(new EnrollmentSnapshot(registeredUsers, isFull, alreadyRegistered));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                /* do nothing */
+                callback.onResult(Result.ERROR);
             }
         });
     }
