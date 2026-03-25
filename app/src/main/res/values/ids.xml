@@ -45,4 +45,11 @@
     <item name="detail_text_description" type="id" />
     <item name="detail_tutorial_title" type="id" />
     <item name="et_tutorial_price" type="id" />
+    <item name="rv_payment_history" type="id" />
+    <item name="progress_bar" type="id" />
+    <item name="tv_empty" type="id" />
+    <item name="tv_payment_month" type="id" />
+    <item name="tv_payment_amount" type="id" />
+    <item name="tv_payment_status" type="id" />
+    <item name="tv_session_count" type="id" />
 </resources>
