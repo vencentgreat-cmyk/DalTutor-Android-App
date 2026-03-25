@@ -38,10 +38,20 @@ public class PayPalManager {
     private final AppCompatActivity activity;
 
     public PayPalManager(AppCompatActivity activity, PaymentCallback callback) {
+        this(activity, callback, new PayPalConfiguration()
+                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                .clientId("YOUR_CLIENT_ID"));
+    }
+
+    public PayPalManager(
+            AppCompatActivity activity,
+            PaymentCallback callback,
+            PayPalConfiguration config
+    ) {
         this.callback = callback;
         this.activity = activity;
+        this.payPalConfig = config;
 
-        configPayPal();
         initActivityLauncher();
     }
 
