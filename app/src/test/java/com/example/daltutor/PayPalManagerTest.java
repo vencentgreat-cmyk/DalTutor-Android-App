@@ -17,7 +17,6 @@ import com.paypal.android.sdk.payments.PayPalConfiguration;
 import com.paypal.android.sdk.payments.PaymentActivity;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -58,7 +57,6 @@ public class PayPalManagerTest {
     }
 
     @Test
-    @Ignore("Not implemented")
     public void processPayment_launchesActivity() {
         BigDecimal amount = new BigDecimal("10.00");
 
@@ -68,7 +66,6 @@ public class PayPalManagerTest {
     }
 
     @Test
-    @Ignore("Not implemented")
     public void onCancel_callsCallback() {
         androidx.activity.result.ActivityResult result =
                 new androidx.activity.result.ActivityResult(RESULT_CANCELED, null);
@@ -79,7 +76,6 @@ public class PayPalManagerTest {
     }
 
     @Test
-    @Ignore("Not implemented")
     public void onInvalid_callsError() {
         androidx.activity.result.ActivityResult result =
                 new androidx.activity.result.ActivityResult(
@@ -93,7 +89,6 @@ public class PayPalManagerTest {
     }
 
     @Test
-    @Ignore("Not implemented")
     public void resultOk_withoutConfirmation_doesNothing() {
         Intent data = new Intent();
 
