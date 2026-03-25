@@ -4,6 +4,6 @@ public interface TutorialRegistration {
 
     void register();
 
-    void getTutorialCapacity();
+    void canRegister();
 
 }

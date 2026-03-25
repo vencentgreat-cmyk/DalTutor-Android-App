@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,9 +13,12 @@ import com.example.daltutor.R;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.core.TutorialSession;
 import com.example.daltutor.data.FirebaseTutorialRegistration;
+import com.example.daltutor.payment.PayPalManager;
+import com.example.daltutor.payment.PaymentCallback;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -37,6 +41,10 @@ public class TutorialDetailActivity extends AppCompatActivity {
     private TextView textDescription;
     private TextView textDateTime;
     private TextView textLocation;
+    private TextView textPrice;
+    private TextView tvStatusMessage;
+
+    private FirebaseAuthRepository authRepository;
 
     private static final DateTimeFormatter DISPLAY_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy  h:mm a");
@@ -58,16 +66,33 @@ public class TutorialDetailActivity extends AppCompatActivity {
         showLoading();
 
         Button registerButton  = findViewById(R.id.tutorialRegisterButton);
-        TextView tvStatusMessage = findViewById(R.id.tvStatusMessage);
 
-        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
+        authRepository = new FirebaseAuthRepository(
                 FirebaseAuth.getInstance(),
                 FirebaseDatabase.getInstance(),
                 this
         );
 
+        PayPalManager paypal = new PayPalManager(this, new PaymentCallback() {
+            @Override
+            public void onSuccess(String paymentId, String state) {
+                registerForTutorial();
+            }
+
+            @Override
+            public void onCancel() {
+                Toast.makeText(getApplicationContext(), "Transaction canceled", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Toast.makeText(getApplicationContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+
         registerButton.setOnClickListener(v -> {
             String scenario = getIntent().getStringExtra("TEST_SCENARIO");
+            double price = getIntent().getDoubleExtra("PRICE", 0);
 
             if ("NOT_FOUND".equals(scenario)) {
                 tvStatusMessage.setText(R.string.tutorial_not_found);
@@ -76,14 +101,31 @@ public class TutorialDetailActivity extends AppCompatActivity {
             } else if ("SUCCESS".equals(scenario)) {
                 tvStatusMessage.setText(R.string.registration_successful);
             } else {
-                String uid = authRepository.getCurrentUserId();
-                if (uid != null) {
-                    FirebaseTutorialRegistration registration =
-                            new FirebaseTutorialRegistration(FirebaseDatabase.getInstance(), tutorialID, uid);
-                    registration.register();
-                    tvStatusMessage.setText(R.string.registration_successful);
+                if (price > 0f) {
+                    String uid = authRepository.getCurrentUserId();
+                    if (uid == null) {
+                        tvStatusMessage.setText(R.string.error_not_signed_in);
+                        return;
+                    }
+
+                    new FirebaseTutorialRegistration(
+                            FirebaseDatabase.getInstance(),
+                            tutorialID,
+                            uid,
+                            result -> {
+                                if (result == FirebaseTutorialRegistration.Result.CAN_REGISTER) {
+                                    paypal.processPayment(BigDecimal.valueOf(price));
+                                } else if (result == FirebaseTutorialRegistration.Result.ALREADY_REGISTERED) {
+                                    tvStatusMessage.setText(R.string.tutorial_user_already_registered);
+                                } else if (result == FirebaseTutorialRegistration.Result.TUTORIAL_FULL) {
+                                    tvStatusMessage.setText(R.string.tutorial_full);
+                                } else {
+                                    tvStatusMessage.setText(R.string.error_registration_failed);
+                                }
+                            }
+                    ).canRegister();
                 } else {
-                    tvStatusMessage.setText(R.string.error_not_signed_in);
+                    registerForTutorial();
                 }
             }
             tvStatusMessage.setVisibility(View.VISIBLE);
@@ -119,6 +161,38 @@ public class TutorialDetailActivity extends AppCompatActivity {
         showFromIntent();
     }
 
+    private void registerForTutorial() {
+        String uid = authRepository.getCurrentUserId();
+        if (uid == null) {
+            tvStatusMessage.setText(R.string.error_not_signed_in);
+            return;
+        }
+
+        FirebaseTutorialRegistration registration = new FirebaseTutorialRegistration(
+                FirebaseDatabase.getInstance(),
+                tutorialID,
+                uid,
+                result -> {
+                    switch (result) {
+                        case SUCCESS:
+                            tvStatusMessage.setText(R.string.registration_successful);
+                            break;
+                        case ALREADY_REGISTERED:
+                            tvStatusMessage.setText(R.string.tutorial_user_already_registered);
+                            break;
+                        case TUTORIAL_FULL:
+                            tvStatusMessage.setText(R.string.tutorial_full);
+                            break;
+                        case ERROR:
+                            tvStatusMessage.setText(R.string.error_registration_failed);
+                            break;
+                    }
+                }
+        );
+
+        registration.register();
+    }
+
     /**
      * Binds all view references from the layout to their corresponding fields.
      */
@@ -129,7 +203,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textDescription = findViewById(R.id.detail_text_description);
         textDateTime    = findViewById(R.id.detail_text_date_time);
         textLocation    = findViewById(R.id.detail_text_location);
-        textTitle = findViewById(R.id.detail_tutorial_title);
+        textTitle       = findViewById(R.id.detail_tutorial_title);
+        textPrice       = findViewById(R.id.detail_text_price);
+        tvStatusMessage = findViewById(R.id.tvStatusMessage);
     }
 
     /**
@@ -141,6 +217,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         String description  = getIntent().getStringExtra("DESCRIPTION");
         String rawDateTime  = getIntent().getStringExtra("DATE_TIME");
         String locationName = getIntent().getStringExtra("LOCATION_NAME");
+        double price = getIntent().getDoubleExtra("PRICE", 0f);
 
         progressBar.setVisibility(View.GONE);
         textError.setVisibility(View.GONE);
@@ -156,6 +233,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
         textDescription.setText(description);
         textDateTime.setText(parseDateTime(rawDateTime));
         textLocation.setText(locationName);
+        textPrice.setText(price <= 0f ? "Free" : "$" + price);
     }
 
     /**
