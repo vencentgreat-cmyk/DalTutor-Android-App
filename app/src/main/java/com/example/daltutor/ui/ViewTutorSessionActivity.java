@@ -39,9 +39,9 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
 
         //create array of fake students
         ArrayList<Student> students = new ArrayList<>();
-        Student s1 = new Student("Bob", "Bob@dal.ca", "B00123456");
-        Student s2 = new Student("Alice", "Alice@dal.ca", "B00987654");
-        Student s3 = new Student("Carol", "Carol@dal.ca", "B01900001");
+        Student s1 = new Student("Bob", "Bob@dal.ca", "B00123456", 8.5);
+        Student s2 = new Student("Alice", "Alice@dal.ca", "B00987654", 7.9);
+        Student s3 = new Student("Carol", "Carol@dal.ca", "B01900001", 9.2);
 
 
         Intent intent = getIntent();
@@ -86,7 +86,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         if(student == null){ return; }
         System.out.println(
                 "Name: " + student.getName() + ", Email: " + student.getEmail() +
-                        ", Id: " + student.getId()
+                        ", Id: " + student.getId() + ", Rating: " + student.getRating()
                 );
     }
 
@@ -97,7 +97,8 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                 .setMessage(
                         "Name: " + student.getName() + "\n" +
                         "Email: " + student.getEmail() + "\n" +
-                                "Id: " + student.getId() + "\n"
+                                "Id: " + student.getId() + "\n" +
+                                "Rating: " + student.getRating()
                 )
                 .setPositiveButton("Close", ((dialog, which) -> dialog.dismiss()))
                 .show();
