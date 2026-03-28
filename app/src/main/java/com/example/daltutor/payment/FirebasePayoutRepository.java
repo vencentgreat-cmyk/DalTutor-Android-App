@@ -1,9 +1,18 @@
 package com.example.daltutor.payment;
 
+import com.example.daltutor.model.TutorPayout;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
- * Realtime Database-backed implementation of PaymentRepository.
+ * Realtime Database-backed implementation of PayoutRepository.
  * Reads from payments/{tutorId} and sorts by month descending.
  */
 public class FirebasePayoutRepository implements PayoutRepository {
@@ -21,6 +30,27 @@ public class FirebasePayoutRepository implements PayoutRepository {
 
     @Override
     public void getPaymentsForTutor(String tutorId, FetchPaymentsCallback callback) {
-        // TODO
+        DatabaseReference ref = db.getReference("payments").child(tutorId);
+
+        ref.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                List<TutorPayout> payouts = new ArrayList<>();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    TutorPayout payout = child.getValue(TutorPayout.class);
+                    if (payout != null) {
+                        payouts.add(payout);
+                    }
+                }
+                Collections.sort(payouts,
+                        (a, b) -> b.getMonth().compareTo(a.getMonth()));
+                callback.onSuccess(payouts);
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                callback.onError(error.toException());
+            }
+        });
     }
 }

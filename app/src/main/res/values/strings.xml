@@ -64,4 +64,7 @@
     <string name="no_tutorials">No tutorials</string>
     <string name="price_optional">Price in CAD (optional)</string>
     <string name="error_registration_failed">Could not register</string>
+    <string name="no_payment_history_found">No payment history found.</string>
+    <string name="payout_history">Payout History</string>
+    <string name="please_sign_in_to_view_payment_history">Please sign in to view payment history.</string>
 </resources>

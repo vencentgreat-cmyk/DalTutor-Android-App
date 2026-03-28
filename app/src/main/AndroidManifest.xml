@@ -62,6 +62,10 @@
             android:name=".ui.TutorDashboardActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.PayoutHistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.TutorDashboardActivity"/>
+        <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true"/>
         <activity

@@ -27,7 +27,6 @@ public class PayoutHistoryActivityTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void recyclerView_isDisplayed() {
         try (ActivityScenario<PayoutHistoryActivity> scenario = launchActivity()) {
             onView(withId(R.id.rv_payment_history)).check(matches(isDisplayed()));
@@ -35,7 +34,6 @@ public class PayoutHistoryActivityTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void activityLaunches_withoutCrashing() {
         try (ActivityScenario<PayoutHistoryActivity> scenario = launchActivity()) {
             onView(withId(R.id.rv_payment_history)).check(matches(isDisplayed()));

@@ -39,7 +39,6 @@ public class PayoutHistoryUiAutomatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void paymentHistoryScreen_isVisible() {
         UiObject2 recycler = device.wait(
                 Until.findObject(By.res("com.example.daltutor", "rv_payment_history")),
@@ -49,7 +48,6 @@ public class PayoutHistoryUiAutomatorTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void progressBar_isNotVisible_byDefault() {
         // progress bar should be gone initially
         UiObject2 progressBar = device.findObject(
