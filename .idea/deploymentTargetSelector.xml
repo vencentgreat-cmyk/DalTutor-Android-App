@@ -9,13 +9,13 @@
       <SelectionState runConfigName="UserPreferencesActivityUITest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="uiElementsVisibleTest()">
+      <SelectionState runConfigName="ViewTutorSessionActivityTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="UserPreferencesActivityUITest (1)">
+      <SelectionState runConfigName="whenStudentsExist_noStudentLabelIsHidden()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="clearSubjectPreferenceTest()">
+      <SelectionState runConfigName="SessionListUiTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

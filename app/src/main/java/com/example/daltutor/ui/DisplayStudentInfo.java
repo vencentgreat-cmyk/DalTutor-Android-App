@@ -38,7 +38,7 @@ public class DisplayStudentInfo extends AppCompatActivity {
         String name = getIntent().getStringExtra("STUDENT_NAME");
         String email = getIntent().getStringExtra("STUDENT_EMAIL");
         String id = getIntent().getStringExtra("STUDENT_ID");
-        Double rating = getIntent().getDoubleExtra("STUDENT_RATING");
+        Double rating = getIntent().getDoubleExtra("STUDENT_RATING", 0.0);
 
         // Display in TextViews
         TextView studentName = findViewById(R.id.studentName);
@@ -49,6 +49,6 @@ public class DisplayStudentInfo extends AppCompatActivity {
         studentName.setText(name);
         studentEmail.setText(email);
         studentId.setText(id);
-        studentRating.setText()
+        studentRating.setText(String.valueOf(rating));
     }
 }
