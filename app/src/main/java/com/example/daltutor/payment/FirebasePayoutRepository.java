@@ -13,7 +13,7 @@ import java.util.List;
 
 /**
  * Realtime Database-backed implementation of PayoutRepository.
- * Reads from payments/{tutorId} and sorts by month descending.
+ * Reads and writes under payments/{tutorId}.
  */
 public class FirebasePayoutRepository implements PayoutRepository {
 
@@ -30,27 +30,31 @@ public class FirebasePayoutRepository implements PayoutRepository {
 
     @Override
     public void getPaymentsForTutor(String tutorId, FetchPaymentsCallback callback) {
-        DatabaseReference ref = db.getReference("payments").child(tutorId);
-
-        ref.addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(DataSnapshot snapshot) {
-                List<TutorPayout> payouts = new ArrayList<>();
-                for (DataSnapshot child : snapshot.getChildren()) {
-                    TutorPayout payout = child.getValue(TutorPayout.class);
-                    if (payout != null) {
-                        payouts.add(payout);
+        db.getReference("payments").child(tutorId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(DataSnapshot snapshot) {
+                        List<TutorPayout> payouts = new ArrayList<>();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            TutorPayout payout = child.getValue(TutorPayout.class);
+                            if (payout != null) {
+                                payouts.add(payout);
+                            }
+                        }
+                        Collections.sort(payouts,
+                                (a, b) -> b.getMonth().compareTo(a.getMonth()));
+                        callback.onSuccess(payouts);
                     }
-                }
-                Collections.sort(payouts,
-                        (a, b) -> b.getMonth().compareTo(a.getMonth()));
-                callback.onSuccess(payouts);
-            }
 
-            @Override
-            public void onCancelled(DatabaseError error) {
-                callback.onError(error.toException());
-            }
-        });
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+                        callback.onError(error.toException());
+                    }
+                });
+    }
+
+    @Override
+    public void savePayout(TutorPayout payout, SaveCallback callback) {
+        // TODO
     }
 }
