@@ -69,7 +69,7 @@ public class PayPalLinkRepositoryTest {
     public void savePayPalEmail_onFailure_callsCallbackOnFailure() {
         PayPalLinkRepository.LinkCallback callback = mock(PayPalLinkRepository.LinkCallback.class);
         DatabaseError dbError = mock(DatabaseError.class);
-        when(dbError.toException()).thenReturn((DatabaseException) new Exception("write failed"));
+        when(dbError.toException()).thenReturn(mock(DatabaseException.class));
         ArgumentCaptor<DatabaseReference.CompletionListener> cap =
                 ArgumentCaptor.forClass(DatabaseReference.CompletionListener.class);
 
@@ -116,7 +116,7 @@ public class PayPalLinkRepositoryTest {
         PayPalLinkRepository.FetchEmailCallback callback =
                 mock(PayPalLinkRepository.FetchEmailCallback.class);
         DatabaseError dbError = mock(DatabaseError.class);
-        when(dbError.toException()).thenReturn((DatabaseException) new Exception("read failed"));
+        when(dbError.toException()).thenReturn(mock(DatabaseException.class));
         ArgumentCaptor<ValueEventListener> cap = ArgumentCaptor.forClass(ValueEventListener.class);
 
         sut.getPayPalEmail(TUTOR_ID, callback);
