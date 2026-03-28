@@ -44,7 +44,7 @@ public class PayoutHistoryViewModelTest {
         TutorPayout p2 = new TutorPayout("2", "tutor-123", "2026-02", 300.0, "PAID", 1740787200000L, 3);
 
         doAnswer(inv -> {
-            ((FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Arrays.asList(p1, p2));
+            ((PayoutRepository.FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Arrays.asList(p1, p2));
             return null;
         }).when(mockRepository).getPaymentsForTutor(eq("tutor-123"), any());
 
@@ -61,7 +61,7 @@ public class PayoutHistoryViewModelTest {
         TutorPayout newer = new TutorPayout("1", "tutor-123", "2026-03", 500.0, "PAID", 1743465600000L, 4);
 
         doAnswer(inv -> {
-            ((FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Arrays.asList(older, newer));
+            ((PayoutRepository.FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Arrays.asList(older, newer));
             return null;
         }).when(mockRepository).getPaymentsForTutor(eq("tutor-123"), any());
 
@@ -76,7 +76,7 @@ public class PayoutHistoryViewModelTest {
     @Test
     public void loadPayments_onError_updatesErrorLiveData() {
         doAnswer(inv -> {
-            ((FetchPaymentsCallback) inv.getArgument(1)).onError(new Exception("Network error"));
+            ((PayoutRepository.FetchPaymentsCallback) inv.getArgument(1)).onError(new Exception("Network error"));
             return null;
         }).when(mockRepository).getPaymentsForTutor(eq("tutor-123"), any());
 
@@ -88,7 +88,7 @@ public class PayoutHistoryViewModelTest {
     @Test
     public void loadPayments_onEmptyList_setsEmptyPayouts() {
         doAnswer(inv -> {
-            ((FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Collections.emptyList());
+            ((PayoutRepository.FetchPaymentsCallback) inv.getArgument(1)).onSuccess(Collections.emptyList());
             return null;
         }).when(mockRepository).getPaymentsForTutor(eq("tutor-123"), any());
 
