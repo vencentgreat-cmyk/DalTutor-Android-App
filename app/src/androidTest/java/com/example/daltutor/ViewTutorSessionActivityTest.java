@@ -180,7 +180,8 @@ public class ViewTutorSessionActivityTest {
         onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
                 perform(click());
 
-        onView(withText(contains(7.5))).check(matches(isDisplayed()));
+        onView(withText(containsString("8.5")))   // Bob's rating from fake data
+                .check(matches(isDisplayed()));
     }
 
     @Test
