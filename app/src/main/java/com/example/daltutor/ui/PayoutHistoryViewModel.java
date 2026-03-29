@@ -5,7 +5,6 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.daltutor.model.TutorPayout;
-import com.example.daltutor.payment.FetchPaymentsCallback;
 import com.example.daltutor.payment.PayoutRepository;
 
 import java.util.ArrayList;
@@ -31,11 +30,12 @@ public class PayoutHistoryViewModel extends ViewModel {
 
     /**
      * Triggers a fetch of payouts for the given tutor.
+     *
      * @param tutorId the UID of the tutor
      */
     public void loadPayments(String tutorId) {
         loading.setValue(true);
-        repository.getPaymentsForTutor(tutorId, new FetchPaymentsCallback() {
+        repository.getPaymentsForTutor(tutorId, new PayoutRepository.FetchPaymentsCallback() {
             @Override
             public void onSuccess(List<TutorPayout> result) {
                 loading.setValue(false);
