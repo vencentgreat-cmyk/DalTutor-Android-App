@@ -40,19 +40,25 @@ public class LinkPayPalActivity extends AppCompatActivity {
         textStatus  = findViewById(R.id.text_status);
         progress    = findViewById(R.id.progress_saving);
 
-        linkRepository = (testRepository != null) ? testRepository : new FirebasePayPalLinkRepository();
+        if (testRepository != null) {
+            linkRepository = testRepository;
+        } else {
+            linkRepository = new FirebasePayPalLinkRepository();
+        }
 
-        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
-                FirebaseAuth.getInstance(),
-                FirebaseDatabase.getInstance(),
-                this
-        );
-
-        currentTutorId = authRepository.getCurrentUserId();
+        String intentId = getIntent().getStringExtra("TUTOR_ID");
+        if (intentId != null) {
+            currentTutorId = intentId;
+        } else {
+            FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
+                    FirebaseAuth.getInstance(),
+                    FirebaseDatabase.getInstance(),
+                    this
+            );
+            currentTutorId = authRepository.getCurrentUserId();
+        }
 
         btnSave.setOnClickListener(v -> onSaveClicked());
-
-        currentTutorId = "test-tutor-123";
     }
 
     private void onSaveClicked() {
