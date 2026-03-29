@@ -39,8 +39,10 @@
         android:text="@string/view_tutor_session"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/create_tutorial_button" />
+        app:layout_constraintTop_toBottomOf="@+id/create_tutorial_button"
+        app:layout_constraintVertical_bias="1.0" />
 
     <Button
         android:id="@+id/create_tutorial_button"
@@ -51,6 +53,7 @@
         android:layout_marginEnd="107dp"
         android:text="@string/create_tutorial_session"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tutorDashboardTitle" />
 
@@ -59,12 +62,23 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="134dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:layout_marginEnd="135dp"
         android:text="@string/payout_history"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnViewSession" />
+
+    <Button
+        android:id="@+id/link_paypal_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="144dp"
+        android:layout_marginTop="32dp"
+        android:text="@string/link_paypal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/payout_activity_button" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

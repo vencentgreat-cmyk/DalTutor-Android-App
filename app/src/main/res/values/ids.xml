@@ -56,4 +56,5 @@
     <item name="input_paypal_email" type="id" />
     <item name="btn_save_paypal" type="id" />
     <item name="text_status" type="id" />
+    <item name="link_paypal_btn" type="id" />
 </resources>
