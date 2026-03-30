@@ -45,4 +45,16 @@
     <item name="detail_text_description" type="id" />
     <item name="detail_tutorial_title" type="id" />
     <item name="et_tutorial_price" type="id" />
+    <item name="rv_payment_history" type="id" />
+    <item name="progress_bar" type="id" />
+    <item name="tv_empty" type="id" />
+    <item name="tv_payment_month" type="id" />
+    <item name="tv_payment_amount" type="id" />
+    <item name="tv_payment_status" type="id" />
+    <item name="tv_session_count" type="id" />
+    <item name="payout_activity_button" type="id" />
+    <item name="input_paypal_email" type="id" />
+    <item name="btn_save_paypal" type="id" />
+    <item name="text_status" type="id" />
+    <item name="link_paypal_btn" type="id" />
 </resources>

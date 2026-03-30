@@ -63,4 +63,18 @@
     <string name="registration_successful">Registration Successful!</string>
     <string name="no_tutorials">No tutorials</string>
     <string name="price_optional">Price in CAD (optional)</string>
+    <string name="error_registration_failed">Could not register</string>
+    <string name="no_payment_history_found">No payment history found.</string>
+    <string name="payout_history">Payout History</string>
+    <string name="please_sign_in_to_view_payment_history">Please sign in to view payment history.</string>
+    <string name="link_paypal_title">Link PayPal Account</string>
+    <string name="link_paypal_subtitle">Enter the PayPal email address where you\'d like to receive payouts.</string>
+    <string name="hint_paypal_email">PayPal email address</string>
+    <string name="btn_save_paypal">Save</string>
+    <string name="paypal_linked_success">PayPal account linked successfully.</string>
+    <string name="error_email_empty">Please enter an email address.</string>
+    <string name="error_email_invalid">Please enter a valid email address.</string>
+    <string name="error_save_failed">Failed to save. Please try again.</string>
+    <string name="payment_success">Success!</string>
+    <string name="link_paypal">Link Paypal</string>
 </resources>

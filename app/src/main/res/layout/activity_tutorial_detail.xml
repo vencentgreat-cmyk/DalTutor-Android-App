@@ -57,6 +57,13 @@
         android:textSize="16sp"
         android:layout_marginTop="8dp" />
 
+    <TextView
+        android:id="@+id/detail_text_price"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="16sp" />
+
     <Button
         android:id="@+id/tutorialRegisterButton"
         android:layout_width="wrap_content"

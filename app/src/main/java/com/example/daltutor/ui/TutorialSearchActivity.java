@@ -158,6 +158,7 @@ public class TutorialSearchActivity extends AppCompatActivity {
             intent.putExtra("DESCRIPTION", tutorial.getDescription());
             intent.putExtra("DATE_TIME", tutorial.getDateTime());
             intent.putExtra("LOCATION_NAME", tutorial.getLocationName());
+            intent.putExtra("PRICE", tutorial.getPriceCAD());
             startActivity(intent);
         });
     }

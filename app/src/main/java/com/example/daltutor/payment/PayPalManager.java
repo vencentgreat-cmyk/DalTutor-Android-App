@@ -3,7 +3,6 @@ package com.example.daltutor.payment;
 import static android.app.Activity.RESULT_OK;
 
 import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.util.Log;
@@ -34,22 +33,25 @@ public class PayPalManager {
 
     private final PaymentCallback callback;
     private ActivityResultLauncher<Intent> activityResultLauncher;
-    private PayPalConfiguration payPalConfig;
+    private final PayPalConfiguration payPalConfig;
     private final AppCompatActivity activity;
 
     public PayPalManager(AppCompatActivity activity, PaymentCallback callback) {
-        this.callback = callback;
-        this.activity = activity;
-
-        configPayPal();
-        initActivityLauncher();
+        this(activity, callback, new PayPalConfiguration()
+                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                .clientId("AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc"));
     }
 
-    private void configPayPal() {
-        String PAYPAL_CLIENT_ID = "AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc";
-        payPalConfig = new PayPalConfiguration()
-                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
-                .clientId(PAYPAL_CLIENT_ID);
+    public PayPalManager(
+            AppCompatActivity activity,
+            PaymentCallback callback,
+            PayPalConfiguration config
+    ) {
+        this.callback = callback;
+        this.activity = activity;
+        this.payPalConfig = config;
+
+        initActivityLauncher();
     }
 
     private void initActivityLauncher() {
@@ -66,27 +68,7 @@ public class PayPalManager {
                             );
                         }
 
-                        if (confirmation != null) {
-                            try {
-                                String paymentDetails = confirmation.toJSONObject().toString(4);
-                                Log.i(TAG, paymentDetails);
-
-                                JSONObject payObj = new JSONObject(paymentDetails);
-                                String payID = payObj.getJSONObject("response").getString("id");
-                                String state = payObj.getJSONObject("response").getString("state");
-
-                                if (callback != null) {
-                                    callback.onSuccess(payID, state);
-                                }
-
-                            } catch (JSONException e) {
-                                Log.e(TAG, "JSON error", e);
-
-                                if (callback != null) {
-                                    callback.onError(e);
-                                }
-                            }
-                        }
+                        paymentSuccess(confirmation);
 
                     } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
                         Log.d(TAG, "Launcher Result Invalid");
@@ -104,6 +86,30 @@ public class PayPalManager {
                     }
                 }
         );
+    }
+
+    private void paymentSuccess(PaymentConfirmation confirmation) {
+        if (confirmation != null) {
+            try {
+                String paymentDetails = confirmation.toJSONObject().toString(4);
+                Log.i(TAG, paymentDetails);
+
+                JSONObject payObj = new JSONObject(paymentDetails);
+                String payID = payObj.getJSONObject("response").getString("id");
+                String state = payObj.getJSONObject("response").getString("state");
+
+                if (callback != null) {
+                    callback.onSuccess(payID, state);
+                }
+
+            } catch (JSONException e) {
+                Log.e(TAG, "JSON error", e);
+
+                if (callback != null) {
+                    callback.onError(e);
+                }
+            }
+        }
     }
 
     /**
