@@ -19,29 +19,27 @@ public class NotificationManager {
     }
 
     public void onTutorialPosted(Tutorial tutorial, Student student) {
-        // AC 3: Check if student has disabled notifications
         if (!student.isNotificationsEnabled()) {
             return;
         }
 
-        // Handle the test data structure (teammate used name/email for subject/skill)
-        String preferredSubject = student.getPreferredSubject() != null ? student.getPreferredSubject() : student.getName();
-        String preferredSkill = student.getEmail();
+        String preferredSubject = student.getPreferredSubject();
+        String preferredSkill = student.getPreferredSkillLevel();
 
-        // AC 1: Check if tutorial matches student preferences
-        boolean isMatch = false;
-        if (tutorial.getClassSubjectCode() != null && tutorial.getClassSubjectCode().equals(preferredSubject) &&
-                tutorial.getDescription() != null && tutorial.getDescription().equals(preferredSkill)) {
-            isMatch = true;
-        }
+        boolean isMatch = preferredSubject != null
+                && tutorial.getClassSubjectCode() != null
+                && tutorial.getClassSubjectCode().equals(preferredSubject)
+                && (preferredSkill == null
+                || tutorial.getDescription() == null
+                || tutorial.getDescription().equals(preferredSkill));
 
         if (isMatch) {
-            List<Notification> notifications = studentNotifications.getOrDefault(student.getId(), new ArrayList<>());
+            List<Notification> notifications = studentNotifications
+                    .getOrDefault(student.getId(), new ArrayList<>());
 
-            // AC 4: Prevent duplicate notifications for the same tutorial
             for (Notification n : notifications) {
                 if (n.getTutorialId().equals(tutorial.getId())) {
-                    return; // Duplicate found, exit early
+                    return;
                 }
             }
 

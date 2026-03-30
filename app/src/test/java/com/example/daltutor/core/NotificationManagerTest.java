@@ -22,16 +22,15 @@ public class NotificationManagerTest {
     public void setUp() {
         notificationManager = new NotificationManager();
 
-        // Student with preferences: subject = "Math", skill level = "Beginner"
-        student = new Student("student1", "Math", "Beginner");
+        student = new Student("student1", "Alice", "alice@test.com");
+        student.setPreferredSubject("Math");
+        student.setPreferredSkillLevel("Beginner");
         student.setNotificationsEnabled(true);
-
 
         matchingTutorial = new Tutorial();
         matchingTutorial.setId("tut_001");
         matchingTutorial.setClassSubjectCode("Math");
         matchingTutorial.setDescription("Beginner");
-
 
         nonMatchingTutorial = new Tutorial();
         nonMatchingTutorial.setId("tut_002");

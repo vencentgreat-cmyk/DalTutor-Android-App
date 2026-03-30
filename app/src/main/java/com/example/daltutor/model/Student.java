@@ -1,32 +1,23 @@
 package com.example.daltutor.model;
 
-import androidx.annotation.NonNull;
 import java.io.Serializable;
 
-/**
- * Represents a student registered in a tutor session.
- */
 public class Student implements Serializable {
 
     private String id;
     private String name;
     private String email;
-
-    // 你为 Notification Tests 添加的字段
     private String preferredSubject;
     private String preferredSkillLevel;
     private boolean notificationsEnabled = true;
 
-
     public Student() {}
-
 
     public Student(String id, String name, String email) {
         this.id = id;
         this.name = name;
         this.email = email;
     }
-
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -38,12 +29,11 @@ public class Student implements Serializable {
     public void setEmail(String email) { this.email = email; }
 
     public boolean isNotificationsEnabled() { return notificationsEnabled; }
-    public void setNotificationsEnabled(boolean notificationsEnabled) {
-        this.notificationsEnabled = notificationsEnabled;
-    }
+    public void setNotificationsEnabled(boolean enabled) { this.notificationsEnabled = enabled; }
 
     public String getPreferredSubject() { return preferredSubject; }
-    public void setPreferredSubject(String preferredSubject) {
-        this.preferredSubject = preferredSubject;
-    }
+    public void setPreferredSubject(String preferredSubject) { this.preferredSubject = preferredSubject; }
+
+    public String getPreferredSkillLevel() { return preferredSkillLevel; }
+    public void setPreferredSkillLevel(String preferredSkillLevel) { this.preferredSkillLevel = preferredSkillLevel; }
 }
