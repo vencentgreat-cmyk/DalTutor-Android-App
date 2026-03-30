@@ -6,7 +6,7 @@ variables:
   ANDROID_SDK_TOOLS: "14742923"
 
 before_script:
-  - export ANDROID_HOME=/root/android-sdk
+  - export ANDROID_HOME=/opt/android-sdk
   - export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
   - echo "sdk.dir=$ANDROID_HOME" > local.properties
   - chmod +x ./gradlew
