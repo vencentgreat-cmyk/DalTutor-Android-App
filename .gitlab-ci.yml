@@ -1,13 +1,23 @@
-image: mingc/android-build-box:jdk17
+image: eclipse-temurin:17-jdk
 
 variables:
-  ANDROID_COMPILE_SDK: "36"
-  ANDROID_BUILD_TOOLS: "35.0.0"
-  ANDROID_SDK_TOOLS: "14742923"
+  ANDROID_COMPILE_SDK: "34"
+  ANDROID_BUILD_TOOLS: "34.0.0"
+  ANDROID_SDK_TOOLS: "11076708"
 
 before_script:
-  - export ANDROID_HOME=/opt/android-sdk
-  - export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
+  - apt-get --quiet update --yes
+  - apt-get --quiet install --yes wget unzip lib32stdc++6 lib32z1
+  - export ANDROID_HOME="${PWD}/android-sdk"
+  - install -d $ANDROID_HOME
+  - wget -q https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip -O cmdtools.zip
+  - unzip -q cmdtools.zip -d $ANDROID_HOME/cmdline-tools
+  - mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
+  - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+  - yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
+  - sdkmanager --sdk_root=$ANDROID_HOME "platforms;android-${ANDROID_COMPILE_SDK}"
+  - sdkmanager --sdk_root=$ANDROID_HOME "platform-tools"
+  - sdkmanager --sdk_root=$ANDROID_HOME "build-tools;${ANDROID_BUILD_TOOLS}"
   - echo "sdk.dir=$ANDROID_HOME" > local.properties
   - chmod +x ./gradlew
 
