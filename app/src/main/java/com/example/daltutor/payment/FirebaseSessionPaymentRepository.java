@@ -28,11 +28,40 @@ public class FirebaseSessionPaymentRepository implements SessionPaymentRepositor
 
     @Override
     public void getPendingPayouts(String tutorId, String month, FetchCallback callback) {
-        // TODO
+        db.getReference("sessionPayments").child(tutorId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(DataSnapshot snapshot) {
+                        List<SessionPayment> pending = new ArrayList<>();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            SessionPayment payment = child.getValue(SessionPayment.class);
+                            if (payment != null
+                                    && month.equals(payment.getMonth())
+                                    && !payment.isPaidOut()) {
+                                pending.add(payment);
+                            }
+                        }
+                        callback.onSuccess(pending);
+                    }
+
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+                        callback.onError(error.toException());
+                    }
+                });
     }
 
     @Override
     public void recordSessionPayment(SessionPayment payment, SaveCallback callback) {
-        // TODO
+        db.getReference("sessionPayments")
+                .child(payment.getTutorId())
+                .child(payment.getSessionId())
+                .setValue(payment, (error, ref) -> {
+                    if (error != null) {
+                        callback.onError(error.toException());
+                    } else {
+                        callback.onSuccess();
+                    }
+                });
     }
 }

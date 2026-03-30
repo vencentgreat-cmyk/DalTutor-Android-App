@@ -14,7 +14,6 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -47,14 +46,12 @@ public class PayPalLinkRepositoryTest {
 
     // savePayPalEmail
     @Test
-    @Ignore("Implementation pending")
     public void savePayPalEmail_writesToCorrectPath() {
         sut.savePayPalEmail(TUTOR_ID, EMAIL, mock(PayPalLinkRepository.LinkCallback.class));
         verify(emailRef).setValue(eq(EMAIL), any());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void savePayPalEmail_onSuccess_callsCallbackOnSuccess() {
         PayPalLinkRepository.LinkCallback callback = mock(PayPalLinkRepository.LinkCallback.class);
         ArgumentCaptor<DatabaseReference.CompletionListener> cap =
@@ -68,7 +65,6 @@ public class PayPalLinkRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void savePayPalEmail_onFailure_callsCallbackOnFailure() {
         PayPalLinkRepository.LinkCallback callback = mock(PayPalLinkRepository.LinkCallback.class);
         DatabaseError dbError = mock(DatabaseError.class);
@@ -85,7 +81,6 @@ public class PayPalLinkRepositoryTest {
 
     // getPayPalEmail
     @Test
-    @Ignore("Implementation pending")
     public void getPayPalEmail_whenEmailExists_returnsEmail() {
         PayPalLinkRepository.FetchEmailCallback callback =
                 mock(PayPalLinkRepository.FetchEmailCallback.class);
@@ -101,7 +96,6 @@ public class PayPalLinkRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void getPayPalEmail_whenNoEmailSet_returnsNull() {
         PayPalLinkRepository.FetchEmailCallback callback =
                 mock(PayPalLinkRepository.FetchEmailCallback.class);
@@ -117,7 +111,6 @@ public class PayPalLinkRepositoryTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void getPayPalEmail_onDatabaseError_callsOnError() {
         PayPalLinkRepository.FetchEmailCallback callback =
                 mock(PayPalLinkRepository.FetchEmailCallback.class);

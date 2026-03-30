@@ -50,6 +50,8 @@ dependencies {
     implementation libs.constraintlayout
     implementation libs.play.services.location
     implementation libs.recyclerview
+    implementation libs.espresso.core
+    implementation libs.androidx.junit
     testImplementation libs.constraintlayout
     testImplementation libs.constraintlayout.core
     implementation libs.google.firebase.database

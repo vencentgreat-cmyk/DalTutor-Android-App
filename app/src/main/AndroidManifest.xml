@@ -66,6 +66,10 @@
             android:exported="false"
             android:parentActivityName=".ui.TutorDashboardActivity"/>
         <activity
+            android:name=".ui.LinkPayPalActivity"
+            android:exported="true"
+            android:parentActivityName=".ui.TutorDashboardActivity"/>
+        <activity
             android:name=".ui.RegistrationActivity"
             android:exported="true"/>
         <activity
