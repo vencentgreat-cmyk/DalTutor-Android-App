@@ -75,5 +75,6 @@
     <string name="error_email_empty">Please enter an email address.</string>
     <string name="error_email_invalid">Please enter a valid email address.</string>
     <string name="error_save_failed">Failed to save. Please try again.</string>
+    <string name="payment_success">Success!</string>
     <string name="link_paypal">Link Paypal</string>
 </resources>
