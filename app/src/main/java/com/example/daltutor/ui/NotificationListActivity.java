@@ -52,7 +52,7 @@ public class NotificationListActivity extends AppCompatActivity {
 
     private void addNotificationItem(Tutorial tutorial) {
         Button item = new Button(this);
-        item.setId(R.id.notificationItem);
+
         String label = tutorial.getTitle() != null ? tutorial.getTitle() :
                 tutorial.getClassSubjectCode() + " " + tutorial.getClassNumericCode();
         item.setText("New tutorial: " + label);
