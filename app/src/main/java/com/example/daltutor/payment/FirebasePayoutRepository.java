@@ -3,7 +3,6 @@ package com.example.daltutor.payment;
 import com.example.daltutor.model.TutorPayout;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
@@ -55,6 +54,15 @@ public class FirebasePayoutRepository implements PayoutRepository {
 
     @Override
     public void savePayout(TutorPayout payout, SaveCallback callback) {
-        // TODO
+        db.getReference("payments")
+                .child(payout.getTutorId())
+                .child(payout.getPaymentId())
+                .setValue(payout, (error, ref) -> {
+                    if (error != null) {
+                        callback.onError(error.toException());
+                    } else {
+                        callback.onSuccess();
+                    }
+                });
     }
 }

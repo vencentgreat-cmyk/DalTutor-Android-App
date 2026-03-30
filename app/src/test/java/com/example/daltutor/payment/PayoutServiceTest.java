@@ -105,7 +105,6 @@ public class PayoutServiceTest {
 
     // missing PayPal account tests
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_whenNoEmailLinked_callsOnMissingPayPalAccount() {
         givenEmail(null);
         PayoutService.PayoutResultCallback callback = mock(PayoutService.PayoutResultCallback.class);
@@ -117,7 +116,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_whenEmailIsBlank_callsOnMissingPayPalAccount() {
         givenEmail("  ");
         PayoutService.PayoutResultCallback callback = mock(PayoutService.PayoutResultCallback.class);
@@ -129,7 +127,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_whenEmailFetchFails_callsOnFailure() {
         givenEmailError();
         PayoutService.PayoutResultCallback callback = mock(PayoutService.PayoutResultCallback.class);
@@ -142,7 +139,6 @@ public class PayoutServiceTest {
 
     // payout triggered for paid sessions
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_withSessions_callsGatewayWithCorrectTotal() {
         givenEmail(EMAIL);
         givenSessions(Arrays.asList(session(50.0), session(75.0)));
@@ -156,7 +152,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_withNoSessions_skipsGatewayAndCallsOnSuccess() {
         givenEmail(EMAIL);
         givenSessions(Collections.emptyList());
@@ -169,7 +164,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_whenSessionFetchFails_callsOnFailure() {
         givenEmail(EMAIL);
         givenSessionError();
@@ -182,7 +176,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_onSuccess_persistsSuccessRecord() {
         givenEmail(EMAIL);
         givenSessions(Collections.singletonList(session(100.0)));
@@ -202,7 +195,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_onSuccess_callsOnSuccess() {
         givenEmail(EMAIL);
         givenSessions(Collections.singletonList(session(100.0)));
@@ -218,7 +210,6 @@ public class PayoutServiceTest {
 
     // failed payout
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_onGatewayFailure_persistsFailedRecord() {
         givenEmail(EMAIL);
         givenSessions(Collections.singletonList(session(80.0)));
@@ -236,7 +227,6 @@ public class PayoutServiceTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void triggerMonthlyPayout_onGatewayFailure_callsOnFailure() {
         givenEmail(EMAIL);
         givenSessions(Collections.singletonList(session(80.0)));
