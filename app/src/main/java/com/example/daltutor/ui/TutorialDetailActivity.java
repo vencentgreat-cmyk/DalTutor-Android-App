@@ -7,6 +7,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.daltutor.R;
@@ -73,63 +74,9 @@ public class TutorialDetailActivity extends AppCompatActivity {
                 this
         );
 
-        PayPalManager paypal = new PayPalManager(this, new PaymentCallback() {
-            @Override
-            public void onSuccess(String paymentId, String state) {
-                registerForTutorial();
-            }
+        PayPalManager paypal = getPaypal();
 
-            @Override
-            public void onCancel() {
-                Toast.makeText(getApplicationContext(), "Transaction canceled", Toast.LENGTH_SHORT).show();
-            }
-
-            @Override
-            public void onError(Exception e) {
-                Toast.makeText(getApplicationContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        registerButton.setOnClickListener(v -> {
-            String scenario = getIntent().getStringExtra("TEST_SCENARIO");
-            double price = getIntent().getDoubleExtra("PRICE", 0);
-
-            if ("NOT_FOUND".equals(scenario)) {
-                tvStatusMessage.setText(R.string.tutorial_not_found);
-            } else if ("FULL".equals(scenario)) {
-                tvStatusMessage.setText(R.string.tutorial_full);
-            } else if ("SUCCESS".equals(scenario)) {
-                tvStatusMessage.setText(R.string.registration_successful);
-            } else {
-                if (price > 0f) {
-                    String uid = authRepository.getCurrentUserId();
-                    if (uid == null) {
-                        tvStatusMessage.setText(R.string.error_not_signed_in);
-                        return;
-                    }
-
-                    new FirebaseTutorialRegistration(
-                            FirebaseDatabase.getInstance(),
-                            tutorialID,
-                            uid,
-                            result -> {
-                                if (result == FirebaseTutorialRegistration.Result.CAN_REGISTER) {
-                                    paypal.processPayment(BigDecimal.valueOf(price));
-                                } else if (result == FirebaseTutorialRegistration.Result.ALREADY_REGISTERED) {
-                                    tvStatusMessage.setText(R.string.tutorial_user_already_registered);
-                                } else if (result == FirebaseTutorialRegistration.Result.TUTORIAL_FULL) {
-                                    tvStatusMessage.setText(R.string.tutorial_full);
-                                } else {
-                                    tvStatusMessage.setText(R.string.error_registration_failed);
-                                }
-                            }
-                    ).canRegister();
-                } else {
-                    registerForTutorial();
-                }
-            }
-            tvStatusMessage.setVisibility(View.VISIBLE);
-        });
+        setupRegisterButton(registerButton, paypal);
 
         String sessionId = getIntent().getStringExtra("SESSION_ID");
 
@@ -159,6 +106,76 @@ public class TutorialDetailActivity extends AppCompatActivity {
         }
 
         showFromIntent();
+    }
+
+    private void setupRegisterButton(Button registerButton, PayPalManager paypal) {
+        registerButton.setOnClickListener(v -> {
+            String scenario = getIntent().getStringExtra("TEST_SCENARIO");
+            double price = getIntent().getDoubleExtra("PRICE", 0);
+
+            if ("NOT_FOUND".equals(scenario)) {
+                tvStatusMessage.setText(R.string.tutorial_not_found);
+            } else if ("FULL".equals(scenario)) {
+                tvStatusMessage.setText(R.string.tutorial_full);
+            } else if ("SUCCESS".equals(scenario)) {
+                tvStatusMessage.setText(R.string.registration_successful);
+            } else {
+                if (price > 0f) {
+                    String uid = authRepository.getCurrentUserId();
+                    if (uid == null) {
+                        tvStatusMessage.setText(R.string.error_not_signed_in);
+                        return;
+                    }
+
+                    startPayment(uid, paypal, price);
+                } else {
+                    registerForTutorial();
+                }
+            }
+            tvStatusMessage.setVisibility(View.VISIBLE);
+        });
+    }
+
+    @NonNull
+    private PayPalManager getPaypal() {
+        return new PayPalManager(this, new PaymentCallback() {
+            @Override
+            public void onSuccess(String paymentId, String state) {
+                PaymentSuccessFragment fragment = PaymentSuccessFragment.newInstance(paymentId, state);
+                fragment.show(getSupportFragmentManager(), "PaymentSuccessFragment");
+
+                registerForTutorial();
+            }
+
+            @Override
+            public void onCancel() {
+                Toast.makeText(getApplicationContext(), "Transaction canceled", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Toast.makeText(getApplicationContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void startPayment(String uid, PayPalManager paypal, double price) {
+        new FirebaseTutorialRegistration(
+                FirebaseDatabase.getInstance(),
+                tutorialID,
+                uid,
+                result -> {
+                    if (result == FirebaseTutorialRegistration.Result.CAN_REGISTER) {
+                        paypal.processPayment(BigDecimal.valueOf(price));
+                    } else if (result == FirebaseTutorialRegistration.Result.ALREADY_REGISTERED) {
+                        tvStatusMessage.setText(R.string.tutorial_user_already_registered);
+                    } else if (result == FirebaseTutorialRegistration.Result.TUTORIAL_FULL) {
+                        tvStatusMessage.setText(R.string.tutorial_full);
+                    } else {
+                        tvStatusMessage.setText(R.string.error_registration_failed);
+                    }
+                }
+        ).canRegister();
     }
 
     private void registerForTutorial() {
