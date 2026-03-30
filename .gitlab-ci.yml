@@ -1,11 +1,12 @@
-image: jangrewe/gitlab-ci-android
+image: mingc/android-build-box:jdk17
+
 variables:
   ANDROID_COMPILE_SDK: "36"
   ANDROID_BUILD_TOOLS: "35.0.0"
   ANDROID_SDK_TOOLS: "14742923"
 
 before_script:
-  - export ANDROID_HOME=/opt/android-sdk-linux
+  - export ANDROID_HOME=/opt/android-sdk
   - export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin
   - echo "sdk.dir=$ANDROID_HOME" > local.properties
   - chmod +x ./gradlew
