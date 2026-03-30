@@ -17,17 +17,17 @@ public class Student implements Serializable {
     private String preferredSkillLevel;
     private boolean notificationsEnabled = true;
 
-    // 无参构造函数（Firebase 通常需要）
+
     public Student() {}
 
-    // 完整的构造函数
+
     public Student(String id, String name, String email) {
         this.id = id;
         this.name = name;
         this.email = email;
     }
 
-    // Getter 和 Setter
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

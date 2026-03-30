@@ -29,25 +29,39 @@ public class NotificationUIAutomatorTest {
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
         device.pressHome();
 
-        // Launch app
         Context context = ApplicationProvider.getApplicationContext();
         Intent intent = context.getPackageManager()
                 .getLaunchIntentForPackage("com.example.daltutor");
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
+        // 等待主页面
+        device.wait(Until.hasObject(By.res("com.example.daltutor:id/login_button")), 8000);
+        UiObject2 loginBtn = device.findObject(By.res("com.example.daltutor:id/login_button"));
+        if (loginBtn != null) {
+            loginBtn.click();
+        }
 
-        device.wait(Until.hasObject(By.res("com.example.daltutor:id/login_button")), TIMEOUT);
-        device.findObject(By.res("com.example.daltutor:id/login_button")).click();
+        // 等待登录页面
+        boolean loginPageAppeared = device.wait(
+                Until.hasObject(By.res("com.example.daltutor:id/loginEmail")), 8000);
 
+        if (!loginPageAppeared) {
+            // 如果还没出现，再等一次
+            device.waitForIdle(3000);
+        }
 
-        device.wait(Until.hasObject(By.res("com.example.daltutor:id/loginEmail")), TIMEOUT);
-        device.findObject(By.res("com.example.daltutor:id/loginEmail")).setText("student@test.com");
-        device.findObject(By.res("com.example.daltutor:id/loginPassword")).setText("password123");
-        device.findObject(By.res("com.example.daltutor:id/loginButton")).click();
+        UiObject2 emailField = device.findObject(By.res("com.example.daltutor:id/loginEmail"));
+        UiObject2 passwordField = device.findObject(By.res("com.example.daltutor:id/loginPassword"));
+        UiObject2 loginButton = device.findObject(By.res("com.example.daltutor:id/loginButton"));
 
+        if (emailField != null && passwordField != null && loginButton != null) {
+            emailField.setText("student@test.com");
+            passwordField.setText("password123");
+            loginButton.click();
+        }
 
-        device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationBellIcon")), TIMEOUT);
+        device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationBellIcon")), 10000);
     }
     // AC 2 — Notification list is visible after clicking bell icon
     @Test
@@ -80,7 +94,7 @@ public class NotificationUIAutomatorTest {
         firstNotification.click();
 
         UiObject2 tutorialDetailScreen = device.wait(
-                Until.findObject(By.res("com.example.daltutor:id/tutorialDetailLayout")),
+                Until.findObject(By.res("com.example.daltutor:id/activity_tutorial_detail_root")),
                 TIMEOUT
         );
         assertNotNull("Tutorial detail page should be displayed", tutorialDetailScreen);
