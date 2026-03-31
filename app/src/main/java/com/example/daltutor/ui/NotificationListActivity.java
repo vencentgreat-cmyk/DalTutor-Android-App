@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.daltutor.R;
 import com.example.daltutor.model.Tutorial;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
@@ -28,6 +29,39 @@ public class NotificationListActivity extends AppCompatActivity {
 
         notificationList = findViewById(R.id.notificationList);
 
+        String uid = FirebaseAuth.getInstance().getCurrentUser() != null
+                ? FirebaseAuth.getInstance().getCurrentUser().getUid() : null;
+
+        if (uid == null) {
+            Toast.makeText(this, "Not signed in", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        FirebaseDatabase.getInstance().getReference("users").child(uid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(DataSnapshot userSnapshot) {
+                        Boolean notificationsEnabled = userSnapshot.child("notificationsEnabled").getValue(Boolean.class);
+                        String preferredSubject = userSnapshot.child("preferredSubject").getValue(String.class);
+
+                        if (notificationsEnabled != null && !notificationsEnabled) {
+                            Toast.makeText(NotificationListActivity.this,
+                                    "Notifications are disabled", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        loadTutorials(preferredSubject);
+                    }
+
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+                        Toast.makeText(NotificationListActivity.this,
+                                "Failed to load user data", Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    private void loadTutorials(String preferredSubject) {
         FirebaseDatabase.getInstance().getReference("tutorials")
                 .addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
@@ -38,7 +72,10 @@ public class NotificationListActivity extends AppCompatActivity {
                             Tutorial tutorial = child.getValue(Tutorial.class);
                             if (tutorial != null) {
                                 tutorial.setId(child.getKey());
-                                addNotificationItem(tutorial);
+                                if (preferredSubject == null ||
+                                        preferredSubject.equals(tutorial.getClassSubjectCode())) {
+                                    addNotificationItem(tutorial);
+                                }
                             }
                         }
                     }

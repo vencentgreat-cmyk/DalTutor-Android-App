@@ -82,9 +82,12 @@ public class NotificationUIAutomatorTest {
 
         device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationList")), TIMEOUT);
 
+        // 等待 Firebase 加载完成，给更多时间
+        device.waitForIdle(3000);
+
         UiObject2 firstNotification = device.wait(
                 Until.findObject(By.desc("notificationItem")),
-                TIMEOUT
+                10000
         );
         assertNotNull("There should be at least one notification", firstNotification);
         firstNotification.click();
