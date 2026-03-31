@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +19,7 @@ import com.google.firebase.database.ValueEventListener;
 public class NotificationListActivity extends AppCompatActivity {
 
     private LinearLayout notificationList;
+    private boolean firstItem = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +33,7 @@ public class NotificationListActivity extends AppCompatActivity {
                     @Override
                     public void onDataChange(DataSnapshot snapshot) {
                         notificationList.removeAllViews();
+                        firstItem = true;
                         for (DataSnapshot child : snapshot.getChildren()) {
                             Tutorial tutorial = child.getValue(Tutorial.class);
                             if (tutorial != null) {
@@ -52,6 +53,11 @@ public class NotificationListActivity extends AppCompatActivity {
 
     private void addNotificationItem(Tutorial tutorial) {
         Button item = new Button(this);
+
+        if (firstItem) {
+            item.setContentDescription("notificationItem");
+            firstItem = false;
+        }
 
         String label = tutorial.getTitle() != null ? tutorial.getTitle() :
                 tutorial.getClassSubjectCode() + " " + tutorial.getClassNumericCode();

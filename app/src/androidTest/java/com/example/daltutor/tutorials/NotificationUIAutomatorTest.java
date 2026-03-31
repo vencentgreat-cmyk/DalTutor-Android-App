@@ -35,19 +35,16 @@ public class NotificationUIAutomatorTest {
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
-        // 等待主页面
         device.wait(Until.hasObject(By.res("com.example.daltutor:id/login_button")), 8000);
         UiObject2 loginBtn = device.findObject(By.res("com.example.daltutor:id/login_button"));
         if (loginBtn != null) {
             loginBtn.click();
         }
 
-        // 等待登录页面
         boolean loginPageAppeared = device.wait(
                 Until.hasObject(By.res("com.example.daltutor:id/loginEmail")), 8000);
 
         if (!loginPageAppeared) {
-            // 如果还没出现，再等一次
             device.waitForIdle(3000);
         }
 
@@ -63,7 +60,7 @@ public class NotificationUIAutomatorTest {
 
         device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationBellIcon")), 10000);
     }
-    // AC 2 — Notification list is visible after clicking bell icon
+
     @Test
     public void testNotificationListIsDisplayed() {
         UiObject2 bellIcon = device.findObject(
@@ -79,7 +76,6 @@ public class NotificationUIAutomatorTest {
         assertNotNull("Notification list should be displayed", notificationList);
     }
 
-    // AC 2 — Clicking a notification navigates to tutorial detail page
     @Test
     public void testClickNotificationOpensTutorialDetail() {
         device.findObject(By.res("com.example.daltutor:id/notificationBellIcon")).click();
@@ -87,7 +83,7 @@ public class NotificationUIAutomatorTest {
         device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationList")), TIMEOUT);
 
         UiObject2 firstNotification = device.wait(
-                Until.findObject(By.res("com.example.daltutor:id/notificationItem")),
+                Until.findObject(By.desc("notificationItem")),
                 TIMEOUT
         );
         assertNotNull("There should be at least one notification", firstNotification);
@@ -100,10 +96,8 @@ public class NotificationUIAutomatorTest {
         assertNotNull("Tutorial detail page should be displayed", tutorialDetailScreen);
     }
 
-    // AC 3 — Disabling notifications in Settings stops new notifications
     @Test
     public void testDisableNotificationsInSettings() {
-        // Navigate to Settings
         device.findObject(By.res("com.example.daltutor:id/settingsButton")).click();
 
         device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationToggle")), TIMEOUT);
@@ -113,7 +107,6 @@ public class NotificationUIAutomatorTest {
         );
         assertNotNull("Notification toggle should be visible in Settings", toggle);
 
-        // Turn off notifications
         if (toggle.isChecked()) {
             toggle.click();
         }
@@ -121,7 +114,6 @@ public class NotificationUIAutomatorTest {
         assertTrue("Notification toggle should be off", !toggle.isChecked());
     }
 
-    // AC 3 — Re-enabling notifications in Settings works
     @Test
     public void testReEnableNotificationsInSettings() {
         device.findObject(By.res("com.example.daltutor:id/settingsButton")).click();
@@ -132,7 +124,6 @@ public class NotificationUIAutomatorTest {
                 By.res("com.example.daltutor:id/notificationToggle")
         );
 
-        // Make sure it's off first, then turn on
         if (toggle.isChecked()) {
             toggle.click();
         }
