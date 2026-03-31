@@ -1,59 +1,39 @@
 package com.example.daltutor.model;
 
-import androidx.annotation.NonNull;
-
 import java.io.Serializable;
 
-/**
- * Represents a student registered in a tutor session.
- * Name is derived from the user's email (local part before '@').
- */
 public class Student implements Serializable {
 
-    /** The student's display name, derived from their email address. */
-    private String name;
-
-    /** The student's email address. */
-    private String email;
-
-    /** The student's Firebase user ID. */
     private String id;
+    private String name;
+    private String email;
+    private String preferredSubject;
+    private String preferredSkillLevel;
+    private boolean notificationsEnabled = true;
 
-    /**
-     * Constructs a Student with all details except an id.
-     *
-     * @param name  the student's display name (derived from email)
-     * @param email the student's email address
-     */
-    public Student(String name, String email) {
-        this.name  = name;
-        this.email = email;
-    }
+    public Student() {}
 
-    /**
-     * Constructs a Student with all required details.
-     *
-     * @param name  the student's display name (derived from email)
-     * @param email the student's email address
-     * @param id    the student's Firebase user ID
-     */
     public Student(String name, String email, String id) {
-        this.name  = name;
+        this.name = name;
         this.email = email;
-        this.id    = id;
+        this.id = id;
     }
 
-    /** Returns the student's display name. */
-    @NonNull
-    @Override
-    public String toString() { return name; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    /** Returns the student's display name. */
-    public String getName()  { return name; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    /** Returns the student's email address. */
     public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    /** Returns the student's Firebase user ID. */
-    public String getId()    { return id; }
+    public boolean isNotificationsEnabled() { return notificationsEnabled; }
+    public void setNotificationsEnabled(boolean enabled) { this.notificationsEnabled = enabled; }
+
+    public String getPreferredSubject() { return preferredSubject; }
+    public void setPreferredSubject(String preferredSubject) { this.preferredSubject = preferredSubject; }
+
+    public String getPreferredSkillLevel() { return preferredSkillLevel; }
+    public void setPreferredSkillLevel(String preferredSkillLevel) { this.preferredSkillLevel = preferredSkillLevel; }
 }

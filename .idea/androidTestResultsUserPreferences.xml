@@ -69,20 +69,6 @@
             </AndroidTestResultsTableState>
           </value>
         </entry>
-        <entry key="-1586524979">
-          <value>
-            <AndroidTestResultsTableState>
-              <option name="preferredColumnWidths">
-                <map>
-                  <entry key="Duration" value="90" />
-                  <entry key="Medium_Phone" value="120" />
-                  <entry key="Medium_Phone_2" value="120" />
-                  <entry key="Tests" value="360" />
-                </map>
-              </option>
-            </AndroidTestResultsTableState>
-          </value>
-        </entry>
         <entry key="-1560086601">
           <value>
             <AndroidTestResultsTableState>
@@ -136,13 +122,12 @@
             </AndroidTestResultsTableState>
           </value>
         </entry>
-        <entry key="-697496685">
+        <entry key="-321766535">
           <value>
             <AndroidTestResultsTableState>
               <option name="preferredColumnWidths">
                 <map>
                   <entry key="Duration" value="90" />
-                  <entry key="Medium_Phone_2" value="120" />
                   <entry key="Pixel_6" value="120" />
                   <entry key="Tests" value="360" />
                 </map>
@@ -255,19 +240,6 @@
             </AndroidTestResultsTableState>
           </value>
         </entry>
-        <entry key="1561984560">
-          <value>
-            <AndroidTestResultsTableState>
-              <option name="preferredColumnWidths">
-                <map>
-                  <entry key="Duration" value="90" />
-                  <entry key="Medium_Phone" value="120" />
-                  <entry key="Tests" value="360" />
-                </map>
-              </option>
-            </AndroidTestResultsTableState>
-          </value>
-        </entry>
         <entry key="1648476234">
           <value>
             <AndroidTestResultsTableState>
@@ -288,19 +260,6 @@
                 <map>
                   <entry key="Duration" value="90" />
                   <entry key="Medium_Phone" value="120" />
-                  <entry key="Tests" value="360" />
-                </map>
-              </option>
-            </AndroidTestResultsTableState>
-          </value>
-        </entry>
-        <entry key="2004896976">
-          <value>
-            <AndroidTestResultsTableState>
-              <option name="preferredColumnWidths">
-                <map>
-                  <entry key="Duration" value="90" />
-                  <entry key="Medium_Phone_2" value="120" />
                   <entry key="Tests" value="360" />
                 </map>
               </option>

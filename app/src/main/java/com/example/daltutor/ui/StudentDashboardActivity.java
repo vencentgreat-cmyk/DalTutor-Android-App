@@ -1,12 +1,11 @@
 package com.example.daltutor.ui;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.activity.OnBackPressedCallback;
 import android.content.Intent;
 import android.widget.Button;
 
+import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,19 +17,8 @@ import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
-/**
- * Dashboard for students. Handles logout, blocks back navigation,
- * and provides a placeholder session card for UI testing.
- */
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    /**
-     * Sets up logout behaviour, disables back navigation, and wires up the placeholder
-     * session card, which uses fake data to navigate to TutorialDetailActivity without
-     * a real Firebase fetch.
-     *
-     * @param savedInstanceState the previously saved instance state, or null if none
-     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,7 +47,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
         Button logoutBtn = findViewById(R.id.btnLogout);
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
-
             Intent intent = new Intent(StudentDashboardActivity.this, LandingActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -69,6 +56,22 @@ public class StudentDashboardActivity extends AppCompatActivity {
         Button navigateToTutorialSearch = findViewById(R.id.search_tutorials_btn);
         navigateToTutorialSearch.setOnClickListener(v -> {
             Intent intent = new Intent(StudentDashboardActivity.this, TutorialSearchActivity.class);
+            startActivity(intent);
+        });
+
+        // --- New code for Notification UI Tests ---
+
+        Button bellBtn = findViewById(R.id.notificationBellIcon);
+        bellBtn.setOnClickListener(v -> {
+            // NOTE: NotificationListActivity will be red, this is normal!
+            Intent intent = new Intent(StudentDashboardActivity.this, NotificationListActivity.class);
+            startActivity(intent);
+        });
+
+        Button settingsBtn = findViewById(R.id.settingsButton);
+        settingsBtn.setOnClickListener(v -> {
+            // NOTE: SettingsActivity will be red, this is normal!
+            Intent intent = new Intent(StudentDashboardActivity.this, SettingsActivity.class);
             startActivity(intent);
         });
     }
