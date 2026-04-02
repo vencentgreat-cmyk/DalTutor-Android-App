@@ -40,6 +40,9 @@ android {
             includeAndroidResources = true
             returnDefaultValues = true
         }
+        unitTests.all {
+            jvmArgs '-noverify'
+        }
     }
 }
 
