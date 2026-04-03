@@ -16,6 +16,10 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
+import static org.junit.Assert.assertEquals;
+
+import java.lang.reflect.Field;
+import java.math.BigDecimal;
 
 /**
  * Unit tests for PayPalSdkPayoutGateway.
@@ -41,7 +45,6 @@ public class PayPalSdkPayoutGatewayTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void handleConfirmation_validConfirmation_callsOnSuccess() {
         when(mockConfirmation.getProofOfPayment()).thenReturn(null);// proof present is enough
         // simulate Activity delivering a successful result
@@ -52,7 +55,6 @@ public class PayPalSdkPayoutGatewayTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void handleFailure_callsOnFailure() {
         Exception error = new Exception("User cancelled");
         gateway.handleFailure(error, mockCallback);
@@ -62,7 +64,6 @@ public class PayPalSdkPayoutGatewayTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void handleCancellation_callsOnFailure() {
         gateway.handleCancellation(mockCallback);
 
@@ -71,7 +72,6 @@ public class PayPalSdkPayoutGatewayTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void buildPayment_isCreatedCorrectly() {
         PayPalPayment payment = gateway.buildPayment(AMOUNT, NOTE);
 

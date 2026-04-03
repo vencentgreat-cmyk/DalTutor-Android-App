@@ -2,6 +2,7 @@ package com.example.daltutor.payment;
 
 import static org.junit.Assert.*;
 
+import android.Manifest;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -15,6 +16,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowNotificationManager;
 
 import static org.robolectric.Shadows.shadowOf;
@@ -24,7 +26,7 @@ import static org.robolectric.Shadows.shadowOf;
  * Runs on the JVM with a simulated Android environment
  */
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = Build.VERSION_CODES.O)
+@Config(sdk = Build.VERSION_CODES.TIRAMISU)
 public class PayoutNotificationManagerTest {
 
     private Context context;
@@ -34,13 +36,19 @@ public class PayoutNotificationManagerTest {
     @Before
     public void setUp() {
         context = RuntimeEnvironment.getApplication();
+
+        ShadowApplication shadowApp = shadowOf((android.app.Application) context);
+        shadowApp.grantPermissions(Manifest.permission.POST_NOTIFICATIONS);
+
+        NotificationManager nm = (NotificationManager)
+                context.getSystemService(Context.NOTIFICATION_SERVICE);
+        shadowNm = shadowOf(nm);
+
+        shadowNm.setNotificationsEnabled(true);
         manager = new PayoutNotificationManager(context);
-        shadowNm = shadowOf((NotificationManager)
-                context.getSystemService(Context.NOTIFICATION_SERVICE));
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void constructor_registersNotificationChannel() {
         NotificationManager nm = (NotificationManager)
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -53,14 +61,12 @@ public class PayoutNotificationManagerTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifySuccess_postsOneNotification() {
         manager.notifySuccess(120.50, "PAY-001");
         assertEquals(1, shadowNm.getAllNotifications().size());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifySuccess_notificationContainsAmount() {
         manager.notifySuccess(75.00, "PAY-002");
         Notification n = shadowNm.getAllNotifications().get(0);
@@ -74,7 +80,6 @@ public class PayoutNotificationManagerTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifySuccess_usesCorrectChannel() {
         manager.notifySuccess(50.00, "PAY-003");
         Notification n = shadowNm.getAllNotifications().get(0);
@@ -82,14 +87,12 @@ public class PayoutNotificationManagerTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifyFailure_postsOneNotification() {
         manager.notifyFailure();
         assertEquals(1, shadowNm.getAllNotifications().size());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifyFailure_usesCorrectChannel() {
         manager.notifyFailure();
         Notification n = shadowNm.getAllNotifications().get(0);
@@ -97,14 +100,12 @@ public class PayoutNotificationManagerTest {
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void notifyNoSessions_postsOneNotification() {
         manager.notifyNoSessions();
         assertEquals(1, shadowNm.getAllNotifications().size());
     }
 
     @Test
-    @Ignore("Implementation pending")
     public void multipleNotifications_replaceEachOther_onlyOneVisible() {
         manager.notifySuccess(100.00, "PAY-004");
         manager.notifyFailure();
