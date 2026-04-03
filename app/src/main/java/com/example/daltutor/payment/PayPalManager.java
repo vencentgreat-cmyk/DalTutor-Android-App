@@ -65,6 +65,10 @@ public class PayPalManager {
         this.paymentRepository = paymentRepository;
         this.tutorialRepository = tutorialRepository;
 
+        this.amount = BigDecimal.valueOf(0);
+        this.studentId = "studentId";
+        this.sessionId = "sessionId";
+
         initActivityLauncher();
     }
 
