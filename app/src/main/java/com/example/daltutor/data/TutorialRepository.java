@@ -28,6 +28,11 @@ public interface TutorialRepository {
      */
     void fetchStudentsForTutorial(String tutorialId, StudentCallback callback);
 
+    /**
+     * Fetch the tutor ID for a given tutorial ID.
+     */
+    void fetchTutorForTutorial(String tutorialId, TutorCallback callback);
+
     void saveTutorial(Tutorial tutorial, DatabaseReference.CompletionListener completionListener);
 
     interface TutorialCallback {
@@ -37,6 +42,11 @@ public interface TutorialRepository {
 
     interface StudentCallback {
         void onSuccess(List<Student> students);
+        void onFailure(Exception e);
+    }
+
+    interface TutorCallback {
+        void onSuccess(String tutorId);
         void onFailure(Exception e);
     }
 }

@@ -130,6 +130,33 @@ public class FirebaseTutorialRepository implements TutorialRepository {
     }
 
     /**
+     * Resolves the tutor ID for a tutorial
+     *
+     * @param tutorialId the Firebase push-key of the tutorial
+     * @param callback   delivers the resolved tutor ID or an error
+     */
+    @Override
+    public void fetchTutorForTutorial(String tutorialId, TutorCallback callback) {
+        tutorialsRef.child(tutorialId)
+                .child("createdBy")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        String uid = snapshot.getValue(String.class);
+
+                        if (uid != null) {
+                            callback.onSuccess(uid);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        callback.onFailure(error.toException());
+                    }
+                });
+    }
+
+    /**
      * Fans out to users/{uid} for each UID, collecting results and invoking
      * the callback once all fetches have returned.
      *
