@@ -166,7 +166,7 @@ public class TutorialDetailActivity extends AppCompatActivity {
                 uid,
                 result -> {
                     if (result == FirebaseTutorialRegistration.Result.CAN_REGISTER) {
-                        paypal.processPayment(BigDecimal.valueOf(price));
+                        paypal.processPayment(BigDecimal.valueOf(price), uid, tutorialID);
                     } else if (result == FirebaseTutorialRegistration.Result.ALREADY_REGISTERED) {
                         tvStatusMessage.setText(R.string.tutorial_user_already_registered);
                     } else if (result == FirebaseTutorialRegistration.Result.TUTORIAL_FULL) {
@@ -202,6 +202,8 @@ public class TutorialDetailActivity extends AppCompatActivity {
                             break;
                         case ERROR:
                             tvStatusMessage.setText(R.string.error_registration_failed);
+                            break;
+                        default:
                             break;
                     }
                 }
