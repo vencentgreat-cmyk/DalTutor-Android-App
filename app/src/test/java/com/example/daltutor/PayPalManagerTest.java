@@ -11,6 +11,8 @@ import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.daltutor.data.FirebaseTutorialRepository;
+import com.example.daltutor.payment.FirebaseSessionPaymentRepository;
 import com.example.daltutor.payment.PayPalManager;
 import com.example.daltutor.payment.PaymentCallback;
 import com.paypal.android.sdk.payments.PayPalConfiguration;
@@ -34,6 +36,12 @@ public class PayPalManagerTest {
     @Mock
     ActivityResultLauncher<Intent> launcher;
 
+    @Mock
+    FirebaseSessionPaymentRepository paymentRepository;
+
+    @Mock
+    FirebaseTutorialRepository tutorialRepository;
+
     private PayPalManager manager;
 
     private ActivityResultCallback callbackCaptor;
@@ -53,14 +61,14 @@ public class PayPalManagerTest {
             return launcher;
         });
 
-        manager = new PayPalManager(activity, callback, mockConfig);
+        manager = new PayPalManager(activity, callback, mockConfig, paymentRepository, tutorialRepository);
     }
 
     @Test
     public void processPayment_launchesActivity() {
         BigDecimal amount = new BigDecimal("10.00");
 
-        manager.processPayment(amount);
+        manager.processPayment(amount, "student_01", "tutorial_01");
 
         verify(launcher).launch(any(Intent.class));
     }
