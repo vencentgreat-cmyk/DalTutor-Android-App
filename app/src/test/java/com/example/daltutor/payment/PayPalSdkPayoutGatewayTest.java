@@ -78,5 +78,4 @@ public class PayPalSdkPayoutGatewayTest {
         assertNotNull("Payment object should be created", payment);
         assertTrue("Payment should be valid", payment.isProcessable());
     }
-
 }
