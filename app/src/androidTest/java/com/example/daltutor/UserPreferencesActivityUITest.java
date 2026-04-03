@@ -22,13 +22,13 @@ public class UserPreferencesActivityUITest {
 
     @Test
     public void uiElementsVisibleTest() {
-        Espresso.onView(ViewMatchers.withId(R.id.pref_subject_input))
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         Espresso.onView(ViewMatchers.withId(R.id.pref_course_input))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_subject_btn))
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
         Espresso.onView(ViewMatchers.withId(R.id.pref_course_btn))
@@ -39,16 +39,32 @@ public class UserPreferencesActivityUITest {
     }
 
     @Test
-    public void subjectPreferenceSavedSuccessfully() {
-        Espresso.onView(ViewMatchers.withId(R.id.pref_subject_input))
-                .perform(ViewActions.typeText("Math"), ViewActions.closeSoftKeyboard());
+    public void tutorPreferenceSavedSuccessfully() {
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
+                .perform(ViewActions.typeText("James Tutor"), ViewActions.closeSoftKeyboard());
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_subject_btn))
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
                 .perform(ViewActions.click());
 
         Espresso.onView(ViewMatchers.withId(R.id.pref_save))
                 .perform(ViewActions.click());
 
-        //TODO
+        Espresso.onView(ViewMatchers.withText("James Tutor"))
+                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+    }
+
+    @Test
+    public void coursePreferenceSavedSuccessfully() {
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
+                .perform(ViewActions.typeText("CSCI 3130"), ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
+                .perform(ViewActions.click());
+
+        Espresso.onView(ViewMatchers.withId(R.id.pref_save))
+                .perform(ViewActions.click());
+
+        Espresso.onView(ViewMatchers.withText("CSCI 3130"))
+                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 }

@@ -18,13 +18,13 @@
         android:text="Button" />
 
     <Button
-        android:id="@+id/pref_subject_btn"
+        android:id="@+id/pref_tutor_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Button" />
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/pref_subject_input"
+        android:id="@+id/pref_tutor_input"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
