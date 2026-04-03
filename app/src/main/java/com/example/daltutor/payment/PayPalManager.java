@@ -11,6 +11,9 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.daltutor.data.FirebaseTutorialRepository;
+import com.example.daltutor.data.TutorialRepository;
+import com.example.daltutor.model.SessionPayment;
 import com.paypal.android.sdk.payments.PayPalConfiguration;
 import com.paypal.android.sdk.payments.PayPalPayment;
 import com.paypal.android.sdk.payments.PayPalService;
@@ -35,21 +38,36 @@ public class PayPalManager {
     private ActivityResultLauncher<Intent> activityResultLauncher;
     private final PayPalConfiguration payPalConfig;
     private final AppCompatActivity activity;
+    private final FirebaseSessionPaymentRepository paymentRepository;
+    private final FirebaseTutorialRepository tutorialRepository;
+    private BigDecimal amount;
+    private String studentId;
+    private String sessionId;
 
     public PayPalManager(AppCompatActivity activity, PaymentCallback callback) {
         this(activity, callback, new PayPalConfiguration()
                 .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
-                .clientId("AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc"));
+                .clientId("AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc"),
+                new FirebaseSessionPaymentRepository(),
+                new FirebaseTutorialRepository());
     }
 
     public PayPalManager(
             AppCompatActivity activity,
             PaymentCallback callback,
-            PayPalConfiguration config
+            PayPalConfiguration config,
+            FirebaseSessionPaymentRepository paymentRepository,
+            FirebaseTutorialRepository tutorialRepository
     ) {
         this.callback = callback;
         this.activity = activity;
         this.payPalConfig = config;
+        this.paymentRepository = paymentRepository;
+        this.tutorialRepository = tutorialRepository;
+
+        this.amount = BigDecimal.valueOf(0);
+        this.studentId = "studentId";
+        this.sessionId = "sessionId";
 
         initActivityLauncher();
     }
@@ -68,7 +86,7 @@ public class PayPalManager {
                             );
                         }
 
-                        paymentSuccess(confirmation);
+                        paymentSuccess(confirmation, studentId, amount.doubleValue());
 
                     } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
                         Log.d(TAG, "Launcher Result Invalid");
@@ -88,18 +106,47 @@ public class PayPalManager {
         );
     }
 
-    private void paymentSuccess(PaymentConfirmation confirmation) {
+    private void paymentSuccess(PaymentConfirmation confirmation, String studentId, double amount) {
         if (confirmation != null) {
             try {
                 String paymentDetails = confirmation.toJSONObject().toString(4);
                 Log.i(TAG, paymentDetails);
 
-                JSONObject payObj = new JSONObject(paymentDetails);
-                String payID = payObj.getJSONObject("response").getString("id");
-                String state = payObj.getJSONObject("response").getString("state");
+                JSONObject payObj = new JSONObject(paymentDetails).getJSONObject("response");
+                String payID = payObj.getString("id");
+                String state = payObj.getString("state");
+                String[] dateParts = payObj.getString("create_time").split("-");
+                String date = dateParts[0] + "-" + dateParts[1];
 
                 if (callback != null) {
-                    callback.onSuccess(payID, state);
+                    tutorialRepository.fetchTutorForTutorial(sessionId, new TutorialRepository.TutorCallback() {
+                        @Override
+                        public void onSuccess(String tutorId) {
+                            SessionPayment payment = new SessionPayment(sessionId,
+                                    tutorId,
+                                    studentId,
+                                    amount,
+                                    date);
+                            paymentRepository.recordSessionPayment(payment, new SessionPaymentRepository.SaveCallback() {
+                                @Override
+                                public void onSuccess() {
+                                    Log.i(TAG, "SessionPayment saved successfully");
+                                    callback.onSuccess(payID, state);
+                                }
+
+                                @Override
+                                public void onError(Exception error) {
+                                    Log.e(TAG, "SessionPayment failed to save");
+                                    callback.onError(error);
+                                }
+                            });
+                        }
+
+                        @Override
+                        public void onFailure(Exception e) {
+                            callback.onError(e);
+                        }
+                    });
                 }
 
             } catch (JSONException e) {
@@ -117,9 +164,13 @@ public class PayPalManager {
      *
      * @param amount the payment amount to charge
      */
-    public void processPayment(BigDecimal amount) {
+    public void processPayment(BigDecimal amount, String studentId, String sessionId) {
         final PayPalPayment payPalPayment = new PayPalPayment(
                 amount, "CAD", "Purchase Goods", PayPalPayment.PAYMENT_INTENT_SALE);
+
+        this.amount = amount;
+        this.studentId = studentId;
+        this.sessionId = sessionId;
 
         // Create PayPal Payment activity intent
         final Intent intent = new Intent(activity, PaymentActivity.class);
