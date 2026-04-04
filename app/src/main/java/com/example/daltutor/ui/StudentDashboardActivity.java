@@ -59,6 +59,14 @@ public class StudentDashboardActivity extends AppCompatActivity {
             finish();
         });
 
+        Button preferencesBtn = findViewById(R.id.btn_preferences);
+        if (preferencesBtn != null) {
+            preferencesBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(StudentDashboardActivity.this, UserPreferencesActivity.class);
+                startActivity(intent);
+            });
+        }
+
 
         Button dummySessionCard = findViewById(R.id.session_card_item);
         if (dummySessionCard != null) {
