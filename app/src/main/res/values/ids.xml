@@ -57,4 +57,5 @@
     <item name="btn_save_paypal" type="id" />
     <item name="text_status" type="id" />
     <item name="link_paypal_btn" type="id" />
+    <item name="debug_payout_btn" type="id" />
 </resources>

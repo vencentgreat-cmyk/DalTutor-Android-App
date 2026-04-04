@@ -80,6 +80,9 @@
         <activity
             android:name=".ui.TutorialDetailActivity"
             android:exported="false" />
+        <activity android:name=".ui.DebugPayoutActivity"
+            android:exported="true"
+            android:parentActivityName=".ui.TutorDashboardActivity"/>
 
         <meta-data
             android:name="com.google.android.gms.version"

@@ -39,7 +39,7 @@ public class LoginActivity extends AppCompatActivity {
 
             mAuth.signInWithEmailAndPassword(email, password)
                     .addOnSuccessListener(authResult -> {
-                        Intent intent = new Intent(LoginActivity.this, StudentDashboardActivity.class);
+                        Intent intent = new Intent(LoginActivity.this, DashboardChoiceActivity.class);
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                         startActivity(intent);
                         finish();
