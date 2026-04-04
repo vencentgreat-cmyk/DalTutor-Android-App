@@ -71,6 +71,11 @@ public class SessionListUiTest {
             }
 
             @Override
+            public void fetchTutorForTutorial(String tutorialId, TutorCallback callback) {
+                /* Overwritten in testing */
+            }
+
+            @Override
             public void saveTutorial(Tutorial tutorial,
                                      com.google.firebase.database.DatabaseReference.CompletionListener listener) {
                 /* Overwritten in testing */

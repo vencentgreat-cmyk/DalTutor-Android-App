@@ -77,4 +77,25 @@
     <string name="error_save_failed">Failed to save. Please try again.</string>
     <string name="payment_success">Success!</string>
     <string name="link_paypal">Link Paypal</string>
+    <string name="happy_path_real_payout">Happy Path (real payout)</string>
+    <string name="no_paypal_email">No PayPal Email</string>
+    <string name="no_pending_sessions">No Pending Sessions</string>
+    <string name="clear_log">Clear Log</string>
+    <string name="tap_a_button_to_begin_n">Tap a button to begin...\n</string>
+    <string name="paypal_payout_test">PayPal Payout Test</string>
+    <string name="recipient_paypal_email">Recipient PayPal Email</string>
+    <string name="sandbox_receiver_example_com">sandbox-receiver@example.com</string>
+    <string name="amount_cad">Amount (CAD)</string>
+    <string name="_10_00">10.00</string>
+    <string name="send_payout">Send Payout</string>
+    <string name="results_will_appear_here_n">Results will appear here.\n</string>
+    <string name="payout_debug">Payout Debug</string>
+    <string name="_1_gateway_test">1. GATEWAY TEST</string>
+    <string name="paypal_payout_debug">PayPal Payout Debug</string>
+    <string name="sandbox_receiver_email">Sandbox receiver email</string>
+    <string name="send_via_gateway_only">Send via Gateway Only</string>
+    <string name="_2_full_payout_flow">2. FULL PAYOUT FLOW</string>
+    <string name="runs_payoutservice_for_the_logged_in_tutor_nfetches_email_sessions_from_firebase_calls_paypal_persists_record">Runs PayoutService for the logged-in tutor.\nFetches email + sessions from Firebase, calls PayPal, persists record.</string>
+    <string name="run_full_payout_flow">Run Full Payout Flow</string>
+    <string name="results_will_appear_here">Results will appear here.</string>
 </resources>

@@ -1,57 +1,139 @@
 package com.example.daltutor.payment;
 
-import android.content.Context;
-import android.content.Intent;
+import android.util.Base64;
 import android.util.Log;
 
-import com.paypal.android.sdk.payments.PayPalConfiguration;
+import com.example.daltutor.BuildConfig;
 import com.paypal.android.sdk.payments.PayPalPayment;
-import com.paypal.android.sdk.payments.PayPalService;
 import com.paypal.android.sdk.payments.PaymentConfirmation;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import okhttp3.FormBody;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 
 /**
- * PayPalPayoutGateway implementation backed by the PayPal Android SDK.
- * Wraps PayPalPayment dispatch and routes the result to GatewayCallback.
+ * PayPalPayoutGateway implementation that calls the PayPal Payouts API directly.
+ * Uses sandbox credentials — for a real app, credentials must live server-side.
  */
 public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
 
-    private static final String TAG      = PayPalSdkPayoutGateway.class.getName();
+    private static final String TAG = PayPalSdkPayoutGateway.class.getName();
     private static final String CURRENCY = "CAD";
 
-    private final Context            context;
-    private final PayPalConfiguration config;
+    private static final String CLIENT_ID =
+            "AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc";
+    private static final String SECRET = BuildConfig.PAYPAL_SECRET;
+
+    private static final String BASE_URL =
+            "https://api-m.sandbox.paypal.com";
+
+    private final OkHttpClient httpClient = new OkHttpClient();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public PayPalSdkPayoutGateway(Object context, String clientId) {
+        // context/clientId kept for signature compatibility — not needed for direct calls
+    }
 
     /**
-     * @param context  application context
-     * @param clientId the PayPal sandbox/live client ID
+     * Gets a short-lived OAuth access token from PayPal.
+     *
+     * @return the access token string
      */
-    public PayPalSdkPayoutGateway(Context context, String clientId) {
-        this.context = context.getApplicationContext();
-        this.config  = new PayPalConfiguration()
-                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
-                .clientId(clientId);
+    private String getAccessToken() throws IOException, JSONException {
+        String credentials = CLIENT_ID + ":" + SECRET;
+        String encoded = Base64.encodeToString(
+                credentials.getBytes(), Base64.NO_WRAP);
+
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/v1/oauth2/token")
+                .addHeader("Authorization", "Basic " + encoded)
+                .addHeader("Accept", "application/json")
+                .post(new FormBody.Builder()
+                        .add("grant_type", "client_credentials")
+                        .build())
+                .build();
+
+        try (Response response = httpClient.newCall(request).execute()) {
+            String body = response.body().string();
+            if (!response.isSuccessful()) {
+                throw new IOException("Token request failed: " + body);
+            }
+            return new JSONObject(body).getString("access_token");
+        }
     }
 
     @Override
     public void sendPayout(String recipientEmail, double amountCAD,
                            String note, GatewayCallback callback) {
-        // Start the PayPal background service
-        Intent serviceIntent = new Intent(context, PayPalService.class);
-        serviceIntent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, config);
-        context.startService(serviceIntent);
+        executor.execute(() -> {
+            try {
+                String token = getAccessToken();
 
-        // The Activity is responsible for launching PaymentActivity and
-        // forwarding onActivityResult back through handleSuccess /
-        // handleFailure / handleCancellation.
-        // We store the note so buildPayment can be called by the Activity.
+                String formatted = BigDecimal.valueOf(amountCAD)
+                        .setScale(2, RoundingMode.HALF_UP)
+                        .toPlainString();
+
+                JSONObject amount = new JSONObject()
+                        .put("value", formatted)
+                        .put("currency", CURRENCY);
+
+                JSONObject item = new JSONObject()
+                        .put("recipient_type", "EMAIL")
+                        .put("receiver", recipientEmail)
+                        .put("amount", amount)
+                        .put("note", note)
+                        .put("purpose", "SERVICES");
+
+                JSONObject batchHeader = new JSONObject()
+                        .put("email_subject", "Your DalTutor payout is on the way")
+                        .put("email_message", note)
+                        .put("recipient_type", "EMAIL");
+
+                JSONObject payload = new JSONObject()
+                        .put("sender_batch_header", batchHeader)
+                        .put("items", new org.json.JSONArray().put(item));
+
+                Request request = new Request.Builder()
+                        .url(BASE_URL + "/v1/payments/payouts")
+                        .addHeader("Authorization", "Bearer " + token)
+                        .post(RequestBody.create(
+                                payload.toString(),
+                                MediaType.get("application/json")))
+                        .build();
+
+                try (Response response = httpClient.newCall(request).execute()) {
+                    String body = response.body().string();
+                    if (!response.isSuccessful()) {
+                        throw new IOException("Payout request failed: " + body);
+                    }
+                    String batchId = new JSONObject(body)
+                            .getJSONObject("batch_header")
+                            .getString("payout_batch_id");
+                    Log.d(TAG, "Payout accepted, batchId: " + batchId);
+                    callback.onSuccess(batchId);
+                }
+
+            } catch (Exception e) {
+                Log.e(TAG, "Payout failed", e);
+                callback.onFailure(e);
+            }
+        });
     }
 
     /**
-     * Builds a PayPalPayment for the given amount and note.
-     * Call this from your Activity to get the Intent extra for PaymentActivity.
+     * Builds a PayPalPayment for the student-side payment UI flow.
      *
      * @param amountCAD payout amount in CAD
      * @param note      short description shown to the payer
@@ -70,14 +152,13 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
-     * Call from onActivityResult when PayPal returns RESULT_OK.
-     *
      * @param confirmation the PaymentConfirmation returned by the SDK
      * @param callback     the original callback passed to sendPayout
      */
     public void handleSuccess(PaymentConfirmation confirmation,
                               GatewayCallback callback) {
-        String paymentId = (confirmation != null && confirmation.getProofOfPayment() != null)
+        String paymentId = (confirmation != null
+                && confirmation.getProofOfPayment() != null)
                 ? confirmation.getProofOfPayment().getPaymentId()
                 : "UNCONFIRMED";
         Log.d(TAG, "PayPal payment confirmed: " + paymentId);
@@ -85,8 +166,6 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
-     * Call from onActivityResult when the SDK reports an error.
-     *
      * @param error    the exception surfaced by the SDK
      * @param callback the original callback passed to sendPayout
      */
@@ -96,8 +175,6 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
-     * Call from onActivityResult when the user cancels the PayPal flow.
-     *
      * @param callback the original callback passed to sendPayout
      */
     public void handleCancellation(GatewayCallback callback) {

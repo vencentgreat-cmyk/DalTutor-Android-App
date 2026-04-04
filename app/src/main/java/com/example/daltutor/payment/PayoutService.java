@@ -18,7 +18,7 @@ public class PayoutService implements PayoutServiceInterface {
 
     private static final String TAG = PayoutService.class.getName();
     static final String STATUS_SUCCESS = "SUCCESS";
-    static final String STATUS_FAILED  = "FAILED";
+    static final String STATUS_FAILED = "FAILED";
 
     private final PayPalLinkRepository payPalLinkRepository;
     private final SessionPaymentRepository sessionPaymentRepository;
@@ -66,7 +66,6 @@ public class PayoutService implements PayoutServiceInterface {
                     @Override
                     public void onSuccess(List<SessionPayment> sessions) {
                         if (sessions.isEmpty()) {
-                            // No sessions to pay out — not an error
                             callback.onSuccess(null);
                             return;
                         }
@@ -74,7 +73,7 @@ public class PayoutService implements PayoutServiceInterface {
                                 .mapToDouble(SessionPayment::getAmountCAD)
                                 .sum();
                         String note = "DalTutor payout for " + month;
-                        dispatchPayout(tutorId, paypalEmail, total, month,
+                        dispatchPayout(tutorId, paypalEmail, total, month, note,
                                 sessions.size(), callback);
                     }
 
@@ -87,9 +86,8 @@ public class PayoutService implements PayoutServiceInterface {
     }
 
     private void dispatchPayout(String tutorId, String paypalEmail, double total,
-                                String month, int sessionCount,
+                                String month, String note, int sessionCount,
                                 PayoutResultCallback callback) {
-        String note = "DalTutor payout for " + month;
         payPalPayoutGateway.sendPayout(paypalEmail, total, note,
                 new PayPalPayoutGateway.GatewayCallback() {
                     @Override
@@ -112,23 +110,21 @@ public class PayoutService implements PayoutServiceInterface {
                                int sessionCount, String status,
                                PayoutResultCallback callback) {
         String paymentId = UUID.randomUUID().toString();
-        TutorPayout record = new TutorPayout(
+        TutorPayout tutorPayout = new TutorPayout(
                 paymentId, tutorId, month, total, status,
                 System.currentTimeMillis(), sessionCount
         );
-        payoutRepository.savePayout(record, new PayoutRepository.SaveCallback() {
+        payoutRepository.savePayout(tutorPayout, new PayoutRepository.SaveCallback() {
             @Override
             public void onSuccess() {
                 if (STATUS_SUCCESS.equals(status)) {
                     callback.onSuccess(paymentId);
                 }
-                // failed path already called callback.onFailure in dispatchPayout
             }
 
             @Override
             public void onError(Exception error) {
                 Log.e(TAG, "Failed to persist payout record for tutor " + tutorId, error);
-                // best-effort: money was (or wasn't) sent; report whatever we know
                 if (STATUS_SUCCESS.equals(status)) {
                     callback.onSuccess(paymentId);
                 }
