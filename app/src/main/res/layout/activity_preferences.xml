@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="My Tutorial Preferences"
+        android:text="@string/pref_title"
         android:textSize="28sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -20,7 +20,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Preferred Subject (e.g. CSCI)"
+        android:text="@string/pref_subject_label"
         android:textSize="16sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -36,17 +36,18 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="1"
-            android:hint="Enter subject"
+            android:hint="@string/pref_subject_hint"
             android:inputType="textCapCharacters"
             android:background="@android:drawable/editbox_background"
-            android:padding="8dp" />
+            android:padding="8dp"
+            android:importantForAutofill="no" />
 
         <Button
             android:id="@+id/btn_clear_subject"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_marginStart="8dp"
-            android:text="X"
+            android:text="@string/pref_clear_btn_text"
             android:backgroundTint="#FF5252"
             android:textColor="@android:color/white" />
     </LinearLayout>
@@ -54,7 +55,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Preferred Course Level (e.g. 3130)"
+        android:text="@string/pref_course_label"
         android:textSize="16sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -70,17 +71,18 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="1"
-            android:hint="Enter course code"
+            android:hint="@string/pref_course_hint"
             android:inputType="number"
             android:background="@android:drawable/editbox_background"
-            android:padding="8dp" />
+            android:padding="8dp"
+            android:importantForAutofill="no" />
 
         <Button
             android:id="@+id/btn_clear_skill"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_marginStart="8dp"
-            android:text="X"
+            android:text="@string/pref_clear_btn_text"
             android:backgroundTint="#FF5252"
             android:textColor="@android:color/white" />
     </LinearLayout>
@@ -88,7 +90,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Preferred Tutor (Optional)"
+        android:text="@string/pref_tutor_label"
         android:textSize="16sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -104,17 +106,18 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="1"
-            android:hint="Enter tutor name"
+            android:hint="@string/pref_tutor_hint"
             android:inputType="textPersonName"
             android:background="@android:drawable/editbox_background"
-            android:padding="8dp" />
+            android:padding="8dp"
+            android:importantForAutofill="no" />
 
         <Button
             android:id="@+id/btn_clear_tutor"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_marginStart="8dp"
-            android:text="X"
+            android:text="@string/pref_clear_btn_text"
             android:backgroundTint="#FF5252"
             android:textColor="@android:color/white" />
     </LinearLayout>
@@ -123,7 +126,7 @@
         android:id="@+id/btn_save_preferences"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Save Preferences"
+        android:text="@string/pref_save_btn"
         android:textSize="18sp"
         android:backgroundTint="@color/design_default_color_primary" />
 

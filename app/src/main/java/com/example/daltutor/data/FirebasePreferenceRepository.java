@@ -1,7 +1,5 @@
 package com.example.daltutor.data;
 
-import androidx.annotation.NonNull;
-
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -9,23 +7,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Firebase Realtime Database implementation for saving Student Preferences.
+ * Repository handling Firebase Realtime Database operations for Student Preferences.
+ * Follows the Repository Pattern to decouple UI logic from data persistence.
  */
 public class FirebasePreferenceRepository {
 
     private final DatabaseReference usersRef;
 
     /**
-     * Production constructor using the default FirebaseDatabase instance.
+     * Default constructor for production use.
      */
     public FirebasePreferenceRepository() {
         this(FirebaseDatabase.getInstance());
     }
 
     /**
-     * Testable constructor with an injected FirebaseDatabase instance.
-     *
-     * @param database the Firebase database to use
+     * Injected constructor for unit testing with Mockito.
+     * @param database The FirebaseDatabase instance to use.
      */
     public FirebasePreferenceRepository(FirebaseDatabase database) {
         this.usersRef = database.getReference().child("users");
@@ -36,14 +34,13 @@ public class FirebasePreferenceRepository {
         void onFailure(Exception e);
     }
 
+    public interface LoadPreferenceCallback {
+        void onLoaded(String subject, String skillLevel, String tutor);
+        void onFailure(Exception e);
+    }
+
     /**
-     * Updates the specific preference fields for a given user without overwriting their profile.
-     *
-     * @param userId     the Firebase UID of the student
-     * @param subject    the preferred subject (e.g., "CSCI")
-     * @param skillLevel the preferred course/skill level (e.g., "3130")
-     * @param tutor      the preferred tutor's name
-     * @param callback   delivers success or failure
+     * Saves user preferences using updateChildren to avoid overwriting other profile data.
      */
     public void savePreferences(String userId, String subject, String skillLevel, String tutor, PreferenceCallback callback) {
         Map<String, Object> updates = new HashMap<>();
@@ -53,17 +50,11 @@ public class FirebasePreferenceRepository {
 
         usersRef.child(userId).updateChildren(updates)
                 .addOnSuccessListener(aVoid -> callback.onSuccess())
-                .addOnFailureListener(e -> callback.onFailure(e));
-    }
-
-    // New Interface for loading data
-    public interface LoadPreferenceCallback {
-        void onLoaded(String subject, String skillLevel, String tutor);
-        void onFailure(Exception e);
+                .addOnFailureListener(callback::onFailure);
     }
 
     /**
-     * Retrieves the student's existing preferences from Firebase.
+     * Fetches existing preferences for the specified user.
      */
     public void loadPreferences(String userId, LoadPreferenceCallback callback) {
         usersRef.child(userId).get().addOnCompleteListener(task -> {
@@ -72,7 +63,6 @@ public class FirebasePreferenceRepository {
                 String skillLevel = task.getResult().child("preferredSkillLevel").getValue(String.class);
                 String tutor = task.getResult().child("preferredTutor").getValue(String.class);
 
-                // Return the values, or empty strings if they are null
                 callback.onLoaded(
                         subject != null ? subject : "",
                         skillLevel != null ? skillLevel : "",
@@ -85,16 +75,12 @@ public class FirebasePreferenceRepository {
     }
 
     /**
-     * Instantly deletes a specific preference field from the database.
-     * Used when the student clicks the "X" clear buttons.
-     *
-     * @param userId   the Firebase UID
-     * @param fieldKey the exact database key to delete (e.g., "preferredSubject")
-     * @param callback delivers success or failure
+     * Deletes a single preference field. Essential for ET5 compliance.
+     * @param fieldKey The database key (e.g., "preferredSubject").
      */
     public void removePreferenceField(String userId, String fieldKey, PreferenceCallback callback) {
         usersRef.child(userId).child(fieldKey).removeValue()
                 .addOnSuccessListener(aVoid -> callback.onSuccess())
-                .addOnFailureListener(e -> callback.onFailure(e));
+                .addOnFailureListener(callback::onFailure);
     }
 }
