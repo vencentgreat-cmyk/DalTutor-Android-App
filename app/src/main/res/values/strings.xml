@@ -90,4 +90,12 @@
     <string name="send_payout">Send Payout</string>
     <string name="results_will_appear_here_n">Results will appear here.\n</string>
     <string name="payout_debug">Payout Debug</string>
+    <string name="_1_gateway_test">1. GATEWAY TEST</string>
+    <string name="paypal_payout_debug">PayPal Payout Debug</string>
+    <string name="sandbox_receiver_email">Sandbox receiver email</string>
+    <string name="send_via_gateway_only">Send via Gateway Only</string>
+    <string name="_2_full_payout_flow">2. FULL PAYOUT FLOW</string>
+    <string name="runs_payoutservice_for_the_logged_in_tutor_nfetches_email_sessions_from_firebase_calls_paypal_persists_record">Runs PayoutService for the logged-in tutor.\nFetches email + sessions from Firebase, calls PayPal, persists record.</string>
+    <string name="run_full_payout_flow">Run Full Payout Flow</string>
+    <string name="results_will_appear_here">Results will appear here.</string>
 </resources>

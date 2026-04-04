@@ -113,10 +113,10 @@ public class TutorDashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        Button debugPayoutActivityBtn = findViewById(id.debug_payout_btn);
-        debugPayoutActivityBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(TutorDashboardActivity.this, DebugPayoutActivity.class);
-            startActivity(intent);
-        });
+//        Button debugPayoutActivityBtn = findViewById(id.debug_payout_btn);
+//        debugPayoutActivityBtn.setOnClickListener(v -> {
+//            Intent intent = new Intent(TutorDashboardActivity.this, DebugPayoutActivity.class);
+//            startActivity(intent);
+//        });
     }
 }
