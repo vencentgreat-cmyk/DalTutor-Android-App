@@ -18,7 +18,7 @@ public class PayoutService implements PayoutServiceInterface {
 
     private static final String TAG = PayoutService.class.getName();
     static final String STATUS_SUCCESS = "SUCCESS";
-    static final String STATUS_FAILED  = "FAILED";
+    static final String STATUS_FAILED = "FAILED";
 
     private final PayPalLinkRepository payPalLinkRepository;
     private final SessionPaymentRepository sessionPaymentRepository;

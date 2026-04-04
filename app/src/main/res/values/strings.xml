@@ -77,4 +77,9 @@
     <string name="error_save_failed">Failed to save. Please try again.</string>
     <string name="payment_success">Success!</string>
     <string name="link_paypal">Link Paypal</string>
+    <string name="happy_path_real_payout">Happy Path (real payout)</string>
+    <string name="no_paypal_email">No PayPal Email</string>
+    <string name="no_pending_sessions">No Pending Sessions</string>
+    <string name="clear_log">Clear Log</string>
+    <string name="tap_a_button_to_begin_n">Tap a button to begin...\n</string>
 </resources>

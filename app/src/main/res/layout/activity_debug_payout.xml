@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#121212">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Payout Debug Panel"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btn_happy_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/happy_path_real_payout"
+        android:backgroundTint="#1DB954"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btn_no_email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/no_paypal_email"
+        android:backgroundTint="#F5A623"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btn_no_sessions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/no_pending_sessions"
+        android:backgroundTint="#F5A623"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btn_clear_log"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/clear_log"
+        android:backgroundTint="#444444"
+        android:layout_marginBottom="12dp"/>
+
+    <ScrollView
+        android:id="@+id/debug_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1E1E1E"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/debug_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#00FF99"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:text="@string/tap_a_button_to_begin_n"/>
+
+    </ScrollView>
+
+</LinearLayout>
