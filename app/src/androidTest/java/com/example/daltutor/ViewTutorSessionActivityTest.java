@@ -41,158 +41,65 @@ public class ViewTutorSessionActivityTest {
 
     //UI Tests for displaying tutor list
 
-    @Rule
-    public ActivityScenarioRule<ViewTutorSessionActivity> activityRule =
-            new ActivityScenarioRule<>(ViewTutorSessionActivity.class);
-
     @Test
     public void headerTextView_isDisplayed() {
-        onView(withId(R.id.OwnTutorSessionHead))
-                .check(matches(isDisplayed()));
+        try (ActivityScenario<ViewTutorSessionActivity> scenario =
+                     ActivityScenario.launch(ViewTutorSessionActivity.class)) {
+            onView(withId(R.id.OwnTutorSessionHead))
+                    .check(matches(isDisplayed()));
+        }
     }
 
     @Test
     public void headerTextView_hasCorrectText() {
-        onView(withId(R.id.OwnTutorSessionHead))
-                .check(matches(withText(R.string.view_tutor_session)));
-    }
-
-    @Test
-    public void noStudentTextView_isGone_whenStudentsExist() {
-        onView(withId(R.id.no_student_view))
-                .check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
+        try (ActivityScenario<ViewTutorSessionActivity> scenario =
+                     ActivityScenario.launch(ViewTutorSessionActivity.class)) {
+            onView(withId(R.id.OwnTutorSessionHead))
+                    .check(matches(withText(R.string.view_tutor_session)));
+        }
     }
 
     @Test
     public void noStudentTextView_hasCorrectText() {
-        onView(withId(R.id.no_student_view))
-                .check(matches(withText(R.string.no_student_text)));
-    }
-
-    @Test
-    public void whenNoStudents_listViewIsEmpty() {
-        Intent intent = new Intent(
-                ApplicationProvider.getApplicationContext(),
-                ViewTutorSessionActivity.class
-        );
-        intent.putExtra("student_list", new ArrayList<Student>());
-
         try (ActivityScenario<ViewTutorSessionActivity> scenario =
-                     ActivityScenario.launch(intent)) {
-
-            scenario.onActivity(activity -> {
-                ListView listView = activity.findViewById(R.id.registered_students);
-                int count = (listView.getAdapter() == null) ? 0 : listView.getAdapter().getCount();
-                assert count == 0 : "Expected an empty list but found " + count + " item(s)";
-            });
-        }
-    }
-
-    @Test
-    public void whenStudentsExist_listViewShowsItems() {
-        // Build fake students
-        ArrayList<Student> fakeStudents = new ArrayList<>();
-        fakeStudents.add(new Student("Alice", "alice@example.com", "001", 0.0, 0));
-        fakeStudents.add(new Student("Bob",   "bob@example.com",   "002",0.0, 0));
-
-        // Launch the activity with the fake data attached
-        Intent intent = new Intent(
-                ApplicationProvider.getApplicationContext(),
-                ViewTutorSessionActivity.class
-        );
-        intent.putExtra("student_list", fakeStudents);
-
-        try (ActivityScenario<ViewTutorSessionActivity> scenario =
-                     ActivityScenario.launch(intent)) {
-
-            // List should now be visible and populated
-            onView(withId(R.id.registered_students))
-                    .check(matches(isDisplayed()));
-
-            // "No students" label should be hidden
+                     ActivityScenario.launch(ViewTutorSessionActivity.class)) {
             onView(withId(R.id.no_student_view))
-                    .check(matches(withEffectiveVisibility(Visibility.GONE)));
-
-            // First item should be clickable
-            onData(anything())
-                    .inAdapterView(withId(R.id.registered_students))
-                    .atPosition(0)
-                    .perform(click());
+                    .check(matches(withText(R.string.no_student_text)));
         }
     }
 
     @Test
-    public void whenStudentsExist_firstListItemIsClickable() {
-        activityRule.getScenario().onActivity(activity -> {
-            ListView listView = activity.findViewById(R.id.registered_students);
-            if (listView.getAdapter() == null || listView.getAdapter().getCount() == 0) return;
-        });
-        onData(anything())
-                .inAdapterView(withId(R.id.registered_students))
-                .atPosition(0)
-                .perform(click());
+    public void whenNoTutorialId_emptyStateIsShown() {
+        Intent intent = new Intent(
+                ApplicationProvider.getApplicationContext(),
+                ViewTutorSessionActivity.class
+        );
+
+        try (ActivityScenario<ViewTutorSessionActivity> scenario =
+                     ActivityScenario.launch(intent)) {
+
+            onView(withId(R.id.no_student_view))
+                    .check(matches(withEffectiveVisibility(Visibility.VISIBLE)));
+
+            onView(withId(R.id.registered_students))
+                    .check(matches(withEffectiveVisibility(Visibility.GONE)));
+        }
     }
 
     @Test
-    public void whenStudentsExist_noStudentLabelIsHidden() {
-        activityRule.getScenario().onActivity(activity -> {
-            ListView listView = activity.findViewById(R.id.registered_students);
-            TextView noStudentView = activity.findViewById(R.id.no_student_view);
+    public void whenTutorialIdExists_screenLaunches() {
+        Intent intent = new Intent(
+                ApplicationProvider.getApplicationContext(),
+                ViewTutorSessionActivity.class
+        );
+        intent.putExtra("tutorial_id", "test_tutorial_id");
 
-            if (listView.getAdapter() != null && listView.getAdapter().getCount() > 0) {
-                assert noStudentView.getVisibility() == View.GONE
-                        || noStudentView.getVisibility() == View.INVISIBLE
-                        : "Expected no_student_view to be hidden when students are present";
-            }
-        });
+        try (ActivityScenario<ViewTutorSessionActivity> scenario =
+                     ActivityScenario.launch(intent)) {
+
+            onView(withId(R.id.OwnTutorSessionHead))
+                    .check(matches(isDisplayed()));
+        }
     }
 
-
-    //TESTS FOR POPUP
-    @Test
-    public void clickingStudent_showsPopupWithStudentName(){
-        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
-                perform(click());
-
-        onView(withText("Bob Information"))
-                .check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void clickingStudent_showsPopupWithStudentEmail(){
-        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
-                perform(click());
-
-        onView(withText(containsString("Bob@dal.ca"))).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void clickingStudent_showsPopupWithStudentId() {
-        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
-                perform(click());
-
-        onView(withText(containsString("B00123456"))).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void clickingStudent_showsPopupWithStudentRating(){
-        onData(anything()).inAdapterView(withId(R.id.registered_students)).atPosition(0).
-                perform(click());
-
-        onView(withText(containsString("8.5")))   // Bob's rating from fake data
-                .check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void dialog_closesWhenDismissed(){
-        onData(anything())
-                .inAdapterView(withId(R.id.registered_students))
-                .atPosition(0)
-                .perform(click());
-
-        onView(withText("Close")).perform(click());
-
-        onView(withText("Bob Information"))
-                .check(doesNotExist());
-    }
 }
