@@ -82,4 +82,12 @@
     <string name="no_pending_sessions">No Pending Sessions</string>
     <string name="clear_log">Clear Log</string>
     <string name="tap_a_button_to_begin_n">Tap a button to begin...\n</string>
+    <string name="paypal_payout_test">PayPal Payout Test</string>
+    <string name="recipient_paypal_email">Recipient PayPal Email</string>
+    <string name="sandbox_receiver_example_com">sandbox-receiver@example.com</string>
+    <string name="amount_cad">Amount (CAD)</string>
+    <string name="_10_00">10.00</string>
+    <string name="send_payout">Send Payout</string>
+    <string name="results_will_appear_here_n">Results will appear here.\n</string>
+    <string name="payout_debug">Payout Debug</string>
 </resources>

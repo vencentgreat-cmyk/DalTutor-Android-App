@@ -112,5 +112,11 @@ public class TutorDashboardActivity extends AppCompatActivity {
             Intent intent = new Intent(TutorDashboardActivity.this, LinkPayPalActivity.class);
             startActivity(intent);
         });
+
+        Button debugPayoutActivityBtn = findViewById(id.debug_payout_btn);
+        debugPayoutActivityBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(TutorDashboardActivity.this, DebugPayoutActivity.class);
+            startActivity(intent);
+        });
     }
 }

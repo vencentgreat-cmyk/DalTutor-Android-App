@@ -4,66 +4,82 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="24dp"
     android:background="#121212">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Payout Debug Panel"
+        android:text="@string/paypal_payout_test"
         android:textColor="#FFFFFF"
-        android:textSize="20sp"
+        android:textSize="22sp"
         android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
+        android:layout_marginBottom="24dp"/>
 
-    <Button
-        android:id="@+id/btn_happy_path"
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/recipient_paypal_email"
+        android:textColor="#AAAAAA"
+        android:textSize="13sp"
+        android:layout_marginBottom="6dp"/>
+
+    <EditText
+        android:id="@+id/input_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/happy_path_real_payout"
+        android:inputType="textEmailAddress"
+        android:hint="@string/sandbox_receiver_example_com"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#555555"
+        android:background="#1E1E1E"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/amount_cad"
+        android:textColor="#AAAAAA"
+        android:textSize="13sp"
+        android:layout_marginBottom="6dp"/>
+
+    <EditText
+        android:id="@+id/input_amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="numberDecimal"
+        android:hint="@string/_10_00"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#555555"
+        android:background="#1E1E1E"
+        android:padding="12dp"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/btn_send"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/send_payout"
         android:backgroundTint="#1DB954"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btn_no_email"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/no_paypal_email"
-        android:backgroundTint="#F5A623"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btn_no_sessions"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/no_pending_sessions"
-        android:backgroundTint="#F5A623"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btn_clear_log"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/clear_log"
-        android:backgroundTint="#444444"
-        android:layout_marginBottom="12dp"/>
+        android:layout_marginBottom="24dp"/>
 
     <ScrollView
-        android:id="@+id/debug_scroll"
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:background="#1E1E1E"
-        android:padding="8dp">
+        android:padding="12dp">
 
         <TextView
-            android:id="@+id/debug_log"
+            android:id="@+id/output_log"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="#00FF99"
             android:fontFamily="monospace"
-            android:textSize="12sp"
-            android:text="@string/tap_a_button_to_begin_n"/>
+            android:textSize="13sp"
+            android:text="@string/results_will_appear_here_n"/>
 
     </ScrollView>
 
