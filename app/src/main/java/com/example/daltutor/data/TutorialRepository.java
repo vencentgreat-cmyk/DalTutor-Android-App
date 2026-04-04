@@ -37,11 +37,13 @@ public interface TutorialRepository {
 
     interface TutorialCallback {
         void onSuccess(List<Tutorial> tutorials);
+
         void onFailure(Exception e);
     }
 
     interface StudentCallback {
         void onSuccess(List<Student> students);
+
         void onFailure(Exception e);
     }
 

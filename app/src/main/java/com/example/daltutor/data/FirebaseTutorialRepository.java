@@ -172,8 +172,16 @@ public class FirebaseTutorialRepository implements TutorialRepository {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                     String email = snapshot.child("email").getValue(String.class);
+                    Double rating = snapshot.child("rating").getValue(Double.class);
+                    if(rating == null){
+                        rating = 0.0;
+                    }
+                    Integer numRating = snapshot.child("numRating").getValue(Integer.class);
+                    if(numRating == null){
+                        numRating = 0;
+                    }
                     if (email != null) {
-                        students.add(new Student(deriveNameFromEmail(email), email, uid));
+                        students.add(new Student(deriveNameFromEmail(email), email, uid, rating, numRating));
                     }
                     if (--remaining[0] == 0) callback.onSuccess(students);
                 }
