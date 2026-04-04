@@ -14,7 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
-import com.example.daltutor.data.Student;
+import com.example.daltutor.model.Student;
 
 public class DisplayStudentInfo extends AppCompatActivity {
 
@@ -39,7 +39,7 @@ public class DisplayStudentInfo extends AppCompatActivity {
         double rating = getIntent().getDoubleExtra("STUDENT_RATING", 0.0);
         int numRatings = getIntent().getIntExtra("STUDENT_NUM_RATINGS", 0);
 
-        student = new Student(name, email, id);
+        student = new Student(name, email, id, rating, numRatings);
 
         // Display in TextViews
         TextView studentName  = findViewById(R.id.studentName);

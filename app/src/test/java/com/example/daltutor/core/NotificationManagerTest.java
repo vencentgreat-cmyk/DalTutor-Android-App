@@ -23,7 +23,7 @@ public class NotificationManagerTest {
     public void setUp() {
         notificationManager = new NotificationManager();
 
-        student = new Student("Alice", "alice@test.com", "student1");
+        student = new Student("Alice", "alice@test.com", "student1", 0.0, 0);
         student.setPreferredSubject("Math");
         student.setPreferredSkillLevel("Beginner");
         student.setNotificationsEnabled(true);
