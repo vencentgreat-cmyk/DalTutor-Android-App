@@ -1,8 +1,9 @@
 package com.example.daltutor;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
-import com.example.daltutor.model.Student;
+import com.example.daltutor.data.Student;
 
 import org.junit.Test;
 
@@ -23,5 +24,17 @@ public class StudentTest {
     public void studentIdReturnsCorrect(){
         Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
         assertEquals("B00123456", s1.getId());
+    }
+
+    @Test
+    public void studentRatingReturnsCorrect(){
+        Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
+        assertEquals(0.0, s1.getRating(), 0.0001);
+    }
+
+    @Test
+    public void studentNumRatingReturnsCorrect(){
+        Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
+        assertEquals(0, s1.getNumRatings());
     }
 }
