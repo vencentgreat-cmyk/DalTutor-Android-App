@@ -23,6 +23,7 @@ import com.example.daltutor.R;
 import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.example.daltutor.auth.AuthRepository;
 import com.example.daltutor.payment.PayoutNotificationManager;
+import com.example.daltutor.payment.PayoutScheduler;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -46,6 +47,9 @@ public class TutorDashboardActivity extends AppCompatActivity {
 
         // Check for notifications permissions
         PayoutNotificationManager pnm = new PayoutNotificationManager(this);
+
+        // Create payout scheduler
+        PayoutScheduler.schedule(getApplicationContext());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
