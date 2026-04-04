@@ -22,49 +22,58 @@ public class UserPreferencesActivityUITest {
 
     @Test
     public void uiElementsVisibleTest() {
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
+        // Checks that all three text boxes and the button are on the screen
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_subject))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_course_input))
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_skill_level))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_tutor))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_course_btn))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
-
-        Espresso.onView(ViewMatchers.withId(R.id.pref_save))
+        Espresso.onView(ViewMatchers.withId(R.id.btn_save_preferences))
                 .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
     }
 
     @Test
-    public void tutorPreferenceSavedSuccessfully() {
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
+    public void inputAndSavePreferencesTest() {
+        // Types in a subject
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_subject))
+                .perform(ViewActions.typeText("CSCI"), ViewActions.closeSoftKeyboard());
+
+        // Types in a course code
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_skill_level))
+                .perform(ViewActions.typeText("3130"), ViewActions.closeSoftKeyboard());
+
+        // Types in a preferred tutor
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_tutor))
                 .perform(ViewActions.typeText("James Tutor"), ViewActions.closeSoftKeyboard());
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
+        // Clicks your save button
+        Espresso.onView(ViewMatchers.withId(R.id.btn_save_preferences))
                 .perform(ViewActions.click());
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_save))
-                .perform(ViewActions.click());
+        // Verifies the text remained in the boxes after clicking save
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_subject))
+                .check(ViewAssertions.matches(ViewMatchers.withText("CSCI")));
 
-        Espresso.onView(ViewMatchers.withText("James Tutor"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_tutor))
+                .check(ViewAssertions.matches(ViewMatchers.withText("James Tutor")));
     }
 
     @Test
-    public void coursePreferenceSavedSuccessfully() {
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_input))
-                .perform(ViewActions.typeText("CSCI 3130"), ViewActions.closeSoftKeyboard());
+    public void clearSubjectPreferenceTest() {
+        // 1. Type something in first
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_subject))
+                .perform(ViewActions.typeText("CSCI"), ViewActions.closeSoftKeyboard());
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_tutor_btn))
+        // 2. Click the 'X' button next to it
+        Espresso.onView(ViewMatchers.withId(R.id.btn_clear_subject))
                 .perform(ViewActions.click());
 
-        Espresso.onView(ViewMatchers.withId(R.id.pref_save))
-                .perform(ViewActions.click());
-
-        Espresso.onView(ViewMatchers.withText("CSCI 3130"))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        // 3. Verify the box is now empty
+        Espresso.onView(ViewMatchers.withId(R.id.edit_text_subject))
+                .check(ViewAssertions.matches(ViewMatchers.withText("")));
     }
 }
