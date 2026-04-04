@@ -25,4 +25,16 @@ public class StudentTest {
         Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
         assertEquals("B00123456", s1.getId());
     }
+
+    @Test
+    public void studentRatingReturnsCorrect(){
+        Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
+        assertEquals(0.0, s1.getRating(), 0.0001);
+    }
+
+    @Test
+    public void studentNumRatingReturnsCorrect(){
+        Student s1 = new Student("Bob", "bob@dal.ca", "B00123456");
+        assertEquals(0, s1.getNumRatings());
+    }
 }

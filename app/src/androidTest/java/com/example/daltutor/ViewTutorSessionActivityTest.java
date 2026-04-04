@@ -93,8 +93,8 @@ public class ViewTutorSessionActivityTest {
     public void whenStudentsExist_listViewShowsItems() {
         // Build fake students
         ArrayList<Student> fakeStudents = new ArrayList<>();
-        fakeStudents.add(new Student("Alice", "alice@example.com", "001", 8.9));
-        fakeStudents.add(new Student("Bob",   "bob@example.com",   "002", 7.5));
+        fakeStudents.add(new Student("Alice", "alice@example.com", "001"));
+        fakeStudents.add(new Student("Bob",   "bob@example.com",   "002"));
 
         // Launch the activity with the fake data attached
         Intent intent = new Intent(
