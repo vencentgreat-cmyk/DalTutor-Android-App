@@ -15,12 +15,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.test.espresso.remote.EspressoRemoteMessage;
+import com.example.daltutor.data.FirebaseUserRepository;
 
 
 import com.example.daltutor.R;
-import com.example.daltutor.data.Student;
+import com.example.daltutor.data.FirebaseTutorialRepository;
+import com.example.daltutor.model.Student;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ViewTutorSessionActivity extends AppCompatActivity {
 
@@ -28,6 +33,10 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     private TextView emptyView;
     private ArrayAdapter<Student> adapter;
     private ArrayList<Student> finalStudents;
+
+    private FirebaseTutorialRepository repository;
+
+    private FirebaseUserRepository userRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,40 +52,16 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         emptyView = findViewById(R.id.no_student_view);
 
         //create array of fake students
-        ArrayList<Student> students = new ArrayList<>();
-        Student s1 = new Student("Bob", "Bob@dal.ca", "B00123456");
-        Student s2 = new Student("Alice", "Alice@dal.ca", "B00987654");
-        Student s3 = new Student("Carol", "Carol@dal.ca", "B01900001");
 
-
-        Intent intent = getIntent();
-        if (intent != null && intent.hasExtra("student_list")) {
-            ArrayList<Student> extras =
-                    (ArrayList<Student>) intent.getSerializableExtra("student_list");
-            if (extras != null) {
-                students = extras;
-            }
-        } else {
-            students.add(s1);
-            students.add(s2);
-            students.add(s3);
-        }
-
-        finalStudents = students;
-
-        if (students.isEmpty()) {
-            listView.setVisibility(View.GONE);
-            emptyView.setVisibility(View.VISIBLE);
-        } else {
-            emptyView.setVisibility(View.GONE);
-            listView.setVisibility(View.VISIBLE);
-        }
-
-        ArrayAdapter<Student> adapter = new ArrayAdapter<>(
+        repository = new FirebaseTutorialRepository();
+        userRepository = new FirebaseUserRepository();
+        finalStudents = new ArrayList<>();
+        adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
-                students
+                finalStudents
         );
+
         listView.setAdapter(adapter);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
@@ -84,9 +69,51 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             showStudentInfo(selected);
         });
 
+        String tutorialId = getIntent().getStringExtra("tutorial_id");
+        if(tutorialId == null ){
+            Toast.makeText(this, "No Id", Toast.LENGTH_SHORT).show();
+            showEmptyState();
+            return;
+        }
+
+        fetchStudentsForTutorial(tutorialId);
 
     }
 
+    private void fetchStudentsForTutorial(String tutorialId) {
+        repository.fetchStudentsForTutorial(tutorialId, new FirebaseTutorialRepository.StudentCallback() {
+            @Override
+            public void onSuccess(List<Student> students) {
+                finalStudents.clear();
+                finalStudents.addAll(students);
+                adapter.notifyDataSetChanged();
+
+                if (finalStudents.isEmpty()) {
+                    showEmptyState();
+                } else {
+                    showListState();
+                }
+            }
+
+            @Override
+            public void onFailure(Exception e) {
+                Toast.makeText(ViewTutorSessionActivity.this,
+                        "Failed to load students: " + e.getMessage(),
+                        Toast.LENGTH_LONG).show();
+                showEmptyState();
+            }
+        });
+    }
+
+    private void showEmptyState() {
+        listView.setVisibility(View.GONE);
+        emptyView.setVisibility(View.VISIBLE);
+    }
+
+    private void showListState() {
+        emptyView.setVisibility(View.GONE);
+        listView.setVisibility(View.VISIBLE);
+    }
 
     public void showStudentInfo(Student student) {
         if (student == null) return;
@@ -102,6 +129,14 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                 .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
                 .setNeutralButton("Rate", (dialog, which) -> showRatingDialog(student))
                 .show();
+    }
+
+    private void handleSaveResult(com.google.firebase.database.DatabaseError error) {
+        if (error == null) {
+            Toast.makeText(this, "Rating created successfully!", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
+        }
     }
 
     private void showRatingDialog(Student student) {
@@ -138,6 +173,7 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
 
                     // Update the student object and refresh the list
                     student.rateUser(newRating);
+                    userRepository.saveUserRating(student, (error, ref) -> runOnUiThread(() -> handleSaveResult(error)));
                     adapter.notifyDataSetChanged();
                     Toast.makeText(this, "Rating updated!", Toast.LENGTH_SHORT).show();
 
@@ -146,14 +182,6 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
                 .show();
-    }
-
-    public static void getStudentInfo(Student student) {
-        if (student == null) return;
-        System.out.println(
-                "Name: " + student.getName() + ", Email: " + student.getEmail() +
-                        ", Id: " + student.getId()   + ", Rating: " + student.getRating()
-        );
     }
 
 }

@@ -11,7 +11,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.hamcrest.Matchers.anything;
-import static org.hamcrest.Matchers.comparesEqualTo;
 import static org.hamcrest.Matchers.containsString;
 
 import android.content.Intent;
@@ -27,7 +26,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
-import com.example.daltutor.data.Student;
+import com.example.daltutor.model.Student;
 import com.example.daltutor.ui.ViewTutorSessionActivity;
 
 import org.junit.Rule;
@@ -93,8 +92,8 @@ public class ViewTutorSessionActivityTest {
     public void whenStudentsExist_listViewShowsItems() {
         // Build fake students
         ArrayList<Student> fakeStudents = new ArrayList<>();
-        fakeStudents.add(new Student("Alice", "alice@example.com", "001"));
-        fakeStudents.add(new Student("Bob",   "bob@example.com",   "002"));
+        fakeStudents.add(new Student("Alice", "alice@example.com", "001", 0.0, 0));
+        fakeStudents.add(new Student("Bob",   "bob@example.com",   "002",0.0, 0));
 
         // Launch the activity with the fake data attached
         Intent intent = new Intent(
