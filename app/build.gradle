@@ -67,6 +67,7 @@ dependencies {
     implementation libs.androidx.junit
     implementation libs.firebase.functions
     implementation libs.androidx.work.runtime
+    implementation libs.androidx.work.testing
     testImplementation libs.constraintlayout
     testImplementation libs.constraintlayout.core
     implementation libs.google.firebase.database

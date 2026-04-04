@@ -15,6 +15,9 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 
 import androidx.test.core.app.ApplicationProvider;
+import androidx.work.Configuration;
+import androidx.work.WorkManager;
+import androidx.work.testing.SynchronousExecutor;
 
 import com.example.daltutor.ui.MainActivity;
 import com.example.daltutor.ui.StudentDashboardActivity;
@@ -32,6 +35,17 @@ public class RoleRoboelectricTest {
     public void setup(){
         FirebaseApp.initializeApp(ApplicationProvider.getApplicationContext());
         roleManager = new RoleManager();
+        // needed for WorkManager inside the tutor dashboard
+        try {
+            WorkManager.initialize(
+                    ApplicationProvider.getApplicationContext(),
+                    new Configuration.Builder()
+                            .setExecutor(new SynchronousExecutor())
+                            .build()
+            );
+        } catch (IllegalStateException e) {
+            // already initialized
+        }
     }
 
     //Ac2 Test
