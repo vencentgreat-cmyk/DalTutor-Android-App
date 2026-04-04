@@ -28,7 +28,17 @@ public class LinkPayPalActivity extends AppCompatActivity {
     private ProgressBar progress;
     private PayPalLinkRepository linkRepository;
     private String currentTutorId;
-    public static PayPalLinkRepository testRepository = null;
+    private static PayPalLinkRepository testRepository = null;
+
+    /**
+     * Sets a test repository to be injected instead of the real Firebase implementation.
+     * Should only be called from tests.
+     *
+     * @param repository the mock or fake repository to inject, or null to clear it
+     */
+    public static void setTestRepository(PayPalLinkRepository repository) {
+        testRepository = repository;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

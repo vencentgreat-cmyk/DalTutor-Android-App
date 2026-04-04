@@ -7,25 +7,27 @@
     android:layout_height="match_parent"
     tools:context=".ui.StudentDashboardActivity">
 
-    <!-- New Settings Button for UI Test -->
     <Button
         android:id="@+id/settingsButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="8dp"
-        android:text="Settings"
+        android:text="@string/settings"
+        android:focusable="true"
+        android:importantForAccessibility="yes"
         app:layout_constraintEnd_toStartOf="@+id/notificationBellIcon"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- New Notification Bell Button for UI Test -->
     <Button
         android:id="@+id/notificationBellIcon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:text="Notifications"
+        android:text="@string/notifications"
+        android:focusable="true"
+        android:importantForAccessibility="yes"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

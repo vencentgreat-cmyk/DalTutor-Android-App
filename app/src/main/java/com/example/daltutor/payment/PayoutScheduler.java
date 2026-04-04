@@ -1,7 +1,6 @@
 package com.example.daltutor.payment;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;

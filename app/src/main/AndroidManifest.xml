@@ -47,13 +47,13 @@
         </activity>
         <activity
             android:name=".ui.StudentDashboardActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".ui.LoginActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".ui.DashboardChoiceActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".ui.ForgotPasswordActivity"
             android:exported="false" />

@@ -76,11 +76,11 @@ public class PayoutWorker extends Worker {
                         latch.countDown();
                     }
                 });
-
         try {
             latch.await();
         } catch (InterruptedException e) {
             Log.e(TAG, "Worker interrupted", e);
+            Thread.currentThread().interrupt();
             return Result.retry();
         }
 
