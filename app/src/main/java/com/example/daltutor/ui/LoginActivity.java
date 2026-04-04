@@ -1,103 +1,52 @@
 package com.example.daltutor.ui;
 
-import android.content.Intent;
 import android.os.Bundle;
+import android.content.Intent;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import com.example.daltutor.R;
-import com.example.daltutor.auth.AuthRepository;
-import com.example.daltutor.auth.FirebaseAuthRepository;
-import com.example.daltutor.core.RoleManager;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.FirebaseDatabase;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import java.util.List;
+import com.example.daltutor.R;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class LoginActivity extends AppCompatActivity {
+
+    private FirebaseAuth mAuth;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        EditText loginEmail = findViewById(R.id.loginEmail);
-        EditText loginPassword = findViewById(R.id.loginPassword);
+        mAuth = FirebaseAuth.getInstance();
+
+        EditText emailField = findViewById(R.id.loginEmail);
+        EditText passwordField = findViewById(R.id.loginPassword);
         Button loginButton = findViewById(R.id.loginButton);
-        Button forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
-
-        FirebaseAuthRepository authRepository = new FirebaseAuthRepository(
-                FirebaseAuth.getInstance(),
-                FirebaseDatabase.getInstance(),
-                this
-        );
-        if (authRepository.isUserSignedIn()) {
-            loginSuccessful();
-        }
 
         loginButton.setOnClickListener(v -> {
-            String email = loginEmail.getText().toString().trim();
-            String password = loginPassword.getText().toString().trim();
-            authRepository.signIn(email, password, new AuthRepository.AuthCallback() {
-                @Override
-                public void onSuccess(String userId) {
-                    loginSuccessful();
-                }
+            String email = emailField.getText().toString().trim();
+            String password = passwordField.getText().toString().trim();
 
-                @Override
-                public void onFailure(String error) {
-                    Toast.makeText(LoginActivity.this,
-                            getString(R.string.LOGIN_AUTHENTICATION_FAILED) + " " + error,
-                            Toast.LENGTH_LONG).show();
-                    loginPassword.setText("");
-                }
-            });
-        });
-
-        forgotPasswordButton.setOnClickListener(v -> {
-            Intent forgotPasswordPage = new Intent(this, ForgotPasswordActivity.class);
-            startActivity(forgotPasswordPage);
-        });
-
-    }
-
-    protected void loginSuccessful() {
-        RoleManager roleManager = new RoleManager();
-        roleManager.fetchUserRoles(new RoleManager.RoleCallback() {
-            @Override
-            public void onRolesFetched(List<String> roles) {
-                if (roleManager.hasBothRoles(roles)) {
-                    // navigate to the dashboard selector
-                    Intent intent = new Intent(LoginActivity.this, DashboardChoiceActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else {
-                    // navigate to the dashboard they have
-                    Class<?> dashboard = roleManager.getDashboardActivity(roles.get(0));
-                    Intent intent = new Intent(LoginActivity.this, dashboard);
-                    startActivity(intent);
-                    finish();
-                }
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
+                return;
             }
 
-            @Override
-            public void onError(String error) {
-                Toast.makeText(LoginActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
-            }
+            mAuth.signInWithEmailAndPassword(email, password)
+                    .addOnSuccessListener(authResult -> {
+                        Intent intent = new Intent(LoginActivity.this, StudentDashboardActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    })
+                    .addOnFailureListener(e -> {
+                        Toast.makeText(this, "Login failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    });
         });
     }
-
-
 }

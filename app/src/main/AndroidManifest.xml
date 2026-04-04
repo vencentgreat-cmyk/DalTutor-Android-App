@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -15,6 +17,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DalTutor">
+
         <activity
             android:name=".ui.SessionListActivity"
             android:exported="false" />
@@ -24,20 +27,16 @@
         <activity
             android:name=".ui.ViewTutorSessionActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.MapsActivity"
             android:exported="false"
             android:label="@string/title_activity_maps" />
-
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
-
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyDOrBAhLmxgMR3JHYCMGyXtcqGuDkLrE4I" />
-
+        <activity
+            android:name=".ui.NotificationListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.LandingActivity"
             android:exported="true">
@@ -62,15 +61,33 @@
             android:name=".ui.TutorDashboardActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.PayoutHistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.TutorDashboardActivity"/>
+        <activity
+            android:name=".ui.LinkPayPalActivity"
+            android:exported="true"
+            android:parentActivityName=".ui.TutorDashboardActivity"/>
+        <activity
             android:name=".ui.RegistrationActivity"
-            android:exported="true"/>
-
-        <activity android:name=".ui.TutorialDetailActivity" />
-
+            android:exported="true" />
         <activity
             android:name=".ui.TutorialSearchActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.StudentDashboardActivity" />
+        <activity
+            android:name=".ui.CreateTutorialActivity" />
+        <activity
+            android:name=".ui.TutorialDetailActivity"
             android:exported="false" />
-        <activity android:name=".ui.CreateTutorialActivity" />
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDOrBAhLmxgMR3JHYCMGyXtcqGuDkLrE4I" />
 
         <activity
             android:name=".ui.UserPreferencesActivity"

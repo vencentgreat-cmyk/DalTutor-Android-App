@@ -11,8 +11,18 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.daltutor.R;
 
+/**
+ * Displays profile information for a selected student.
+ * Expects STUDENT_NAME, STUDENT_EMAIL, and STUDENT_ID as intent extras,
+ * passed from ViewTutorSessionActivity.
+ */
 public class DisplayStudentInfo extends AppCompatActivity {
 
+    /**
+     * Retrieves student info from the incoming intent and binds it to the respective TextViews.
+     *
+     * @param savedInstanceState the previously saved instance state, or null if none
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

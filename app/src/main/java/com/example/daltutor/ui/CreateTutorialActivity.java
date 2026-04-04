@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.daltutor.R;
@@ -42,6 +43,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
     private TextInputLayout   tilRoom;
     private TextInputLayout   tilDatetime;
     private TextInputLayout   tilCapacity;
+    private TextInputLayout   tilPrice;
     private TextInputEditText etTitle;
     private TextInputEditText etSubject;
     private TextInputEditText etNumber;
@@ -50,6 +52,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
     private TextInputEditText etRoom;
     private TextInputEditText etDatetime;
     private TextInputEditText etCapacity;
+    private TextInputEditText etPrice;
     private MaterialButton    btnCreate;
 
     private TutorialValidator          validator;
@@ -71,6 +74,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         final String locationName;
         final String uid;
         final int    capacity;
+        final double price;
 
         private TutorialFormData(Builder builder) {
             this.title        = builder.title;
@@ -81,6 +85,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
             this.locationName = builder.locationName;
             this.uid          = builder.uid;
             this.capacity     = builder.capacity;
+            this.price        = builder.price;
         }
 
         static class Builder {
@@ -92,6 +97,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
             private String locationName;
             private String uid;
             private int    capacity;
+            private double price;
 
             Builder title(String val)        { title        = val; return this; }
             Builder subject(String val)      { subject      = val; return this; }
@@ -101,6 +107,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
             Builder locationName(String val) { locationName = val; return this; }
             Builder uid(String val)          { uid          = val; return this; }
             Builder capacity(int val)        { capacity     = val; return this; }
+            Builder price(double val)        { price        = val; return this; }
 
             TutorialFormData build() { return new TutorialFormData(this); }
         }
@@ -110,6 +117,16 @@ public class CreateTutorialActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_tutorial);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(CreateTutorialActivity.this, TutorDashboardActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            }
+        });
 
         bindViews();
         validator  = new TutorialValidator();
@@ -138,6 +155,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         tilRoom        = findViewById(R.id.til_tutorial_room);
         tilDatetime    = findViewById(R.id.til_tutorial_datetime);
         tilCapacity    = findViewById(R.id.til_tutorial_capacity);
+        tilPrice       = findViewById(R.id.til_tutorial_price);
 
         etTitle        = findViewById(R.id.et_tutorial_title);
         etSubject      = findViewById(R.id.et_class_subject);
@@ -147,6 +165,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         etRoom         = findViewById(R.id.et_tutorial_room);
         etDatetime     = findViewById(R.id.et_tutorial_datetime);
         etCapacity     = findViewById(R.id.et_tutorial_capacity);
+        etPrice        = findViewById(R.id.et_tutorial_price);
 
         btnCreate      = findViewById(R.id.btn_create_tutorial);
     }
@@ -199,16 +218,20 @@ public class CreateTutorialActivity extends AppCompatActivity {
         String building    = text(etBuilding);
         String room        = text(etRoom);
         String capacityStr = text(etCapacity);
+        String priceStr    = text(etPrice);
 
-        int[] capacityHolder = { 0 };
-        boolean hasError = validateFields(title, subject, number, description, building, capacityStr, capacityHolder);
+        int[]    capacityHolder = { 0 };
+        double[] priceHolder    = { 0.0 };
+
+        boolean hasError = validateFields(title, subject, number, description, building);
+        if (parseCapacity(capacityStr, capacityHolder)) hasError = true;
+        if (parsePrice(priceStr, priceHolder))          hasError = true;
 
         if (hasError) return;
 
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         String uid = currentUser != null ? currentUser.getUid() : "";
 
-        // combine building + room into the stored location name
         String locationName = room.isEmpty() ? building : building + ", " + room;
 
         TutorialFormData formData = new TutorialFormData.Builder()
@@ -220,28 +243,24 @@ public class CreateTutorialActivity extends AppCompatActivity {
                 .locationName(locationName)
                 .uid(uid)
                 .capacity(capacityHolder[0])
+                .price(priceHolder[0])
                 .build();
 
-        // geocode the building name on a background thread, then save
         executor.execute(() -> buildAndSaveTutorial(formData));
     }
 
     /**
-     * Runs all field validators, sets inline errors on failure, and records
-     * the parsed capacity into the first element of capacityHolder.
+     * Runs validators for the core text fields and sets inline errors on failure.
      *
-     * @param title          the tutorial title
-     * @param subject        the class subject code
-     * @param number         the class numeric code
-     * @param description    the tutorial description
-     * @param building       the building name
-     * @param capacityStr    the raw capacity string from the input field
-     * @param capacityHolder a single-element array used to return the parsed capacity value
+     * @param title       the tutorial title
+     * @param subject     the class subject code
+     * @param number      the class numeric code
+     * @param description the tutorial description
+     * @param building    the building name
      * @return true if any field failed validation, false if all fields are valid
      */
     private boolean validateFields(String title, String subject, String number,
-                                   String description, String building,
-                                   String capacityStr, int[] capacityHolder) {
+                                   String description, String building) {
         boolean hasError = false;
 
         ValidationResult r1 = validator.validateTitle(title);
@@ -258,8 +277,6 @@ public class CreateTutorialActivity extends AppCompatActivity {
 
         ValidationResult r5 = validator.validateDateTime(selectedDateTime);
         if (!r5.isValid()) { tilDatetime.setError(r5.getErrorMessage()); etDatetime.setError(r5.getErrorMessage()); hasError = true; }
-
-        if (parseCapacity(capacityStr, capacityHolder)) hasError = true;
 
         return hasError;
     }
@@ -280,7 +297,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
      * the first element of capacityHolder on success.
      *
      * @param capacityStr    the raw string from the capacity input field
-     * @param capacityHolder a single-element array used to return the parsed capacity value
+     * @param capacityHolder single-element array used to return the parsed capacity value
      * @return true if validation or parsing failed, false if the value is valid
      */
     private boolean parseCapacity(String capacityStr, int[] capacityHolder) {
@@ -291,10 +308,35 @@ public class CreateTutorialActivity extends AppCompatActivity {
         try {
             double parsedCapacity = Double.parseDouble(capacityStr);
             capacityHolder[0] = (int) parsedCapacity;
-            ValidationResult r6 = validator.validateCapacity(parsedCapacity);
-            if (!r6.isValid()) { tilCapacity.setError(r6.getErrorMessage()); etCapacity.setError(r6.getErrorMessage()); return true; }
+            ValidationResult r = validator.validateCapacity(parsedCapacity);
+            if (!r.isValid()) { tilCapacity.setError(r.getErrorMessage()); etCapacity.setError(r.getErrorMessage()); return true; }
         } catch (NumberFormatException e) {
             tilCapacity.setError("Please enter a valid number"); etCapacity.setError("Please enter a valid number");
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Parses and validates the raw price string, writing the result into the
+     * first element of priceHolder on success. Empty or zero are both treated as free.
+     *
+     * @param priceStr    the raw string from the price input field
+     * @param priceHolder single-element array used to return the parsed price value
+     * @return true if validation or parsing failed, false if the value is valid
+     */
+    private boolean parsePrice(String priceStr, double[] priceHolder) {
+        if (priceStr.isEmpty()) {
+            priceHolder[0] = 0.0;
+            return false;
+        }
+        try {
+            double parsedPrice = Double.parseDouble(priceStr);
+            ValidationResult r = validator.validatePrice(parsedPrice);
+            if (!r.isValid()) { tilPrice.setError(r.getErrorMessage()); etPrice.setError(r.getErrorMessage()); return true; }
+            priceHolder[0] = parsedPrice;
+        } catch (NumberFormatException e) {
+            tilPrice.setError("Please enter a valid price"); etPrice.setError("Please enter a valid price");
             return true;
         }
         return false;
@@ -328,6 +370,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
                 .latitude(lat)
                 .longitude(lng)
                 .maxCapacity(formData.capacity)
+                .price(formData.price)
                 .build();
 
         repository.saveTutorial(tutorial,
@@ -366,6 +409,7 @@ public class CreateTutorialActivity extends AppCompatActivity {
         tilRoom.setError(null);
         tilDatetime.setError(null);
         tilCapacity.setError(null);
+        tilPrice.setError(null);
     }
 
     private static String text(TextInputEditText et) {

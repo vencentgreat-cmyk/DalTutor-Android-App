@@ -1,39 +1,24 @@
-# GitLab CI/CD template for Android projects
-image: mcr.microsoft.com/openjdk/jdk:21-ubuntu
+image: eclipse-temurin:17-jdk
 
 variables:
-  ANDROID_COMPILE_SDK: "36"
-  ANDROID_BUILD_TOOLS: "35.0.0"
-  ANDROID_SDK_TOOLS: "14742923"
+  ANDROID_COMPILE_SDK: "34"
+  ANDROID_BUILD_TOOLS: "34.0.0"
+  ANDROID_SDK_TOOLS: "11076708"
 
 before_script:
   - apt-get --quiet update --yes
-  - apt-get --quiet install --yes wget tar unzip lib32stdc++6 lib32z1
-  
-  # Setup Android Home
-  - export ANDROID_HOME="${PWD}/android-home"
+  - apt-get --quiet install --yes wget unzip lib32stdc++6 lib32z1
+  - export ANDROID_HOME="${PWD}/android-sdk"
   - install -d $ANDROID_HOME
-  
-  # Download and extract cmdline-tools
-  - wget --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
-  - unzip -q -d $ANDROID_HOME/cmdline-tools $ANDROID_HOME/cmdline-tools.zip
-  
-  # Fix directory structure - move to 'latest' subdirectory
+  - wget -q https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip -O cmdtools.zip
+  - unzip -q cmdtools.zip -d $ANDROID_HOME/cmdline-tools
   - mv $ANDROID_HOME/cmdline-tools/cmdline-tools $ANDROID_HOME/cmdline-tools/latest
-  
-  # Set PATH to the correct location
-  - export PATH=$PATH:${ANDROID_HOME}/cmdline-tools/latest/bin/
-  
-  # Verify sdkmanager
-  - sdkmanager --version
-  
-  # Accept licenses and install SDK components
-  - yes | sdkmanager --sdk_root=${ANDROID_HOME} --licenses || true
-  - sdkmanager --sdk_root=${ANDROID_HOME} "platforms;android-${ANDROID_COMPILE_SDK}"
-  - sdkmanager --sdk_root=${ANDROID_HOME} "platform-tools"
-  - sdkmanager --sdk_root=${ANDROID_HOME} "build-tools;${ANDROID_BUILD_TOOLS}"
-  
-  # Make gradlew executable
+  - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+  - yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
+  - sdkmanager --sdk_root=$ANDROID_HOME "platforms;android-${ANDROID_COMPILE_SDK}"
+  - sdkmanager --sdk_root=$ANDROID_HOME "platform-tools"
+  - sdkmanager --sdk_root=$ANDROID_HOME "build-tools;${ANDROID_BUILD_TOOLS}"
+  - echo "sdk.dir=$ANDROID_HOME" > local.properties
   - chmod +x ./gradlew
 
 stages:

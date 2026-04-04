@@ -17,6 +17,7 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -30,6 +31,10 @@ public class FirebaseTutorialRepositoryTest {
     @Mock private DatabaseReference mockTutorialsRef;
     @Mock private DatabaseReference mockPushRef;
 
+    @Mock private DatabaseReference mockSpecificTutorialRef;
+    @Mock private DatabaseReference mockRegisteredUsersRef;
+    @Mock private DatabaseReference mockSpecificUserRef;
+
     private FirebaseTutorialRepository repository;
 
     @Before
@@ -42,6 +47,10 @@ public class FirebaseTutorialRepositoryTest {
         when(mockPushRef.getKey())               .thenReturn("generated-push-key-123");
         when(mockPushRef.setValue(any()))        .thenReturn(null);
         doNothing().when(mockPushRef).setValue(any(), any());
+
+        when(mockTutorialsRef.child(anyString())).thenReturn(mockSpecificTutorialRef);
+        when(mockSpecificTutorialRef.child("registeredUsers")).thenReturn(mockRegisteredUsersRef);
+        when(mockRegisteredUsersRef.child(anyString())).thenReturn(mockSpecificUserRef);
 
         repository = new FirebaseTutorialRepository(mockDatabase);
     }
