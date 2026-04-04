@@ -79,6 +79,11 @@ public class Tutorial {
     private int maxCapacity;
 
     /**
+     * The price to attend this tutorial in dollars. 0.0 means free.
+     */
+    private double priceCAD;
+
+    /**
      * Required no-argument constructor for Firebase deserialisation.
      * Do not use directly in application code - prefer the Builder.
      */
@@ -90,24 +95,25 @@ public class Tutorial {
      * @param builder the Builder containing all field values
      */
     private Tutorial(Builder builder) {
-        this.id = builder.id;
+        this.id               = builder.id;
         this.classSubjectCode = builder.classSubjectCode;
         this.classNumericCode = builder.classNumericCode;
-        this.title = builder.title;
-        this.description = builder.description;
-        this.dateTime = builder.dateTime;
-        this.createdBy = builder.createdBy;
-        this.locationName = builder.locationName;
-        this.latitude = builder.latitude;
-        this.longitude = builder.longitude;
-        this.registeredUsers = builder.registeredUsers;
-        this.maxCapacity = builder.maxCapacity;
+        this.title            = builder.title;
+        this.description      = builder.description;
+        this.dateTime         = builder.dateTime;
+        this.createdBy        = builder.createdBy;
+        this.locationName     = builder.locationName;
+        this.latitude         = builder.latitude;
+        this.longitude        = builder.longitude;
+        this.registeredUsers  = builder.registeredUsers;
+        this.maxCapacity      = builder.maxCapacity;
+        this.priceCAD = builder.priceCAD;
     }
 
     /**
      * Builder for constructing Tutorial instances in application code.
      * registeredUsers defaults to null if not set, matching Firebase behaviour
-     * when no students have registered yet.
+     * when no students have registered yet. price defaults to 0.0 (free).
      */
     public static class Builder {
 
@@ -122,7 +128,8 @@ public class Tutorial {
         private double latitude;
         private double longitude;
         private List<String> registeredUsers;
-        private int maxCapacity;
+        private int    maxCapacity;
+        private double priceCAD;
 
         /**
          * Sets the Firebase push-key for this tutorial. Should be called
@@ -249,13 +256,24 @@ public class Tutorial {
         }
 
         /**
-         * Sets the max capacity of students who can register for this tutorial
+         * Sets the max capacity of students who can register for this tutorial.
          *
          * @param maxCapacity the max capacity
          * @return this Builder
          */
         public Builder maxCapacity(int maxCapacity) {
             this.maxCapacity = maxCapacity;
+            return this;
+        }
+
+        /**
+         * Sets the price to attend this tutorial in dollars. Use 0.0 for free.
+         *
+         * @param price the price; must be >= 0
+         * @return this Builder
+         */
+        public Builder price(double price) {
+            this.priceCAD = price;
             return this;
         }
 
@@ -348,11 +366,18 @@ public class Tutorial {
     public List<String> getRegisteredUsers() { return registeredUsers; }
 
     /**
-     * Returns the max capacity
+     * Returns the max capacity.
      *
      * @return the max capacity
      */
     public int getMaxCapacity() { return maxCapacity; }
+
+    /**
+     * Returns the price to attend this tutorial in dollars. 0.0 means free.
+     *
+     * @return the price
+     */
+    public double getPriceCAD() { return priceCAD; }
 
     /**
      * Sets the Firebase push-key for this tutorial. Should be called
@@ -435,10 +460,17 @@ public class Tutorial {
     public void setRegisteredUsers(List<String> registeredUsers) { this.registeredUsers = registeredUsers; }
 
     /**
-     * Sets the max capacity of students who can register for this tutorial
+     * Sets the max capacity of students who can register for this tutorial.
      *
      * @param capacity the max capacity
      */
     public void setCapacity(int capacity) { this.maxCapacity = capacity; }
+
+    /**
+     * Sets the price to attend this tutorial in dollars. Use 0.0 for free.
+     *
+     * @param priceCAD the price; must be >= 0
+     */
+    public void setPriceCAD(double priceCAD) { this.priceCAD = priceCAD; }
 
 }

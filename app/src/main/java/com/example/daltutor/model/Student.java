@@ -1,73 +1,39 @@
 package com.example.daltutor.model;
 
-import androidx.annotation.NonNull;
-
 import java.io.Serializable;
 
-/**
- * Class provides Student information.
- * Used to provide student information to the tutor.
- */
 public class Student implements Serializable {
 
-    /** The student's name. */
-    private String name;
-
-    /** The student's email address. */
-    private String email;
-
-    /** The student's unique identifier. */
     private String id;
+    private String name;
+    private String email;
+    private String preferredSubject;
+    private String preferredSkillLevel;
+    private boolean notificationsEnabled = true;
 
-    /**
-     * Constructs a Student with all required details.
-     *
-     * @param name  the student's name
-     * @param email the student's email address
-     * @param id    the student's unique identifier
-     */
+    public Student() {}
+
     public Student(String name, String email, String id) {
         this.name = name;
         this.email = email;
         this.id = id;
     }
 
-    /**
-     * Returns the student's name.
-     *
-     * @return the student's name string
-     */
-    @NonNull
-    @Override
-    public String toString() {
-        return name;
-    }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    /**
-     * Returns the student's name.
-     *
-     * @return the name string
-     */
-    public String getName() {
-        return this.name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    /**
-     * Returns the student's email address.
-     *
-     * @return the email string
-     */
-    public String getEmail() {
-        return this.email;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    /**
-     * Returns the student's unique identifier.
-     *
-     * @return the ID string
-     */
-    public String getId() {
-        return this.id;
-    }
+    public boolean isNotificationsEnabled() { return notificationsEnabled; }
+    public void setNotificationsEnabled(boolean enabled) { this.notificationsEnabled = enabled; }
 
+    public String getPreferredSubject() { return preferredSubject; }
+    public void setPreferredSubject(String preferredSubject) { this.preferredSubject = preferredSubject; }
+
+    public String getPreferredSkillLevel() { return preferredSkillLevel; }
+    public void setPreferredSkillLevel(String preferredSkillLevel) { this.preferredSkillLevel = preferredSkillLevel; }
 }

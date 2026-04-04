@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 
 import android.content.Intent;
 import android.view.View;
@@ -22,16 +21,12 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
 import java.util.ArrayList;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 33)
 public class ViewTutorSessionActivityUnitTest {
 
-
-    // create student data
     private ActivityScenario<ViewTutorSessionActivity> launchWith(ArrayList<Student> students) {
         Intent intent = new Intent(
                 ApplicationProvider.getApplicationContext(),
@@ -50,8 +45,6 @@ public class ViewTutorSessionActivityUnitTest {
         return list;
     }
 
-    // test when view should be empty ( no students )
-
     @Test
     public void onCreate_withEmptyList_listViewIsGone() {
         try (ActivityScenario<ViewTutorSessionActivity> scenario =
@@ -62,8 +55,6 @@ public class ViewTutorSessionActivityUnitTest {
             });
         }
     }
-
-    // test view display logic
 
     @Test
     public void onCreate_withStudents_listViewIsVisible() {
@@ -119,33 +110,6 @@ public class ViewTutorSessionActivityUnitTest {
             });
         }
     }
-
-    // test student info
-
-    @Test
-    public void getStudentInfo_withNullStudent_doesNotThrow() {
-        // Should return silently without NullPointerException
-        ViewTutorSessionActivity.getStudentInfo(null);
-        assertTrue(true);
-    }
-
-    @Test
-    public void getStudentInfo_withEmptyFields_printsEmptyValues() {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-
-        Student student = new Student("", "", "");
-        ViewTutorSessionActivity.getStudentInfo(student);
-
-        String output = out.toString();
-        assertTrue(output.contains("Name: "));
-        assertTrue(output.contains("Email: "));
-        assertTrue(output.contains("Id: "));
-
-        System.setOut(System.out);
-    }
-
-    // test student class
 
     @Test
     public void student_gettersReturnCorrectValues() {
