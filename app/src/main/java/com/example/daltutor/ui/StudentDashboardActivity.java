@@ -37,13 +37,14 @@ public class StudentDashboardActivity extends AppCompatActivity {
                 this
         );
 
-        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 // blocks back button
             }
         });
 
+        // --- Logout Logic ---
         Button logoutBtn = findViewById(R.id.btnLogout);
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
@@ -53,26 +54,39 @@ public class StudentDashboardActivity extends AppCompatActivity {
             finish();
         });
 
+        // --- Tutorial Search Logic (Merged from Remote) ---
         Button navigateToTutorialSearch = findViewById(R.id.search_tutorials_btn);
-        navigateToTutorialSearch.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, TutorialSearchActivity.class);
-            startActivity(intent);
-        });
+        if (navigateToTutorialSearch != null) {
+            navigateToTutorialSearch.setOnClickListener(v -> {
+                Intent intent = new Intent(StudentDashboardActivity.this, TutorialSearchActivity.class);
+                startActivity(intent);
+            });
+        }
 
-        // --- New code for Notification UI Tests ---
+        // --- User Preferences Logic (Our Changes) ---
+        Button preferencesBtn = findViewById(R.id.btn_preferences);
+        if (preferencesBtn != null) {
+            preferencesBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(StudentDashboardActivity.this, UserPreferencesActivity.class);
+                startActivity(intent);
+            });
+        }
 
+        // --- Notification UI Tests Logic ---
         Button bellBtn = findViewById(R.id.notificationBellIcon);
-        bellBtn.setOnClickListener(v -> {
-            // NOTE: NotificationListActivity will be red, this is normal!
-            Intent intent = new Intent(StudentDashboardActivity.this, NotificationListActivity.class);
-            startActivity(intent);
-        });
+        if (bellBtn != null) {
+            bellBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(StudentDashboardActivity.this, NotificationListActivity.class);
+                startActivity(intent);
+            });
+        }
 
         Button settingsBtn = findViewById(R.id.settingsButton);
-        settingsBtn.setOnClickListener(v -> {
-            // NOTE: SettingsActivity will be red, this is normal!
-            Intent intent = new Intent(StudentDashboardActivity.this, SettingsActivity.class);
-            startActivity(intent);
-        });
+        if (settingsBtn != null) {
+            settingsBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(StudentDashboardActivity.this, SettingsActivity.class);
+                startActivity(intent);
+            });
+        }
     }
 }
