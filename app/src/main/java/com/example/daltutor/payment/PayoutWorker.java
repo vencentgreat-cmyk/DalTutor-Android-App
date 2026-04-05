@@ -21,10 +21,21 @@ public class PayoutWorker extends Worker {
 
     private static final String TAG = PayoutWorker.class.getName();
 
+    /**
+     * @param context the application context
+     * @param params worker configuration parameters provided by WorkManager
+     */
     public PayoutWorker(@NonNull Context context, @NonNull WorkerParameters params) {
         super(context, params);
     }
 
+    /**
+     * Executes the monthly payout for the currently logged-in tutor. Skips execution
+     * if it is not the 1st of the month or if no user is logged in. Uses a latch to
+     * block until the async payout completes.
+     *
+     * @return success if the payout succeeded or was skipped, retry if it failed or was interrupted
+     */
     @NonNull
     @Override
     public Result doWork() {

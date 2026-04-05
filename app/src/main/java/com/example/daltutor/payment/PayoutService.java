@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Default implementation of PayoutService.
+ * Default implementation of PayoutServiceInterface.
  * Flow: resolve PayPal email → fetch pending sessions → sum total →
  * send payout via gateway → persist TutorPayout record.
  */
@@ -25,6 +25,12 @@ public class PayoutService implements PayoutServiceInterface {
     private final PayPalPayoutGateway payPalPayoutGateway;
     private final PayoutRepository payoutRepository;
 
+    /**
+     * @param payPalLinkRepository repository for retrieving a tutor's linked PayPal email
+     * @param sessionPaymentRepository repository for fetching pending session payments
+     * @param payPalPayoutGateway gateway for dispatching payouts via PayPal
+     * @param payoutRepository repository for persisting payout records
+     */
     public PayoutService(
             PayPalLinkRepository payPalLinkRepository,
             SessionPaymentRepository sessionPaymentRepository,
@@ -37,6 +43,13 @@ public class PayoutService implements PayoutServiceInterface {
         this.payoutRepository = payoutRepository;
     }
 
+    /**
+     * Triggers a payout for the previous month for the given tutor. Resolves their
+     * PayPal email, sums unpaid sessions, dispatches the payout, and persists the record.
+     *
+     * @param tutorId the ID of the tutor to pay out
+     * @param callback called with the result of the payout attempt
+     */
     @Override
     public void triggerMonthlyPayout(String tutorId, PayoutResultCallback callback) {
         String previousMonth = YearMonth.now().minusMonths(1).toString();

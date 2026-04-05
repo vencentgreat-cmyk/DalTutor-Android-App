@@ -24,14 +24,7 @@ public class PayoutNotificationManager {
     private final Context context;
 
     /**
-     * Checks if the app has permission to post notifications.
-     */
-    public boolean areNotificationsEnabled() {
-        return NotificationManagerCompat.from(context).areNotificationsEnabled();
-    }
-
-    /**
-     * @param context application context
+     * @param context the application context
      */
     public PayoutNotificationManager(Context context) {
         this.context = context.getApplicationContext();
@@ -39,9 +32,16 @@ public class PayoutNotificationManager {
     }
 
     /**
+     * @return true if the app has permission to post notifications
+     */
+    public boolean areNotificationsEnabled() {
+        return NotificationManagerCompat.from(context).areNotificationsEnabled();
+    }
+
+    /**
      * Shows a success notification with the payout amount.
      *
-     * @param amountCAD the amount paid out in CAD
+     * @param amountCAD the amount paid out in Canadian dollars
      * @param paymentId the payout record ID for reference
      */
     public void notifySuccess(double amountCAD, String paymentId) {
@@ -59,7 +59,7 @@ public class PayoutNotificationManager {
     }
 
     /**
-     * Shows a notification telling the tutor no sessions were found for the period.
+     * Shows a notification indicating no sessions were found for the period.
      */
     public void notifyNoSessions() {
         post("No Payout This Month",

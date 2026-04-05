@@ -15,6 +15,10 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+/**
+ * Settings screen that allows the current user to toggle tutorial notifications on or off.
+ * The toggle state is persisted to Firebase under users/{uid}/notificationsEnabled.
+ */
 public class SettingsActivity extends AppCompatActivity {
 
     private Switch notificationToggle;
@@ -38,7 +42,6 @@ public class SettingsActivity extends AppCompatActivity {
 
         userRef = FirebaseDatabase.getInstance().getReference("users").child(uid);
 
-
         userRef.child("notificationsEnabled").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
@@ -53,7 +56,6 @@ public class SettingsActivity extends AppCompatActivity {
                 isLoading = false;
             }
         });
-
 
         notificationToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (!isLoading) {
