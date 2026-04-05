@@ -46,7 +46,7 @@ public class TutorDashboardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_tutor_dashboard);
 
         // Check for notifications permissions
-        PayoutNotificationManager pnm = new PayoutNotificationManager(this);
+        PayoutNotificationManager.createChannel(this);
 
         // Create payout scheduler
         PayoutScheduler.schedule(getApplicationContext());
