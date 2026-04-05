@@ -16,7 +16,6 @@ import androidx.test.uiautomator.Until;
 import com.example.daltutor.ui.PayoutHistoryActivity;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 

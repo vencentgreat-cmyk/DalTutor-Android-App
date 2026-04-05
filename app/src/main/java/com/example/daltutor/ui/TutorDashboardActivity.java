@@ -51,13 +51,10 @@ public class TutorDashboardActivity extends AppCompatActivity {
         // Create payout scheduler
         PayoutScheduler.schedule(getApplicationContext());
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED) {
-
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
-            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -116,11 +113,5 @@ public class TutorDashboardActivity extends AppCompatActivity {
             Intent intent = new Intent(TutorDashboardActivity.this, LinkPayPalActivity.class);
             startActivity(intent);
         });
-
-//        Button debugPayoutActivityBtn = findViewById(id.debug_payout_btn);
-//        debugPayoutActivityBtn.setOnClickListener(v -> {
-//            Intent intent = new Intent(TutorDashboardActivity.this, DebugPayoutActivity.class);
-//            startActivity(intent);
-//        });
     }
 }
