@@ -171,18 +171,7 @@ public class FirebaseTutorialRepository implements TutorialRepository {
             usersRef.child(uid).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    String email = snapshot.child("email").getValue(String.class);
-                    Double rating = snapshot.child("rating").getValue(Double.class);
-                    if(rating == null){
-                        rating = 0.0;
-                    }
-                    Integer numRating = snapshot.child("numRating").getValue(Integer.class);
-                    if(numRating == null){
-                        numRating = 0;
-                    }
-                    if (email != null) {
-                        students.add(new Student(deriveNameFromEmail(email), email, uid, rating, numRating));
-                    }
+                    resolveStudentFromSnapshot(snapshot, uid, students);
                     if (--remaining[0] == 0) callback.onSuccess(students);
                 }
 
@@ -192,6 +181,27 @@ public class FirebaseTutorialRepository implements TutorialRepository {
                 }
             });
         }
+    }
+
+    /**
+     * Reads email, rating, and numRating from a user snapshot and appends
+     * a Student to the list if an email is present.
+     *
+     * @param snapshot the DataSnapshot for a single user node
+     * @param uid      the Firebase UID of the user
+     * @param students the list to append the resolved Student to
+     */
+    private void resolveStudentFromSnapshot(DataSnapshot snapshot, String uid, List<Student> students) {
+        String email = snapshot.child("email").getValue(String.class);
+        if (email == null) return;
+
+        Double rating = snapshot.child("rating").getValue(Double.class);
+        if (rating == null) rating = 0.0;
+
+        Integer numRating = snapshot.child("numRating").getValue(Integer.class);
+        if (numRating == null) numRating = 0;
+
+        students.add(new Student(deriveNameFromEmail(email), email, uid, rating, numRating));
     }
 
     /**

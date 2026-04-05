@@ -16,6 +16,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.daltutor.R;
 import com.example.daltutor.model.Student;
 
+/**
+ * Activity that displays a student's profile information and allows a tutor to submit a rating.
+ * Expects the following intent extras: STUDENT_NAME, STUDENT_EMAIL, STUDENT_ID,
+ * STUDENT_RATING, and STUDENT_NUM_RATINGS.
+ */
 public class DisplayStudentInfo extends AppCompatActivity {
 
     private TextView studentRating;
@@ -32,21 +37,19 @@ public class DisplayStudentInfo extends AppCompatActivity {
             return insets;
         });
 
-        // Retrieve student info passed from ViewTutorSessionActivity
-        String name   = getIntent().getStringExtra("STUDENT_NAME");
-        String email  = getIntent().getStringExtra("STUDENT_EMAIL");
-        String id     = getIntent().getStringExtra("STUDENT_ID");
-        double rating = getIntent().getDoubleExtra("STUDENT_RATING", 0.0);
+        String name    = getIntent().getStringExtra("STUDENT_NAME");
+        String email   = getIntent().getStringExtra("STUDENT_EMAIL");
+        String id      = getIntent().getStringExtra("STUDENT_ID");
+        double rating  = getIntent().getDoubleExtra("STUDENT_RATING", 0.0);
         int numRatings = getIntent().getIntExtra("STUDENT_NUM_RATINGS", 0);
 
         student = new Student(name, email, id, rating, numRatings);
 
-        // Display in TextViews
-        TextView studentName  = findViewById(R.id.studentName);
-        TextView studentEmail = findViewById(R.id.studentEmail);
+        TextView studentName   = findViewById(R.id.studentName);
+        TextView studentEmail  = findViewById(R.id.studentEmail);
         TextView studentIdView = findViewById(R.id.studentId);
-        studentRating         = findViewById(R.id.studentRating);
-        Button rateButton     = findViewById(R.id.rateButton);
+        studentRating          = findViewById(R.id.studentRating);
+        Button rateButton      = findViewById(R.id.rateButton);
 
         studentName.setText(name);
         studentEmail.setText(email);
@@ -55,6 +58,12 @@ public class DisplayStudentInfo extends AppCompatActivity {
 
         rateButton.setOnClickListener(v -> showRatingDialog());
     }
+
+    /**
+     * Presents an AlertDialog with a numeric input for submitting a student rating.
+     * Validates that the input is a number in the range [0.0, 10.0], then delegates
+     * to Student#rateUser and refreshes the rating TextView on success.
+     */
     private void showRatingDialog() {
         EditText input = new EditText(this);
         input.setInputType(
@@ -87,7 +96,6 @@ public class DisplayStudentInfo extends AppCompatActivity {
                         return;
                     }
 
-                    // Update student rating and refresh TextView
                     student.rateUser(newRating);
                     studentRating.setText(String.format("%.2f", student.getRating()));
                     Toast.makeText(this, "Rating updated!", Toast.LENGTH_SHORT).show();
