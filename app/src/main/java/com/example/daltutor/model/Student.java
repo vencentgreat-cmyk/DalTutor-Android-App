@@ -2,6 +2,9 @@ package com.example.daltutor.model;
 
 import java.io.Serializable;
 
+/**
+ * Represents a student with notification preferences and account details.
+ */
 public class Student implements Serializable {
 
     private String name;

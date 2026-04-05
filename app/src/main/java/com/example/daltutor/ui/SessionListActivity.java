@@ -27,6 +27,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Displays a list of tutorial sessions for students
+ */
 public class SessionListActivity extends AppCompatActivity {
 
     private static final String TUTORIAL_ID = "tutorial_id";
@@ -189,7 +192,6 @@ public class SessionListActivity extends AppCompatActivity {
 
     /**
      * Set the current uid - testing purposes
-     *
      *
      * @param uid uid
      */

@@ -17,6 +17,10 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+/**
+ * Displays a list of tutorial notifications filtered by the student's preferred subject.
+ * Fetches the current user's notification preferences from Firebase before loading tutorials.
+ */
 public class NotificationListActivity extends AppCompatActivity {
 
     private LinearLayout notificationList;
@@ -61,6 +65,12 @@ public class NotificationListActivity extends AppCompatActivity {
                 });
     }
 
+    /**
+     * Fetches all tutorials from Firebase and populates the list with those matching
+     * the student's preferred subject. If preferredSubject is null, all tutorials are shown.
+     *
+     * @param preferredSubject the subject code to filter by, or null to show all
+     */
     private void loadTutorials(String preferredSubject) {
         FirebaseDatabase.getInstance().getReference("tutorials")
                 .addListenerForSingleValueEvent(new ValueEventListener() {
@@ -88,6 +98,12 @@ public class NotificationListActivity extends AppCompatActivity {
                 });
     }
 
+    /**
+     * Creates and adds a button for the given tutorial to the notification list.
+     * Clicking the button navigates to TutorialDetailActivity.
+     *
+     * @param tutorial the tutorial to display as a notification item
+     */
     private void addNotificationItem(Tutorial tutorial) {
         Button item = new Button(this);
 

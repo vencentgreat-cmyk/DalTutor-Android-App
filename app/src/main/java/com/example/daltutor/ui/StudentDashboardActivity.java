@@ -17,6 +17,11 @@ import com.example.daltutor.auth.FirebaseAuthRepository;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 
+/**
+ * Dashboard screen for logged-in students. Provides navigation to tutorial search,
+ * user preferences, notifications, and settings. Blocks the back button to prevent
+ * returning to the auth flow, and handles logout.
+ */
 public class StudentDashboardActivity extends AppCompatActivity {
 
     @Override
@@ -44,7 +49,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
             }
         });
 
-        // --- Logout Logic ---
         Button logoutBtn = findViewById(R.id.btnLogout);
         logoutBtn.setOnClickListener(v -> {
             authRepository.signOut();
@@ -54,7 +58,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
             finish();
         });
 
-        // --- Tutorial Search Logic (Merged from Remote) ---
         Button navigateToTutorialSearch = findViewById(R.id.search_tutorials_btn);
         if (navigateToTutorialSearch != null) {
             navigateToTutorialSearch.setOnClickListener(v -> {
@@ -63,7 +66,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
             });
         }
 
-        // --- User Preferences Logic (Our Changes) ---
         Button preferencesBtn = findViewById(R.id.btn_preferences);
         if (preferencesBtn != null) {
             preferencesBtn.setOnClickListener(v -> {
@@ -72,7 +74,6 @@ public class StudentDashboardActivity extends AppCompatActivity {
             });
         }
 
-        // --- Notification UI Tests Logic ---
         Button bellBtn = findViewById(R.id.notificationBellIcon);
         if (bellBtn != null) {
             bellBtn.setOnClickListener(v -> {
