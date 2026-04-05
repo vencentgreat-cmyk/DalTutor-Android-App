@@ -44,14 +44,29 @@ public class PayPalManager {
     private String studentId;
     private String sessionId;
 
+    /**
+     * Constructs a PayPalManager with default sandbox configuration and Firebase repositories.
+     *
+     * @param activity the host activity used to launch the PayPal payment flow
+     * @param callback the callback to receive payment results
+     */
     public PayPalManager(AppCompatActivity activity, PaymentCallback callback) {
         this(activity, callback, new PayPalConfiguration()
-                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
-                .clientId("AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc"),
+                        .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                        .clientId("AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc"),
                 new FirebaseSessionPaymentRepository(),
                 new FirebaseTutorialRepository());
     }
 
+    /**
+     * Constructs a PayPalManager with injected dependencies.
+     *
+     * @param activity the host activity used to launch the PayPal payment flow
+     * @param callback the callback to receive payment results
+     * @param config the PayPal SDK configuration to use
+     * @param paymentRepository repository for persisting session payment records
+     * @param tutorialRepository repository for resolving the tutor associated with a session
+     */
     public PayPalManager(
             AppCompatActivity activity,
             PaymentCallback callback,
@@ -160,9 +175,11 @@ public class PayPalManager {
     }
 
     /**
-     * Starts a PayPal payment with the specified amount in CAD.
+     * Launches the PayPal payment flow for the given session.
      *
-     * @param amount the payment amount to charge
+     * @param amount the payment amount in CAD
+     * @param studentId the ID of the student making the payment
+     * @param sessionId the ID of the session being paid for
      */
     public void processPayment(BigDecimal amount, String studentId, String sessionId) {
         final PayPalPayment payPalPayment = new PayPalPayment(
@@ -181,5 +198,4 @@ public class PayPalManager {
         // Starting Activity Request launcher
         activityResultLauncher.launch(intent);
     }
-
 }

@@ -18,15 +18,28 @@ public class FirebasePayoutRepository implements PayoutRepository {
 
     private final FirebaseDatabase db;
 
+    /**
+     * Constructs a FirebasePayoutRepository using the default FirebaseDatabase instance.
+     */
     public FirebasePayoutRepository() {
         this.db = FirebaseDatabase.getInstance();
     }
 
-    /** Package-private constructor for injecting a mock database in tests. */
+    /**
+     * Package-private constructor for injecting a mock database in tests.
+     *
+     * @param db the FirebaseDatabase instance to use
+     */
     FirebasePayoutRepository(FirebaseDatabase db) {
         this.db = db;
     }
 
+    /**
+     * Fetches all payouts for a tutor, sorted by month in descending order.
+     *
+     * @param tutorId the ID of the tutor whose payouts to fetch
+     * @param callback called with the sorted payout list on success, or an exception on failure
+     */
     @Override
     public void getPaymentsForTutor(String tutorId, FetchPaymentsCallback callback) {
         db.getReference("payments").child(tutorId)
@@ -52,6 +65,12 @@ public class FirebasePayoutRepository implements PayoutRepository {
                 });
     }
 
+    /**
+     * Saves a payout to the database under payments/{tutorId}/{paymentId}.
+     *
+     * @param payout the payout to save
+     * @param callback called on success or with an exception on failure
+     */
     @Override
     public void savePayout(TutorPayout payout, SaveCallback callback) {
         db.getReference("payments")

@@ -42,12 +42,19 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     private final OkHttpClient httpClient = new OkHttpClient();
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
+    /**
+     * Constructs a PayPalSdkPayoutGateway. Context and clientId are unused but
+     * kept for signature compatibility.
+     *
+     * @param context unused, retained for compatibility
+     * @param clientId unused, retained for compatibility
+     */
     public PayPalSdkPayoutGateway(Object context, String clientId) {
         // context/clientId kept for signature compatibility — not needed for direct calls
     }
 
     /**
-     * Gets a short-lived OAuth access token from PayPal.
+     * Fetches a short-lived OAuth access token from PayPal.
      *
      * @return the access token string
      */
@@ -74,6 +81,15 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
         }
     }
 
+    /**
+     * Dispatches a payout to a recipient's PayPal account via the Payouts API.
+     * Runs on a background thread. Calls onSuccess with the batch ID, or onFailure on error.
+     *
+     * @param recipientEmail the PayPal email of the recipient
+     * @param amountCAD the amount to send in Canadian dollars
+     * @param note a short description included in the payout notification
+     * @param callback called with the payout batch ID on success, or an exception on failure
+     */
     @Override
     public void sendPayout(String recipientEmail, double amountCAD,
                            String note, GatewayCallback callback) {
@@ -135,9 +151,9 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     /**
      * Builds a PayPalPayment for the student-side payment UI flow.
      *
-     * @param amountCAD payout amount in CAD
-     * @param note      short description shown to the payer
-     * @return a configured PayPalPayment
+     * @param amountCAD the payment amount in Canadian dollars
+     * @param note a short description shown to the payer
+     * @return a configured PayPalPayment ready to launch
      */
     public PayPalPayment buildPayment(double amountCAD, String note) {
         String formatted = BigDecimal.valueOf(amountCAD)
@@ -152,8 +168,10 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
+     * Handles a successful SDK payment confirmation.
+     *
      * @param confirmation the PaymentConfirmation returned by the SDK
-     * @param callback     the original callback passed to sendPayout
+     * @param callback the callback to notify with the payment ID
      */
     public void handleSuccess(PaymentConfirmation confirmation,
                               GatewayCallback callback) {
@@ -166,8 +184,10 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
-     * @param error    the exception surfaced by the SDK
-     * @param callback the original callback passed to sendPayout
+     * Handles a failed SDK payment.
+     *
+     * @param error the exception surfaced by the SDK
+     * @param callback the callback to notify with the failure
      */
     public void handleFailure(Exception error, GatewayCallback callback) {
         Log.e(TAG, "PayPal payment failed", error);
@@ -175,7 +195,9 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
     }
 
     /**
-     * @param callback the original callback passed to sendPayout
+     * Handles a payment cancelled by the user.
+     *
+     * @param callback the callback to notify with a cancellation exception
      */
     public void handleCancellation(GatewayCallback callback) {
         Log.w(TAG, "PayPal payment cancelled by user");

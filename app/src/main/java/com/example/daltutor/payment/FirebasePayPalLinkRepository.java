@@ -15,15 +15,29 @@ public class FirebasePayPalLinkRepository implements PayPalLinkRepository {
 
     private final FirebaseDatabase db;
 
+    /**
+     * Constructs a FirebasePayPalLinkRepository using the default FirebaseDatabase instance.
+     */
     public FirebasePayPalLinkRepository() {
         this.db = FirebaseDatabase.getInstance();
     }
 
-    /** Package-private constructor for injecting a mock database in tests. */
+    /**
+     * Package-private constructor for injecting a mock database in tests.
+     *
+     * @param db the FirebaseDatabase instance to use
+     */
     FirebasePayPalLinkRepository(FirebaseDatabase db) {
         this.db = db;
     }
 
+    /**
+     * Saves a tutor's PayPal email to the database.
+     *
+     * @param tutorId the ID of the tutor
+     * @param email the PayPal email to save
+     * @param callback called on success or with an exception on failure
+     */
     @Override
     public void savePayPalEmail(String tutorId, String email, LinkCallback callback) {
         db.getReference("users").child(tutorId).child(PAYPAL_EMAIL_KEY)
@@ -36,6 +50,12 @@ public class FirebasePayPalLinkRepository implements PayPalLinkRepository {
                 });
     }
 
+    /**
+     * Fetches a tutor's saved PayPal email from the database.
+     *
+     * @param tutorId the ID of the tutor
+     * @param callback called with the email string on success, or an exception on failure
+     */
     @Override
     public void getPayPalEmail(String tutorId, FetchEmailCallback callback) {
         db.getReference("users").child(tutorId).child(PAYPAL_EMAIL_KEY)

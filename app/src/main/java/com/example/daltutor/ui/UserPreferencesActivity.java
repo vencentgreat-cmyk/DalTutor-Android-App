@@ -14,7 +14,6 @@ import com.google.firebase.auth.FirebaseUser;
 
 /**
  * Activity for students to manage their tutoring preferences.
- * Adheres to ET5-ET9 requirements for CSCI3130.
  */
 public class UserPreferencesActivity extends AppCompatActivity {
 
