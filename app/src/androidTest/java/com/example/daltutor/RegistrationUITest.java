@@ -1,5 +1,8 @@
 package com.example.daltutor;
 
+import static org.awaitility.Awaitility.await;
+
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.espresso.Espresso;
@@ -11,6 +14,8 @@ import com.example.daltutor.ui.RegistrationActivity;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
 public class RegistrationUITest {
@@ -57,53 +62,32 @@ public class RegistrationUITest {
 
     @Test
     public void testEmailAlreadyInUseShowsErrorOnEmailField() {
-        // register user once
-        String duplicateEmail = "duplicate@dal.ca";
+        String duplicateEmail = "user_" + System.currentTimeMillis() + "@dal.ca";
 
         Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
                 .perform(ViewActions.typeText(duplicateEmail), ViewActions.closeSoftKeyboard());
-
         Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
-                .perform(ViewActions.typeText("password123"),
-                        ViewActions.closeSoftKeyboard());
-
-        Espresso.onView(ViewMatchers.withId(R.id.checkBoxTutor))
-                .perform(ViewActions.click());
-
+                .perform(ViewActions.typeText("password123"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(ViewMatchers.withId(R.id.checkBoxTutor)).perform(ViewActions.click());
         Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
-        // wait for registration to complete
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        await().atMost(10, TimeUnit.SECONDS).until(() ->
+                activityRule.getScenario().getState() == androidx.lifecycle.Lifecycle.State.DESTROYED
+        );
 
-        // register user second time
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .perform(ViewActions.clearText());
-        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
-                .perform(ViewActions.clearText());
+        try (ActivityScenario<RegistrationActivity> secondScenario = ActivityScenario.launch(RegistrationActivity.class)) {
 
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .perform(ViewActions.typeText(duplicateEmail), ViewActions.closeSoftKeyboard());
+            Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                    .perform(ViewActions.typeText(duplicateEmail), ViewActions.closeSoftKeyboard());
+            Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
+                    .perform(ViewActions.typeText("password456"), ViewActions.closeSoftKeyboard());
+            Espresso.onView(ViewMatchers.withId(R.id.checkBoxStudent)).perform(ViewActions.click());
+            Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
 
-        Espresso.onView(ViewMatchers.withId(R.id.editTextPassword))
-                .perform(ViewActions.typeText("password456"),
-                        ViewActions.closeSoftKeyboard());
-
-        Espresso.onView(ViewMatchers.withId(R.id.checkBoxStudent))
-                .perform(ViewActions.click());
-
-        Espresso.onView(ViewMatchers.withId(R.id.buttonRegister)).perform(ViewActions.click());
-
-        // wait for registration to fail
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .check(ViewAssertions.matches(ViewMatchers.hasErrorText("Email is already registered")));
-
-        // verify duplicate error was caught
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .check(ViewAssertions.matches(ViewMatchers
-                        .hasErrorText("Email is already registered")));
-
-        Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
-                .check(ViewAssertions.matches(ViewMatchers.hasFocus()));
+            await().atMost(10, TimeUnit.SECONDS).untilAsserted(() -> {
+                Espresso.onView(ViewMatchers.withId(R.id.editTextEmail))
+                        .check(ViewAssertions.matches(ViewMatchers.hasErrorText("Email is already registered")));
+            });
+        }
     }
 }

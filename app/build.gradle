@@ -8,9 +8,7 @@ localProperties.load(new FileInputStream(rootProject.file("local.properties")))
 
 android {
     namespace 'com.example.daltutor'
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk 35
 
     buildFeatures {
         buildConfig true
@@ -20,24 +18,38 @@ android {
     defaultConfig {
         applicationId "com.example.daltutor"
         minSdk 30
-        targetSdk 34
+        targetSdkVersion 35
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments = [
+                'useTestStorageService': 'true',
+                'clearPackageData': 'true',
+                'grantRuntimePermissions': 'true'
+        ]
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        resources {
+            // Add this to prevent duplicate file errors that break test builds
+            excludes += '/META-INF/{AL2.0,LGPL2.1,LICENSE.md,LICENSE-notice.md}'
+            pickFirsts += 'lib/x86_64/libcardioDecider.so'
+        }
     }
 
     buildTypes {
         debug {
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "PAYPAL_SECRET",
-                    "\"${localProperties['paypal.secret']}\""
+            minifyEnabled false
+            buildConfigField "String", "PAYPAL_SECRET", "\"${localProperties['paypal.secret']}\""
         }
         release {
-            minifyEnabled false
+            minifyEnabled true // Usually true for release
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            buildConfigField "String", "PAYPAL_SECRET",
-                    "\"${localProperties['paypal.secret']}\""
+            buildConfigField "String", "PAYPAL_SECRET", "\"${localProperties['paypal.secret']}\""
         }
     }
     compileOptions {
@@ -46,13 +58,15 @@ android {
     }
 
     testOptions {
+        animationsDisabled = true
+        execution 'ANDROIDX_TEST_ORCHESTRATOR'
         unitTests {
             includeAndroidResources = true
             returnDefaultValues = true
         }
-        unitTests.all {
-            jvmArgs '-noverify'
-        }
+//        unitTests.all {
+//            jvmArgs '-noverify'
+//        }
     }
 }
 
@@ -63,14 +77,18 @@ dependencies {
     implementation libs.constraintlayout
     implementation libs.play.services.location
     implementation libs.recyclerview
-    implementation libs.espresso.core
-    implementation libs.androidx.junit
     implementation libs.firebase.functions
     implementation libs.androidx.work.runtime
     implementation libs.androidx.work.testing
+    implementation libs.espresso.core
+    implementation libs.androidx.junit
     testImplementation libs.constraintlayout
     testImplementation libs.constraintlayout.core
     implementation libs.google.firebase.database
+    androidTestUtil(libs.androidx.test.services) {
+        transitive = false
+    }
+    androidTestUtil libs.androidx.test.orchestrator
 
     // JUnit
     testImplementation libs.junit
@@ -113,4 +131,6 @@ dependencies {
 
     // PayPal
     implementation libs.paypal.android.sdk
+
+
 }
