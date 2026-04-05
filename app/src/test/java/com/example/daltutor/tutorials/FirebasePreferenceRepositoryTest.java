@@ -52,8 +52,12 @@ public class FirebasePreferenceRepositoryTest {
         FirebasePreferenceRepository repo = new FirebasePreferenceRepository(mockDatabase);
 
         repo.savePreferences(mockUserID, "CSCI", "3130", "James Tutor", new FirebasePreferenceRepository.PreferenceCallback() {
-            @Override public void onSuccess() {}
-            @Override public void onFailure(Exception e) {}
+            @Override public void onSuccess() {
+                /* do nothing */
+            }
+            @Override public void onFailure(Exception e) {
+                /* do nothing */
+            }
         });
 
         verify(mockUserChildRef).updateChildren(any());
@@ -64,8 +68,12 @@ public class FirebasePreferenceRepositoryTest {
         FirebasePreferenceRepository repo = new FirebasePreferenceRepository(mockDatabase);
 
         repo.removePreferenceField(mockUserID, "preferredSubject", new FirebasePreferenceRepository.PreferenceCallback() {
-            @Override public void onSuccess() {}
-            @Override public void onFailure(Exception e) {}
+            @Override public void onSuccess() {
+                /* do nothing */
+            }
+            @Override public void onFailure(Exception e) {
+                /* do nothing */
+            }
         });
 
         // Verify that we targeted the right field and called removeValue

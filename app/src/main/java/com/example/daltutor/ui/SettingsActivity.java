@@ -18,11 +18,11 @@ import com.google.firebase.database.ValueEventListener;
 public class SettingsActivity extends AppCompatActivity {
 
     private Switch notificationToggle;
-    private DatabaseReference userRef;
     private boolean isLoading = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        DatabaseReference userRef;
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 

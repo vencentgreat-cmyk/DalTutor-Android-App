@@ -110,7 +110,7 @@ public class DebugPayoutActivity extends AppCompatActivity {
                         } else {
                             log("[Full flow] No sessions found for last month.");
                             log("Re-running with a mocked $9.99 session...");
-                            runMockFallback(tutorId);
+                            runMockFallback();
                         }
                     }
 
@@ -131,10 +131,8 @@ public class DebugPayoutActivity extends AppCompatActivity {
      * Fallback used when no real sessions exist for the previous month.
      * Bypasses session and email Firebase lookups and calls PayPal directly
      * using the sandbox email typed in the gateway test field above.
-     *
-     * @param tutorId the logged-in tutor's UID, used only for logging
      */
-    private void runMockFallback(String tutorId) {
+    private void runMockFallback() {
         String email = inputEmail.getText().toString().trim();
         if (email.isEmpty()) {
             log("[Mock] Fill in the sandbox receiver email above, then retry.");

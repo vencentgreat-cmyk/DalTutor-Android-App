@@ -1,7 +1,11 @@
 package com.example.daltutor.tutorials;
 
 import androidx.test.core.app.ActivityScenario;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.UiDevice;
 
 import com.example.daltutor.R;
 import com.example.daltutor.ui.CreateTutorialActivity;
@@ -24,21 +28,22 @@ import static org.hamcrest.Matchers.containsString;
 @RunWith(AndroidJUnit4.class)
 public class CreateTutorialActivityUITest {
 
+    private void ensureActivityIsReady() {
+        UiDevice device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device.waitForIdle();
+        onView(withId(R.id.et_tutorial_title)).check(matches(ViewMatchers.isDisplayed()));
+    }
+
     private void fillNonDateFields() {
-        onView(withId(R.id.et_tutorial_title))
-                .perform(replaceText("Intro to Linked Lists"), closeSoftKeyboard());
-        onView(withId(R.id.et_class_subject))
-                .perform(replaceText("CSCI"), closeSoftKeyboard());
-        onView(withId(R.id.et_class_number))
-                .perform(replaceText("2110"), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_description))
-                .perform(replaceText("A starter walkthrough."), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_building))
-                .perform(replaceText("Goldberg Computer Science Building"), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_capacity))
-                .perform(replaceText("10"), closeSoftKeyboard());
-        onView(withId(R.id.et_tutorial_price))
-                .perform(replaceText("0"), closeSoftKeyboard());
+        onView(withId(R.id.et_tutorial_title)).perform(replaceText("Intro to Linked Lists"));
+        onView(withId(R.id.et_class_subject)).perform(replaceText("CSCI"));
+        onView(withId(R.id.et_class_number)).perform(replaceText("2110"));
+        onView(withId(R.id.et_tutorial_description)).perform(replaceText("A starter walkthrough."));
+        onView(withId(R.id.et_tutorial_building)).perform(replaceText("Goldberg Computer Science Building"));
+        onView(withId(R.id.et_tutorial_capacity)).perform(replaceText("10"));
+        onView(withId(R.id.et_tutorial_price)).perform(replaceText("0"));
+
+        Espresso.closeSoftKeyboard();
     }
 
     private void setDateTime(ActivityScenario<CreateTutorialActivity> scenario, String iso) {
@@ -53,6 +58,7 @@ public class CreateTutorialActivityUITest {
     public void emptyTitle_showsTitleError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_title)).perform(clearText(), closeSoftKeyboard());
@@ -66,6 +72,7 @@ public class CreateTutorialActivityUITest {
     public void invalidSubjectCode_showsClassError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_class_subject)).perform(replaceText("cs"), closeSoftKeyboard());
@@ -79,6 +86,7 @@ public class CreateTutorialActivityUITest {
     public void invalidNumericCode_showsClassError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_class_number)).perform(replaceText("21"), closeSoftKeyboard());
@@ -92,6 +100,7 @@ public class CreateTutorialActivityUITest {
     public void emptyDescription_showsDescriptionError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_description)).perform(clearText(), closeSoftKeyboard());
@@ -105,6 +114,7 @@ public class CreateTutorialActivityUITest {
     public void emptyBuilding_showsBuildingError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_building)).perform(clearText(), closeSoftKeyboard());
@@ -118,6 +128,7 @@ public class CreateTutorialActivityUITest {
     public void tooShortBuilding_showsBuildingError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_building)).perform(replaceText("AB"), closeSoftKeyboard());
@@ -131,6 +142,7 @@ public class CreateTutorialActivityUITest {
     public void emptyDateTime_showsDateTimeError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             clickSubmit();
             onView(withId(R.id.et_tutorial_datetime))
@@ -142,6 +154,7 @@ public class CreateTutorialActivityUITest {
     public void pastDateTime_showsFutureError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2020-01-01T10:00:00-04:00");
             clickSubmit();
@@ -154,6 +167,7 @@ public class CreateTutorialActivityUITest {
     public void emptyCapacity_showsCapacityError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_capacity)).perform(clearText(), closeSoftKeyboard());
@@ -167,6 +181,7 @@ public class CreateTutorialActivityUITest {
     public void decimalCapacity_showsWholeNumberError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_capacity)).perform(replaceText("3.5"), closeSoftKeyboard());
@@ -180,6 +195,7 @@ public class CreateTutorialActivityUITest {
     public void emptyPrice_isFreeAndSubmits() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_price)).perform(clearText(), closeSoftKeyboard());
@@ -193,6 +209,7 @@ public class CreateTutorialActivityUITest {
     public void zeroPriceAccepted_isFree() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_price)).perform(replaceText("0"), closeSoftKeyboard());
@@ -206,6 +223,7 @@ public class CreateTutorialActivityUITest {
     public void negativePriceShowsPriceError() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_price)).perform(replaceText("-5"), closeSoftKeyboard());
@@ -219,6 +237,7 @@ public class CreateTutorialActivityUITest {
     public void validPriceAccepted() {
         try (ActivityScenario<CreateTutorialActivity> scenario =
                      ActivityScenario.launch(CreateTutorialActivity.class)) {
+            ensureActivityIsReady();
             fillNonDateFields();
             setDateTime(scenario, "2027-01-01T10:00:00-04:00");
             onView(withId(R.id.et_tutorial_price)).perform(replaceText("9.99"), closeSoftKeyboard());

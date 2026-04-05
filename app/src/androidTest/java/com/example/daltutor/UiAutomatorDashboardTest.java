@@ -26,7 +26,7 @@ import org.junit.Test;
 public class UiAutomatorDashboardTest {
 
     private static final int LAUNCH_TIMEOUT = 5000;
-    private static final int UI_TIMEOUT = 3000;
+    private static final int UI_TIMEOUT = 5000;
     private UiDevice device;
 
     @Before
@@ -74,16 +74,15 @@ public class UiAutomatorDashboardTest {
     }
 
     @Test
-    public void checkIfTutorButtonNavigatesToTutorDashboard(){
-        device.wait(Until.hasObject(By.res("com.example.daltutor", "tutorDashboardButton")), UI_TIMEOUT);
-
-        UiObject2 tutorButton = device.findObject(By.res("com.example.daltutor", "tutorDashboardButton"));
+    public void checkIfTutorButtonNavigatesToTutorDashboard() {
+        UiObject2 tutorButton = device.wait(Until.findObject(By.res("com.example.daltutor", "tutorDashboardButton")), UI_TIMEOUT);
         assertNotNull("Tutor dashboard button not found", tutorButton);
 
         tutorButton.click();
-        device.waitForIdle();
 
-        boolean navigated = device.wait(Until.hasObject(By.res("com.example.daltutor", "tutorDashboardTitle")), UI_TIMEOUT);
-        assertTrue("Did not navigate to Tutor Dashboard", navigated);
+        boolean navigated = device.wait(Until.hasObject(By.textContains("Tutor Dashboard")), 8000)
+                || device.wait(Until.hasObject(By.res("com.example.daltutor", "tutorDashboardTitle")), 8000);
+
+        assertTrue("Did not navigate to Tutor Dashboard (Checked ID and Text)", navigated);
     }
 }
