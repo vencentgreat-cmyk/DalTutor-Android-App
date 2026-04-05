@@ -52,12 +52,12 @@ public class LinkPayPalActivityTest {
 
     @Before
     public void setUp() {
-        LinkPayPalActivity.testRepository = new FakePayPalLinkRepository();
+        LinkPayPalActivity.setTestRepository(new FakePayPalLinkRepository());
     }
 
     @After
     public void tearDown() {
-        LinkPayPalActivity.testRepository = null;
+        LinkPayPalActivity.setTestRepository(null);
     }
 
     private ActivityScenario<LinkPayPalActivity> launchActivity() {

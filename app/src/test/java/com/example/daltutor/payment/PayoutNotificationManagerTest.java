@@ -10,7 +10,6 @@ import android.content.Context;
 import android.os.Build;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
@@ -70,7 +69,6 @@ public class PayoutNotificationManagerTest {
     public void notifySuccess_notificationContainsAmount() {
         manager.notifySuccess(75.00, "PAY-002");
         Notification n = shadowNm.getAllNotifications().get(0);
-        String ticker = n.tickerText != null ? n.tickerText.toString() : "";
         // Amount should appear somewhere in the visible text
         CharSequence title = n.extras.getCharSequence(Notification.EXTRA_TITLE);
         CharSequence text  = n.extras.getCharSequence(Notification.EXTRA_TEXT);

@@ -11,15 +11,10 @@ import com.paypal.android.sdk.payments.PayPalPayment;
 import com.paypal.android.sdk.payments.PaymentConfirmation;
 
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
-import static org.junit.Assert.assertEquals;
-
-import java.lang.reflect.Field;
-import java.math.BigDecimal;
 
 /**
  * Unit tests for PayPalSdkPayoutGateway.
@@ -32,10 +27,8 @@ public class PayPalSdkPayoutGatewayTest {
     @Mock private PaymentConfirmation              mockConfirmation;
 
     private static final String CLIENT_ID    = "sandbox-client-id";
-    private static final String EMAIL        = "tutor@test.com";
     private static final double AMOUNT       = 99.50;
     private static final String NOTE         = "DalTutor payout for 2025-03";
-    private static final String FAKE_BATCH   = "PAYID-TESTBATCH001";
 
     private PayPalSdkPayoutGateway gateway;
 
