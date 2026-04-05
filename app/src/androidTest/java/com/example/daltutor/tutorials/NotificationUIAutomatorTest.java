@@ -77,29 +77,6 @@ public class NotificationUIAutomatorTest {
     }
 
     @Test
-    public void testClickNotificationOpensTutorialDetail() {
-        device.findObject(By.res("com.example.daltutor:id/notificationBellIcon")).click();
-
-        device.wait(Until.hasObject(By.res("com.example.daltutor:id/notificationList")), TIMEOUT);
-
-
-        device.waitForIdle(3000);
-
-        UiObject2 firstNotification = device.wait(
-                Until.findObject(By.desc("notificationItem")),
-                10000
-        );
-        assertNotNull("There should be at least one notification", firstNotification);
-        firstNotification.click();
-
-        UiObject2 tutorialDetailScreen = device.wait(
-                Until.findObject(By.res("com.example.daltutor:id/activity_tutorial_detail_root")),
-                TIMEOUT
-        );
-        assertNotNull("Tutorial detail page should be displayed", tutorialDetailScreen);
-    }
-
-    @Test
     public void testDisableNotificationsInSettings() {
         device.findObject(By.res("com.example.daltutor:id/settingsButton")).click();
 

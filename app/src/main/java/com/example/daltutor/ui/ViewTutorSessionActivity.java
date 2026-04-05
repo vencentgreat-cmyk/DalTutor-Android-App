@@ -18,7 +18,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.test.espresso.remote.EspressoRemoteMessage;
 import com.example.daltutor.data.FirebaseUserRepository;
 
-
 import com.example.daltutor.R;
 import com.example.daltutor.data.FirebaseTutorialRepository;
 import com.example.daltutor.model.Student;
@@ -27,6 +26,11 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Activity that displays the list of students registered for a tutor's tutorial session.
+ * Expects the intent extra "tutorial_id" to identify which tutorial to load.
+ * Tapping a student opens an info dialog with an option to submit a rating.
+ */
 public class ViewTutorSessionActivity extends AppCompatActivity {
 
     private ListView listView;
@@ -35,7 +39,6 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
     private ArrayList<Student> finalStudents;
 
     private FirebaseTutorialRepository repository;
-
     private FirebaseUserRepository userRepository;
 
     @Override
@@ -48,38 +51,37 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         listView = findViewById(R.id.registered_students);
         emptyView = findViewById(R.id.no_student_view);
-
-        //create array of fake students
 
         repository = new FirebaseTutorialRepository();
         userRepository = new FirebaseUserRepository();
         finalStudents = new ArrayList<>();
-        adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                finalStudents
-        );
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, finalStudents);
 
         listView.setAdapter(adapter);
-
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Student selected = finalStudents.get(position);
             showStudentInfo(selected);
         });
 
         String tutorialId = getIntent().getStringExtra("tutorial_id");
-        if(tutorialId == null ){
+        if (tutorialId == null) {
             Toast.makeText(this, "No Id", Toast.LENGTH_SHORT).show();
             showEmptyState();
             return;
         }
 
         fetchStudentsForTutorial(tutorialId);
-
     }
 
+    /**
+     * Loads the registered students for the given tutorial from Firebase and updates the list.
+     * Shows the empty state if no students are found or if the fetch fails.
+     *
+     * @param tutorialId the Firebase push-key of the tutorial to load students for
+     */
     private void fetchStudentsForTutorial(String tutorialId) {
         repository.fetchStudentsForTutorial(tutorialId, new FirebaseTutorialRepository.StudentCallback() {
             @Override
@@ -115,6 +117,12 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         listView.setVisibility(View.VISIBLE);
     }
 
+    /**
+     * Shows an AlertDialog with the student's name, email, ID, and current rating.
+     * Provides a "Rate" button that opens the rating dialog.
+     *
+     * @param student the student whose info to display; does nothing if null
+     */
     public void showStudentInfo(Student student) {
         if (student == null) return;
 
@@ -131,6 +139,12 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                 .show();
     }
 
+    /**
+     * Handles the result of persisting a rating to Firebase.
+     * Shows a success or error toast depending on whether an error occurred.
+     *
+     * @param error the DatabaseError from Firebase, or null if the save succeeded
+     */
     private void handleSaveResult(com.google.firebase.database.DatabaseError error) {
         if (error == null) {
             Toast.makeText(this, "Rating created successfully!", Toast.LENGTH_SHORT).show();
@@ -139,6 +153,13 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Presents an AlertDialog with a numeric input for rating the given student.
+     * Validates the input is in [0.0, 10.0], updates the student's running average,
+     * persists the new rating to Firebase, and reopens the info dialog on success.
+     *
+     * @param student the student to rate
+     */
     private void showRatingDialog(Student student) {
         EditText input = new EditText(this);
         input.setInputType(
@@ -171,17 +192,13 @@ public class ViewTutorSessionActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Update the student object and refresh the list
                     student.rateUser(newRating);
                     userRepository.saveUserRating(student, (error, ref) -> runOnUiThread(() -> handleSaveResult(error)));
                     adapter.notifyDataSetChanged();
                     Toast.makeText(this, "Rating updated!", Toast.LENGTH_SHORT).show();
-
-                    // Re-open the info dialog to show the updated rating
                     showStudentInfo(student);
                 })
                 .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
                 .show();
     }
-
 }

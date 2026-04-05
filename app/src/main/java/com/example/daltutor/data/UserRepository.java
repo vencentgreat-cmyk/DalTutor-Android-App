@@ -1,7 +1,6 @@
 package com.example.daltutor.data;
 
 import com.example.daltutor.model.Student;
-import com.example.daltutor.model.Tutorial;
 import com.google.firebase.database.DatabaseReference;
 
 import java.util.List;

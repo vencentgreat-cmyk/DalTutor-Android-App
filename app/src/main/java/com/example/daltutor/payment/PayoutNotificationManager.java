@@ -17,8 +17,8 @@ import com.example.daltutor.R;
  */
 public class PayoutNotificationManager {
 
-    static final String CHANNEL_ID   = "payout_channel";
-    static final String CHANNEL_NAME = "Payout Notifications";
+    static final String CHANNEL_ID      = "payout_channel";
+    static final String CHANNEL_NAME    = "Payout Notifications";
     static final int    NOTIFICATION_ID = 1001;
 
     private final Context context;
@@ -28,7 +28,29 @@ public class PayoutNotificationManager {
      */
     public PayoutNotificationManager(Context context) {
         this.context = context.getApplicationContext();
-        createChannel();
+        createChannel(this.context);
+    }
+
+    /**
+     * Registers the payout notification channel with the system.
+     * Must be called before any notification is posted. Safe to call multiple times.
+     *
+     * @param context the application context
+     */
+    public static void createChannel(Context context) {
+        context = context.getApplicationContext();
+        NotificationChannel channel = new NotificationChannel(
+                CHANNEL_ID,
+                CHANNEL_NAME,
+                NotificationManager.IMPORTANCE_DEFAULT
+        );
+        channel.setDescription("Notifications about tutor payout status");
+
+        NotificationManager nm = (NotificationManager)
+                context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) {
+            nm.createNotificationChannel(channel);
+        }
     }
 
     /**
@@ -46,7 +68,7 @@ public class PayoutNotificationManager {
      */
     public void notifySuccess(double amountCAD, String paymentId) {
         String title = "Payout Sent!";
-        @SuppressLint("DefaultLocale") String text  = String.format("$%.2f CAD has been sent to your PayPal account.", amountCAD);
+        @SuppressLint("DefaultLocale") String text = String.format("$%.2f CAD has been sent to your PayPal account.", amountCAD);
         post(title, text);
     }
 
@@ -66,12 +88,16 @@ public class PayoutNotificationManager {
                 "No completed sessions were found for the previous month.");
     }
 
+    /**
+     * Builds and posts a notification with the given title and body text.
+     * Does nothing if notification permission has not been granted.
+     *
+     * @param title the notification title
+     * @param text  the notification body
+     */
     @SuppressLint("MissingPermission")
     private void post(String title, String text) {
-        // Safety check: If we don't have permission, just bail out.
-        if (!areNotificationsEnabled()) {
-            return;
-        }
+        if (!areNotificationsEnabled()) return;
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_payment_notification)
@@ -82,20 +108,5 @@ public class PayoutNotificationManager {
 
         NotificationManagerCompat.from(context)
                 .notify(NOTIFICATION_ID, builder.build());
-    }
-
-    private void createChannel() {
-        NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID,
-                CHANNEL_NAME,
-                NotificationManager.IMPORTANCE_DEFAULT
-        );
-        channel.setDescription("Notifications about tutor payout status");
-
-        NotificationManager nm = (NotificationManager)
-                context.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm != null) {
-            nm.createNotificationChannel(channel);
-        }
     }
 }
