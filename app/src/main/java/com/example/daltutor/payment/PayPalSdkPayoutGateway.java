@@ -34,7 +34,7 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
 
     private static final String CLIENT_ID =
             "AY_YKOJ6crhZvH3_2cPg5KNzF9JgzsnVv6dQUFcctDEO1To6ZrM6C07wn1ZEwl1PFMwS94bSgqP0slSc";
-    private static final String SECRET = BuildConfig.PAYPAL_SECRET;
+    private static final String PRIVATE = BuildConfig.PAYPAL_SECRET;
 
     private static final String BASE_URL =
             "https://api-m.sandbox.paypal.com";
@@ -52,9 +52,9 @@ public class PayPalSdkPayoutGateway implements PayPalPayoutGateway {
      * @return the access token string
      */
     private String getAccessToken() throws IOException, JSONException {
-        String credentials = CLIENT_ID + ":" + SECRET;
+        String keyPair = CLIENT_ID + ":" + PRIVATE;
         String encoded = Base64.encodeToString(
-                credentials.getBytes(), Base64.NO_WRAP);
+                keyPair.getBytes(), Base64.NO_WRAP);
 
         Request request = new Request.Builder()
                 .url(BASE_URL + "/v1/oauth2/token")

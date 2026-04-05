@@ -3,6 +3,7 @@ package com.example.daltutor;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
+import androidx.test.rule.GrantPermissionRule;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -23,6 +24,12 @@ public class TutorLogoutTest {
     @Rule
     public ActivityScenarioRule<TutorDashboardActivity> activityRule =
             new ActivityScenarioRule<>(TutorDashboardActivity.class);
+
+    @Rule
+    public GrantPermissionRule permissionRule = GrantPermissionRule.grant(
+            android.Manifest.permission.ACCESS_FINE_LOCATION,
+            android.Manifest.permission.POST_NOTIFICATIONS
+    );
 
     @Test
     public void testLogoutButtonVisible() {
