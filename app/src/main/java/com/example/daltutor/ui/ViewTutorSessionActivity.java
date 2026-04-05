@@ -5,135 +5,183 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.test.espresso.remote.EspressoRemoteMessage;
+import com.example.daltutor.data.FirebaseUserRepository;
+
 
 import com.example.daltutor.R;
 import com.example.daltutor.data.FirebaseTutorialRepository;
-import com.example.daltutor.data.TutorialRepository;
 import com.example.daltutor.model.Student;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Activity that displays the list of students registered in a tutor session.
- *
- * Receives a "tutorial_id" String extra from the launching Intent and delegates
- * the two-step Firebase fetch to FirebaseTutorialRepository. Falls back to a
- * "student_list" Serializable extra for use in unit tests.
- */
 public class ViewTutorSessionActivity extends AppCompatActivity {
 
-    private static final String TUTORIAL_ID  = "tutorial_id";
-    private static final String STUDENT_LIST = "student_list";
+    private ListView listView;
+    private TextView emptyView;
+    private ArrayAdapter<Student> adapter;
+    private ArrayList<Student> finalStudents;
+
+    private FirebaseTutorialRepository repository;
+
+    private FirebaseUserRepository userRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_tutor_session);
-
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                Intent intent = new Intent(ViewTutorSessionActivity.this, TutorDashboardActivity.class);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(intent);
-                finish();
-            }
-        });
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        listView = findViewById(R.id.registered_students);
+        emptyView = findViewById(R.id.no_student_view);
 
-        ListView listView  = findViewById(R.id.registered_students);
-        TextView emptyView = findViewById(R.id.no_student_view);
+        //create array of fake students
 
-        listView.setVisibility(View.GONE);
-        emptyView.setVisibility(View.GONE);
+        repository = new FirebaseTutorialRepository();
+        userRepository = new FirebaseUserRepository();
+        finalStudents = new ArrayList<>();
+        adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                finalStudents
+        );
 
-        String tutorialId = getIntent().getStringExtra(TUTORIAL_ID);
+        listView.setAdapter(adapter);
 
-        if (tutorialId == null) {
-            // legacy path used by unit tests
-            ArrayList<Student> students = IntentCompat.getSerializableExtra(
-                    getIntent(), STUDENT_LIST, ArrayList.class);
-            if (students != null) {
-                bindStudentList(students, listView, emptyView);
-            } else {
-                emptyView.setVisibility(View.VISIBLE);
-            }
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            Student selected = finalStudents.get(position);
+            showStudentInfo(selected);
+        });
+
+        String tutorialId = getIntent().getStringExtra("tutorial_id");
+        if(tutorialId == null ){
+            Toast.makeText(this, "No Id", Toast.LENGTH_SHORT).show();
+            showEmptyState();
             return;
         }
 
-        TutorialRepository repository = new FirebaseTutorialRepository();
+        fetchStudentsForTutorial(tutorialId);
 
-        repository.fetchStudentsForTutorial(tutorialId, new TutorialRepository.StudentCallback() {
+    }
+
+    private void fetchStudentsForTutorial(String tutorialId) {
+        repository.fetchStudentsForTutorial(tutorialId, new FirebaseTutorialRepository.StudentCallback() {
             @Override
             public void onSuccess(List<Student> students) {
-                bindStudentList(students, listView, emptyView);
+                finalStudents.clear();
+                finalStudents.addAll(students);
+                adapter.notifyDataSetChanged();
+
+                if (finalStudents.isEmpty()) {
+                    showEmptyState();
+                } else {
+                    showListState();
+                }
             }
 
             @Override
             public void onFailure(Exception e) {
-                emptyView.setVisibility(View.VISIBLE);
+                Toast.makeText(ViewTutorSessionActivity.this,
+                        "Failed to load students: " + e.getMessage(),
+                        Toast.LENGTH_LONG).show();
+                showEmptyState();
             }
         });
     }
 
-    /**
-     * Binds the resolved student list to the ListView, or shows the empty view
-     * if the list is empty.
-     *
-     * @param students  the list of students to display
-     * @param listView  the ListView to populate
-     * @param emptyView the TextView to show if the list is empty
-     */
-    private void bindStudentList(List<Student> students,
-                                 ListView listView,
-                                 TextView emptyView) {
-        if (students.isEmpty()) {
-            emptyView.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        ArrayList<Student> studentList = new ArrayList<>(students);
-        listView.setVisibility(View.VISIBLE);
-        ArrayAdapter<Student> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                studentList
-        );
-        listView.setAdapter(adapter);
-        listView.setOnItemClickListener((parent, view, position, id) ->
-                showStudentInfo(studentList.get(position)));
+    private void showEmptyState() {
+        listView.setVisibility(View.GONE);
+        emptyView.setVisibility(View.VISIBLE);
     }
 
-    /**
-     * Displays an AlertDialog showing the given student's name, email, and ID.
-     * Does nothing if the provided student is null.
-     *
-     * @param student the Student whose information should be displayed
-     */
+    private void showListState() {
+        emptyView.setVisibility(View.GONE);
+        listView.setVisibility(View.VISIBLE);
+    }
+
     public void showStudentInfo(Student student) {
         if (student == null) return;
+
         new AlertDialog.Builder(this)
                 .setTitle(student.getName() + " Information")
-                .setMessage("Name: "  + student.getName()  + "\n" +
-                        "Email: " + student.getEmail() + "\n")
+                .setMessage(
+                        "Name: "   + student.getName()   + "\n" +
+                                "Email: "  + student.getEmail()  + "\n" +
+                                "Id: "     + student.getId()     + "\n" +
+                                "Rating: " + String.format("%.2f", student.getRating())
+                )
                 .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                .setNeutralButton("Rate", (dialog, which) -> showRatingDialog(student))
                 .show();
     }
+
+    private void handleSaveResult(com.google.firebase.database.DatabaseError error) {
+        if (error == null) {
+            Toast.makeText(this, "Rating created successfully!", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showRatingDialog(Student student) {
+        EditText input = new EditText(this);
+        input.setInputType(
+                android.text.InputType.TYPE_CLASS_NUMBER |
+                        android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+        );
+        input.setHint("Enter rating (0.0 – 10.0)");
+
+        new AlertDialog.Builder(this)
+                .setTitle("Rate " + student.getName())
+                .setView(input)
+                .setPositiveButton("Submit", (dialog, which) -> {
+                    String raw = input.getText().toString().trim();
+
+                    if (raw.isEmpty()) {
+                        Toast.makeText(this, "Please enter a rating", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    double newRating;
+                    try {
+                        newRating = Double.parseDouble(raw);
+                    } catch (NumberFormatException e) {
+                        Toast.makeText(this, "Invalid number", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    if (newRating < 0.0 || newRating > 10.0) {
+                        Toast.makeText(this, "Rating must be between 0.0 and 10.0", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    // Update the student object and refresh the list
+                    student.rateUser(newRating);
+                    userRepository.saveUserRating(student, (error, ref) -> runOnUiThread(() -> handleSaveResult(error)));
+                    adapter.notifyDataSetChanged();
+                    Toast.makeText(this, "Rating updated!", Toast.LENGTH_SHORT).show();
+
+                    // Re-open the info dialog to show the updated rating
+                    showStudentInfo(student);
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
 }

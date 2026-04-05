@@ -89,6 +89,8 @@ public class FirebaseAuthRepository implements AuthRepository {
         userData.put("isTutor", isTutor);
         userData.put("isStudent", isStudent);
         userData.put("createdAt", System.currentTimeMillis());
+        userData.put("rating", 0.0);
+        userData.put("numRating", 0);
 
         // Write to database
         userRef.setValue(userData)
